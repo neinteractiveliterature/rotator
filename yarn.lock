@@ -110,21 +110,21 @@ __metadata:
   linkType: hard
 
 "@aws-lambda-powertools/batch@npm:^2.36.0":
-  version: 2.36.0
-  resolution: "@aws-lambda-powertools/batch@npm:2.36.0"
+  version: 2.37.0
+  resolution: "@aws-lambda-powertools/batch@npm:2.37.0"
   dependencies:
-    "@aws-lambda-powertools/commons": "npm:2.36.0"
+    "@aws-lambda-powertools/commons": "npm:2.37.0"
     "@standard-schema/spec": "npm:^1.1.0"
-  checksum: 10c0/9a8b82a044f765d5e238130d7ba6a49f63d5891b2bf8eeace04e562f2a68fbd9d7f84f3f20986dfe065f431b34c2af0c6144173604792f046d7a6d644e54c8b7
+  checksum: 10c0/bc24616468d38442eaa8b2c702c8d16dcd3039baa67dd4c24c9d36dc5f89adff82fdaad9f6c60acb90390177fcad5bcf07fd7a3479f8d1ad6ec21596f8408e4f
   languageName: node
   linkType: hard
 
-"@aws-lambda-powertools/commons@npm:2.36.0":
-  version: 2.36.0
-  resolution: "@aws-lambda-powertools/commons@npm:2.36.0"
+"@aws-lambda-powertools/commons@npm:2.37.0":
+  version: 2.37.0
+  resolution: "@aws-lambda-powertools/commons@npm:2.37.0"
   dependencies:
     "@aws/lambda-invoke-store": "npm:0.3.0"
-  checksum: 10c0/90f8624370451c53d8f1d543c94608f392da1d4a92a254f68270535f9e03d5c8f3952979eb0eb86c30af954d41539564536cffd5eeb215fabe4efe9182a6b090
+  checksum: 10c0/e6e359c73afbf98a4046a3c7388bebf260ec60d07933c67f9a220e8e981e1c4dd73630ad1d1632c39a586c9ea5079a1772cb201ad30ecb0220a5ab73a0727980
   languageName: node
   linkType: hard
 
