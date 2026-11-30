@@ -3444,8 +3444,8 @@ __metadata:
   linkType: hard
 
 "@pulumi/pulumi@npm:^3.142.0, @pulumi/pulumi@npm:^3.226.0, @pulumi/pulumi@npm:^3.269.0":
-  version: 3.274.1
-  resolution: "@pulumi/pulumi@npm:3.274.1"
+  version: 3.278.0
+  resolution: "@pulumi/pulumi@npm:3.278.0"
   dependencies:
     "@grpc/grpc-js": "npm:^1.10.1"
     "@logdna/tail-file": "npm:^2.0.6"
@@ -3479,7 +3479,7 @@ __metadata:
       optional: true
     typescript:
       optional: true
-  checksum: 10c0/6be6ff0bf8af2663773b54380d7b307c8798041ebb8a14d4aac7af77571d7630b1c381a793773d2c1fc8e592a96bdfa7d5585b1a515d6a3b47f5dc0076a8c449
+  checksum: 10c0/a8b0e96c0b62786e652343e3dc780801b52c5d43a0167595adf5e4aa9ed509a26ec92fe2382f3f5b3a0feb59e9f38792d51bf7d0d85b7b846fa79a1e349b32a0
   languageName: node
   linkType: hard
 
