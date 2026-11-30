@@ -3172,8 +3172,8 @@ __metadata:
   linkType: hard
 
 "@oxlint/migrate@npm:^1.90.0":
-  version: 1.94.0
-  resolution: "@oxlint/migrate@npm:1.94.0"
+  version: 1.95.0
+  resolution: "@oxlint/migrate@npm:1.95.0"
   dependencies:
     commander: "npm:^15.0.0"
     globals: "npm:^17.0.0"
@@ -3181,7 +3181,7 @@ __metadata:
     tinyglobby: "npm:^0.2.14"
   bin:
     migrate: ./dist/bin/oxlint-migrate.mjs
-  checksum: 10c0/c10835eadd6dfc3b8939325361d856b1abe0aa8b74512830d83bb3499218c6e449e000412c06bd9a661b006d50a442ac17f8647657c5e16e00b2bc17bbba0af8
+  checksum: 10c0/1f311bcd50424d6a9949db7a5d5ecaff2d622178f4d04072d5188f09bd78284f5afbecae7731f85c9ceccba0a900c460c1b7417631f3484c59b5cf068de5b634
   languageName: node
   linkType: hard
 
