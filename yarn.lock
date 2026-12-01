@@ -181,8 +181,8 @@ __metadata:
   linkType: hard
 
 "@aws-sdk/client-sqs@npm:^3.1161.0":
-  version: 3.1179.0
-  resolution: "@aws-sdk/client-sqs@npm:3.1179.0"
+  version: 3.1181.0
+  resolution: "@aws-sdk/client-sqs@npm:3.1181.0"
   dependencies:
     "@aws-sdk/core": "npm:^3.981.2"
     "@aws-sdk/credential-provider-node": "npm:^3.972.99"
@@ -193,7 +193,7 @@ __metadata:
     "@smithy/node-http-handler": "npm:^4.14.2"
     "@smithy/types": "npm:^4.20.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/923ae06aa3a994b949e3ebf07ef84b9b83963f66851d43c985d5204f72de20e06bec6e8c8cb5beb2efbc357db1e24a7dcc63da7534e9f562b707d4d882b6dd96
+  checksum: 10c0/016a7134530f9f2e50a495dc7e4a2fa6af6f92aa67219733b7385e2da25d8c6b9f37d6c3b8967b2831fa7d3146b4f00cf4ad74d1ef0bbebae13e245abf00a792
   languageName: node
   linkType: hard
 
