@@ -7727,14 +7727,14 @@ __metadata:
   linkType: hard
 
 "liquidjs@npm:^10.21.0":
-  version: 10.30.1
-  resolution: "liquidjs@npm:10.30.1"
+  version: 10.31.0
+  resolution: "liquidjs@npm:10.31.0"
   dependencies:
     commander: "npm:^10.0.0"
   bin:
     liquid: bin/liquid.js
     liquidjs: bin/liquid.js
-  checksum: 10c0/d62e19bf2546c8bc2be7ca8ffbaf764c62cf9dc38674ba5f25f5f1171a6d7eb00f1d59bccdf5a0e1a2a37a2eb65927385dc6287f981256c9efad98ae6332bc90
+  checksum: 10c0/dd622a22fbdbfabe98454a61aac663497e48c90bc8b0debab6153f430ddd05ec399970be38b9d9ea231160c7dc13a5666923c254b4f831908037e7b36cbb5d1a
   languageName: node
   linkType: hard
 
