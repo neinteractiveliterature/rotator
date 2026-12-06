@@ -4004,74 +4004,74 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sentry/cli-darwin@npm:3.8.2":
-  version: 3.8.2
-  resolution: "@sentry/cli-darwin@npm:3.8.2"
+"@sentry/cli-darwin@npm:3.8.3":
+  version: 3.8.3
+  resolution: "@sentry/cli-darwin@npm:3.8.3"
   conditions: os=darwin
   languageName: node
   linkType: hard
 
-"@sentry/cli-linux-arm64@npm:3.8.2":
-  version: 3.8.2
-  resolution: "@sentry/cli-linux-arm64@npm:3.8.2"
+"@sentry/cli-linux-arm64@npm:3.8.3":
+  version: 3.8.3
+  resolution: "@sentry/cli-linux-arm64@npm:3.8.3"
   conditions: (os=linux | os=freebsd | os=android) & cpu=arm64
   languageName: node
   linkType: hard
 
-"@sentry/cli-linux-arm@npm:3.8.2":
-  version: 3.8.2
-  resolution: "@sentry/cli-linux-arm@npm:3.8.2"
+"@sentry/cli-linux-arm@npm:3.8.3":
+  version: 3.8.3
+  resolution: "@sentry/cli-linux-arm@npm:3.8.3"
   conditions: (os=linux | os=freebsd | os=android) & cpu=arm
   languageName: node
   linkType: hard
 
-"@sentry/cli-linux-i686@npm:3.8.2":
-  version: 3.8.2
-  resolution: "@sentry/cli-linux-i686@npm:3.8.2"
+"@sentry/cli-linux-i686@npm:3.8.3":
+  version: 3.8.3
+  resolution: "@sentry/cli-linux-i686@npm:3.8.3"
   conditions: (os=linux | os=freebsd | os=android) & (cpu=x86 | cpu=ia32)
   languageName: node
   linkType: hard
 
-"@sentry/cli-linux-x64@npm:3.8.2":
-  version: 3.8.2
-  resolution: "@sentry/cli-linux-x64@npm:3.8.2"
+"@sentry/cli-linux-x64@npm:3.8.3":
+  version: 3.8.3
+  resolution: "@sentry/cli-linux-x64@npm:3.8.3"
   conditions: (os=linux | os=freebsd | os=android) & cpu=x64
   languageName: node
   linkType: hard
 
-"@sentry/cli-win32-arm64@npm:3.8.2":
-  version: 3.8.2
-  resolution: "@sentry/cli-win32-arm64@npm:3.8.2"
+"@sentry/cli-win32-arm64@npm:3.8.3":
+  version: 3.8.3
+  resolution: "@sentry/cli-win32-arm64@npm:3.8.3"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@sentry/cli-win32-i686@npm:3.8.2":
-  version: 3.8.2
-  resolution: "@sentry/cli-win32-i686@npm:3.8.2"
+"@sentry/cli-win32-i686@npm:3.8.3":
+  version: 3.8.3
+  resolution: "@sentry/cli-win32-i686@npm:3.8.3"
   conditions: os=win32 & (cpu=x86 | cpu=ia32)
   languageName: node
   linkType: hard
 
-"@sentry/cli-win32-x64@npm:3.8.2":
-  version: 3.8.2
-  resolution: "@sentry/cli-win32-x64@npm:3.8.2"
+"@sentry/cli-win32-x64@npm:3.8.3":
+  version: 3.8.3
+  resolution: "@sentry/cli-win32-x64@npm:3.8.3"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
 "@sentry/cli@npm:^3.0.0":
-  version: 3.8.2
-  resolution: "@sentry/cli@npm:3.8.2"
+  version: 3.8.3
+  resolution: "@sentry/cli@npm:3.8.3"
   dependencies:
-    "@sentry/cli-darwin": "npm:3.8.2"
-    "@sentry/cli-linux-arm": "npm:3.8.2"
-    "@sentry/cli-linux-arm64": "npm:3.8.2"
-    "@sentry/cli-linux-i686": "npm:3.8.2"
-    "@sentry/cli-linux-x64": "npm:3.8.2"
-    "@sentry/cli-win32-arm64": "npm:3.8.2"
-    "@sentry/cli-win32-i686": "npm:3.8.2"
-    "@sentry/cli-win32-x64": "npm:3.8.2"
+    "@sentry/cli-darwin": "npm:3.8.3"
+    "@sentry/cli-linux-arm": "npm:3.8.3"
+    "@sentry/cli-linux-arm64": "npm:3.8.3"
+    "@sentry/cli-linux-i686": "npm:3.8.3"
+    "@sentry/cli-linux-x64": "npm:3.8.3"
+    "@sentry/cli-win32-arm64": "npm:3.8.3"
+    "@sentry/cli-win32-i686": "npm:3.8.3"
+    "@sentry/cli-win32-x64": "npm:3.8.3"
     progress: "npm:^2.0.3"
     proxy-from-env: "npm:^1.1.0"
     undici: "npm:^6.22.0"
@@ -4095,7 +4095,7 @@ __metadata:
       optional: true
   bin:
     sentry-cli: bin/sentry-cli
-  checksum: 10c0/4b0384f5eacccbf868e2626f068f18d245f1f1ebc38ff5e55ae639a904b05269537de99d4aee2269a6b7bfaa292a522b9414e228306276c8bf063fb4410fd756
+  checksum: 10c0/cf482adb7b2c165f1a738811a1345583c967227a1e16d1264910ca7756a72e07275b83ece081417f3b35fa3b01fe0b3d826f467ed0ca9ae36c0e5e6e2581b52e
   languageName: node
   linkType: hard
 
