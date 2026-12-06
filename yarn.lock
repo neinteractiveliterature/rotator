@@ -5421,9 +5421,9 @@ __metadata:
   linkType: hard
 
 "@vvo/tzdb@npm:^6.198.0":
-  version: 6.209.0
-  resolution: "@vvo/tzdb@npm:6.209.0"
-  checksum: 10c0/704909f45b2fcc82a9dd034f5aca64a6730b25a5f91d80b354c5f1c0e7d398db65e0853f5c547bbcd8ad5ae95fab2295d1ff0ab01a8dd4a8be2161e20c207193
+  version: 6.210.0
+  resolution: "@vvo/tzdb@npm:6.210.0"
+  checksum: 10c0/66736309b34e28b096f95df8e6d3da5365bf4faa3896b3b87ca0f761abd91d84d30408abdb33e8f878dbc2b971b73dfaa7413462d41aa49c4ede1bbd559976f5
   languageName: node
   linkType: hard
 
