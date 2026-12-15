@@ -1,5 +1,7 @@
 import { createContext } from "react-router";
 import type { Authenticator } from "remix-auth";
+import type { OAuth2Strategy } from "remix-auth/oauth2";
+import type { Strategy } from "remix-auth/strategy";
 import { type DBCachedOAuth2Strategy, type AuthResult } from "./.server/oauth2";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import type { ReadDb } from "./.server/db";
@@ -8,7 +10,12 @@ import type { CountryCode } from "libphonenumber-js";
 import type { Transporter } from "nodemailer";
 import type { InferSelectModel } from "drizzle-orm";
 
-export const authenticatorContext = createContext<Authenticator<AuthResult>>();
+export const authenticatorContext =
+  createContext<
+    Authenticator<{
+      oauth2: Strategy<AuthResult, OAuth2Strategy.CallbackOptions>;
+    }>
+  >();
 export const currentUserContext = createContext<InferSelectModel<
   typeof schema.usersTable
 > | null>(null);

@@ -1,5 +1,4 @@
 // @vitest-environment node
-import { OAuth2Tokens } from "arctic";
 import { SignJWT, exportJWK, generateKeyPair } from "jose";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { DBCachedOAuth2Strategy, setupOAuth2, type AuthResult } from "~/.server/oauth2";
@@ -151,10 +150,25 @@ describe("setupOAuth2", () => {
       .sign(key);
   }
 
-  /** Runs the strategy's verify callback as it would run it once the provider has returned tokens */
+  /**
+   * Signs in against a provider that hands back the given access token: goes to the provider, then returns from it with a
+   * code, which the strategy exchanges for tokens and passes to its verify callback
+   */
   async function verify(strategy: DBCachedOAuth2Strategy<AuthResult>, accessToken: string) {
-    const tokens = new OAuth2Tokens({ access_token: accessToken, token_type: "Bearer" });
-    return await strategy["verify"]({ tokens, request: new Request("https://rotator.example/oauth/redirect") });
+    fakeFetch({
+      "http://localhost/oauth/discovery/keys": () => jwks,
+      [`${issuer}/oauth/token`]: () => ({ access_token: accessToken, token_type: "Bearer" }),
+    });
+    const callbackUrl = "https://rotator.example/oauth/redirect";
+    const toProvider: Response = await strategy.authenticate(new Request(callbackUrl)).then(
+      () => {
+        throw new Error("expected a redirect to the provider");
+      },
+      (response) => response,
+    );
+    const state = new URL(toProvider.headers.get("Location")!).searchParams.get("state");
+    const cookie = toProvider.headers.get("Set-Cookie")!.split(";")[0];
+    return await strategy.authenticate(new Request(`${callbackUrl}?code=abc&state=${state}`, { headers: { cookie } }));
   }
 
   test("builds an authenticator with the OAuth2 strategy, configured from the environment", async () => {

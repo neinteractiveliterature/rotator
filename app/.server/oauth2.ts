@@ -1,7 +1,7 @@
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { Authenticator } from "remix-auth";
-import { OAuth2Strategy } from "remix-auth-oauth2";
+import { OAuth2Strategy } from "remix-auth/oauth2";
 import type { Strategy } from "remix-auth/strategy";
 import { z } from "zod";
 import * as schema from "~/db/schema";
@@ -37,7 +37,7 @@ export class DBCachedOAuth2Strategy<U> extends OAuth2Strategy<U> {
           "clientId" | "clientSecret" | "cookie" | "redirectURI" | "scopes"
         >
       >,
-    verify: Strategy.VerifyFunction<U, OAuth2Strategy.VerifyOptions>
+    verify: Strategy.CallbackFunction<U, OAuth2Strategy.CallbackOptions>
   ) {
     const cached = await db.query.oauth2ProvidersTable.findFirst({
       where: (tbl, { eq }) => eq(tbl.url, uri.toString()),
@@ -95,8 +95,9 @@ export async function setupOAuth2(db: NodePgDatabase<typeof schema>) {
       }
     );
 
-  const authenticator = new Authenticator<AuthResult>();
-  authenticator.use(oauth2Strategy, "oauth2");
+  const authenticator = new Authenticator({
+    strategies: { oauth2: oauth2Strategy },
+  });
 
   return { authenticator, oauth2Strategy };
 }
