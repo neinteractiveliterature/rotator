@@ -58,23 +58,23 @@ async function sentryRelease() {
 // plugin during `react-router build`.)
 async function processSentrySourceMaps(dir: string) {
   await loadSentryBuildEnv();
-  const { SentryCli } = await import("@sentry/cli");
-
-  // Injecting is a local file operation, so it always runs
-  await new SentryCli(null, {}).execute(["sourcemaps", "inject", dir], true);
+  const { default: createSentrySDK } = await import("@sentry/cli");
 
   const authToken = process.env.SENTRY_AUTH_TOKEN;
   const org = process.env.SENTRY_ORG;
   const project = process.env.SENTRY_PROJECT;
+  const sentry = createSentrySDK({ token: authToken, org, project });
+
+  // Injecting is a local file operation, so it always runs
+  await sentry.sourcemap.inject({ directory: dir });
+
   if (!authToken || !org || !project) {
     console.log(
       "[Sentry] Skipping Lambda sourcemap upload: set SENTRY_AUTH_TOKEN, SENTRY_ORG and SENTRY_PROJECT",
     );
   } else {
-    await new SentryCli(null, { authToken, org, project }).execute(
-      ["sourcemaps", "upload", dir],
-      true,
-    );
+    // In CI the upload would otherwise wait for Sentry to process the files, which the deploy has no need to do
+    await sentry.sourcemap.upload({ directory: dir, noWait: true });
   }
 
   // The injected debug IDs are all Sentry needs; the .map files are never read by Node at runtime
