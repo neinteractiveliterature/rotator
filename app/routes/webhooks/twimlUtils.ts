@@ -12,6 +12,9 @@ export function twimlResponse(twiml: TwiML) {
 export function twimlSayResponse(text: string) {
   const twiml = new VoiceResponse();
   twiml.say({ voice: "woman" }, text);
+  // The call ends as soon as the TwiML does. A second of silence after the message keeps the line open until the
+  // last word has been heard; callers have reported it cut off mid-word.
+  twiml.pause({ length: 1 });
 
   return twimlResponse(twiml);
 }
