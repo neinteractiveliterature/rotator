@@ -63,7 +63,14 @@ async function processSentrySourceMaps(dir: string) {
   const authToken = process.env.SENTRY_AUTH_TOKEN;
   const org = process.env.SENTRY_ORG;
   const project = process.env.SENTRY_PROJECT;
-  const sentry = createSentrySDK({ token: authToken, org, project });
+  // limitToTarget: false, because otherwise the CLI limits the session to the project and refuses the call that
+  // finishes an upload, which belongs to the organization
+  const sentry = createSentrySDK({
+    token: authToken,
+    org,
+    project,
+    limitToTarget: false,
+  });
 
   // Injecting is a local file operation, so it always runs
   await sentry.sourcemap.inject({ directory: dir });
