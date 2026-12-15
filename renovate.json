@@ -7,6 +7,13 @@
       "automerge": true
     },
     {
+      "description": "Batch routine npm updates into one PR instead of one PR per package. Major updates stay separate so they can be reviewed on their own, and so do packages at 0.x, where semver treats any update as potentially breaking.",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentVersion": "!/^0\\./",
+      "groupName": "npm non-major dependencies"
+    },
+    {
       "matchDepTypes": ["devDependencies"],
       "automerge": true
     }
