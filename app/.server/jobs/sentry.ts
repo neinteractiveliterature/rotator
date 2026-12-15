@@ -38,21 +38,3 @@ export function withSentry<TEvent, TResult>(
   if (!dsn) return handler;
   return Sentry.wrapHandler(handler, { captureTimeoutWarning: true });
 }
-
-/**
- * Wraps the per-record callback given to processPartialResponse. withSentry alone isn't enough: BatchProcessor catches
- * each record's error and turns it into a batchItemFailures entry, so the handler returns normally and Sentry would
- * never see it. Capturing here and rethrowing keeps the partial-batch behavior.
- */
-export function captureRecordErrors<TRecord>(
-  recordHandler: (record: TRecord) => Promise<void>,
-): (record: TRecord) => Promise<void> {
-  return async (record) => {
-    try {
-      await recordHandler(record);
-    } catch (e) {
-      Sentry.captureException(e);
-      throw e;
-    }
-  };
-}

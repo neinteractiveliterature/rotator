@@ -3,5 +3,5 @@
 export { notifyTextReceivedJob } from "./notifyTextReceived";
 export { notifyVoicemailReceivedJob } from "./notifyVoicemailReceived";
 export { sendPostCallTextJob } from "./sendPostCallText";
-export { dispatchJob } from "./defineJob";
+export { jobs } from "./defineJob";
 export type { JobContext } from "./jobContext.server";

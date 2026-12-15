@@ -1,8 +1,6 @@
 /* eslint-disable @typescript-eslint/triple-slash-reference */
 /// <reference path="./.sst/platform/config.d.ts" />
 
-import type { Output } from "@pulumi/pulumi";
-
 const COPY_FILES = [
   {
     from: "drizzle",
@@ -83,31 +81,6 @@ async function processSentrySourceMaps(dir: string) {
   await deleteSourceMaps(dir);
 }
 
-export function buildAndRunMigrator(databaseUrl: string | Output<string>) {
-  const migrator = new sst.aws.Function("MigratorFn", {
-    handler: "drizzle/migrate.handler",
-    copyFiles: COPY_FILES,
-    timeout: "10 minutes",
-    environment: {
-      DATABASE_URL: databaseUrl,
-    },
-    runtime: "nodejs22.x",
-    nodejs: {
-      loader: {
-        ".node": "file",
-        ".pem": "text",
-      },
-    },
-  });
-  const migratorInvocation = new aws.lambda.Invocation("MigratorInvocation", {
-    functionName: migrator.name,
-    input: JSON.stringify({
-      now: new Date().toISOString(),
-    }),
-  });
-  return { migrator, migratorInvocation };
-}
-
 export default $config({
   app(input) {
     return {
@@ -132,16 +105,33 @@ export default $config({
 
     const release = await sentryRelease();
 
-    const { migratorInvocation } = buildAndRunMigrator(DATABASE_URL.value);
+    // Runs the migrations on every deploy (drizzle/migrate.ts). Whatever runs app code depends on the invocation, so
+    // that it isn't deployed before the schema it expects.
+    const { databaseMigratorInfra } = await import("@ballast-js/database/sst");
+    const migrator = databaseMigratorInfra({
+      handler: "drizzle/migrate.handler",
+      copyFiles: COPY_FILES,
+      environment: {
+        DATABASE_URL: DATABASE_URL.value,
+      },
+      runtime: "nodejs22.x",
+      nodejs: {
+        loader: {
+          ".node": "file",
+          ".pem": "text",
+        },
+      },
+    });
+
+    // Anything in JobsDLQ is a job that failed all of its attempts. This topic hears about it in production; add the
+    // subscriptions (email, Slack, ...) that should.
+    const alertsTopic =
+      $app.stage === "production" ? new aws.sns.Topic("JobsAlerts") : undefined;
 
     // Side effects of Twilio webhooks (texts and emails to responders) run as background jobs, so a slow or retried
     // webhook can't send them twice. Every job shares this one queue and is dispatched by name (app/.server/jobs).
-    const jobsDlq = new sst.aws.Queue("JobsDLQ");
-    const jobsQueue = new sst.aws.Queue("Jobs", {
-      // 6x the consumer's timeout, AWS's rule of thumb, so a slow job isn't redelivered while still running
-      visibilityTimeout: "6 minutes",
-      dlq: jobsDlq.arn,
-    });
+    const { jobsQueueInfra } = await import("@ballast-js/jobs/sst");
+    const jobs = jobsQueueInfra("Jobs", { alarmTopicArn: alertsTopic?.arn });
 
     // The jobs consumer and the web app both talk to the database, SMTP and Twilio
     const appEnvironment = {
@@ -160,45 +150,20 @@ export default $config({
       TWILIO_AUTH_TOKEN: TWILIO_AUTH_TOKEN.value,
       TWILIO_SID: TWILIO_SID.value,
       JOB_ADAPTER: "sqs",
-      JOBS_QUEUE_URL: jobsQueue.url,
+      JOBS_QUEUE_URL: jobs.queue.url,
     };
 
-    // Anything in JobsDLQ is a job that failed all of its attempts. Sentry sees a handler that throws, but not one the
-    // Lambda runtime kills (timeout, out of memory), so this alarm is what makes either case visible. It notifies the
-    // JobsAlerts topic; add the subscriptions (email, Slack, ...) that should hear about it.
-    if ($app.stage === "production") {
-      const alertsTopic = new aws.sns.Topic("JobsAlerts");
-      new aws.cloudwatch.MetricAlarm("JobsDlqNotEmpty", {
-        name: `${$app.name}-${$app.stage}-JobsDlqNotEmpty`,
-        alarmDescription:
-          "A background job failed all of its attempts and is waiting in the dead-letter queue (JobsDLQ). Inspect and redrive or delete the message.",
-        namespace: "AWS/SQS",
-        metricName: "ApproximateNumberOfMessagesVisible",
-        dimensions: { QueueName: jobsDlq.nodes.queue.name },
-        statistic: "Maximum",
-        period: 300,
-        evaluationPeriods: 1,
-        threshold: 0,
-        comparisonOperator: "GreaterThanThreshold",
-        // An idle queue may publish no datapoints at all, which is the healthy case
-        treatMissingData: "notBreaching",
-        alarmActions: [alertsTopic.arn],
-        okActions: [alertsTopic.arn],
-      });
-    }
-
-    jobsQueue.subscribe(
+    jobs.subscribe(
       {
         handler: "app/.server/jobs/handler.handler",
         runtime: "nodejs22.x",
         nodejs: { sourcemap: true, loader: { ".node": "file" } },
         copyFiles: COPY_FILES,
         hook: { postbuild: (dir) => processSentrySourceMaps(dir) },
-        timeout: "1 minute",
         memory: "256 MB",
         environment: appEnvironment,
       },
-      { batch: { partialResponses: true } },
+      { dependsOn: [migrator.invocation] },
     );
 
     new sst.aws.React(
@@ -211,7 +176,7 @@ export default $config({
         environment: appEnvironment,
         permissions: [
           // lets .perform() enqueue jobs
-          { actions: ["sqs:SendMessage"], resources: [jobsQueue.arn] },
+          { actions: ["sqs:SendMessage"], resources: [jobs.queue.arn] },
         ],
         server: {
           runtime: "nodejs22.x",
@@ -230,7 +195,7 @@ export default $config({
           },
         },
       },
-      { dependsOn: [migratorInvocation] },
+      { dependsOn: [migrator.invocation] },
     );
   },
 });
