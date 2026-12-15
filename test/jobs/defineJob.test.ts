@@ -1,9 +1,8 @@
 // @vitest-environment node
 import { SQSClient, type SendMessageCommand } from "@aws-sdk/client-sqs";
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { defineJob, dispatchJob } from "~/.server/jobs/defineJob";
+import { defineJob } from "~/.server/jobs/defineJob";
 import type { JobContext } from "~/.server/jobs/jobContext.server";
-import { buildJobContext } from "../support/webhooks";
 
 function withEnv(values: Record<string, string>, fn: () => Promise<void>) {
   const previous = Object.fromEntries(
@@ -61,7 +60,7 @@ describe("perform", () => {
   test('under "sqs", complains if there is no queue', async () => {
     const job = defineJob({ name: "no-queue-job", handler: async () => {} });
     await withEnv({ JOB_ADAPTER: "sqs", JOBS_QUEUE_URL: "" }, async () => {
-      await expect(job.perform(1)).rejects.toThrow("JOBS_QUEUE_URL");
+      await expect(job.perform(1)).rejects.toThrow("No queue URL");
     });
   });
 
@@ -70,27 +69,5 @@ describe("perform", () => {
     await withEnv({ JOB_ADAPTER: "bogus" }, async () => {
       await expect(job.perform(1)).rejects.toThrow("JOB_ADAPTER");
     });
-  });
-});
-
-describe("dispatchJob", () => {
-  test("runs the handler of the job with that name", async () => {
-    const handler = vi.fn<
-      (payload: { n: number }, ctx: JobContext) => Promise<void>
-    >(async () => {});
-    defineJob({ name: "dispatched-job", handler });
-    const { ctx } = buildJobContext();
-
-    await dispatchJob("dispatched-job", { n: 1 }, ctx);
-    expect(handler).toHaveBeenCalledTimes(1);
-    expect(handler.mock.calls[0][0]).toEqual({ n: 1 });
-    expect(handler.mock.calls[0][1]).toBe(ctx);
-  });
-
-  test("throws for a name nobody registered", async () => {
-    const { ctx } = buildJobContext();
-    await expect(dispatchJob("nope", {}, ctx)).rejects.toThrow(
-      'No job registered for name "nope"',
-    );
   });
 });

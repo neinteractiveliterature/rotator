@@ -1,11 +1,3 @@
-import { migrate } from "drizzle-orm/node-postgres/migrator";
-import { connectDb } from "./db";
+import { createMigratorHandler } from "@ballast-js/database/migrator";
 
-export async function handler() {
-  const db = connectDb();
-  await migrate(db, {
-    migrationsFolder: "./drizzle",
-  });
-
-  console.log("migrator success");
-}
+export const handler = createMigratorHandler();
