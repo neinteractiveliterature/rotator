@@ -58,7 +58,10 @@ async function sentryRelease() {
 // plugin during `react-router build`.)
 async function processSentrySourceMaps(dir: string) {
   await loadSentryBuildEnv();
-  const { default: createSentrySDK } = await import("@sentry/cli");
+  // Not a literal, so that SST's esbuild leaves the CLI for Node to load from node_modules. Bundled into the config, it
+  // can't find the files it loads lazily and the deploy fails
+  const specifier: string = "@sentry/cli";
+  const { default: createSentrySDK } = (await import(specifier)) as typeof import("@sentry/cli");
 
   const authToken = process.env.SENTRY_AUTH_TOKEN;
   const org = process.env.SENTRY_ORG;
