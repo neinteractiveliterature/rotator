@@ -1041,9 +1041,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/database@https://github.com/ballast-js/ballast.git#workspace=@ballast-js/database&commit=77020595694d0432a3bd4ec2591847acd224b22e":
-  version: 0.0.0
-  resolution: "@ballast-js/database@https://github.com/ballast-js/ballast.git#workspace=%40ballast-js%2Fdatabase&commit=77020595694d0432a3bd4ec2591847acd224b22e"
+"@ballast-js/database@npm:^0.1.0":
+  version: 0.1.0
+  resolution: "@ballast-js/database@npm:0.1.0"
   peerDependencies:
     drizzle-orm: ^0.45.4
     pg: ^8.13.0
@@ -1051,13 +1051,13 @@ __metadata:
   peerDependenciesMeta:
     react-router:
       optional: true
-  checksum: 10c0/75997d3727853560b0c0595865fef0ec90ea93184c40bedae086b162600cbd927878f6f4db772639a5e125bc25717df3c3d50ea993c1ffc2b39bb1b0cb01cb45
+  checksum: 10c0/268cc5c204584191cc414c46de3842f41501406b4cbd30f57d66deb442bdb4d92094e967cc4d1469068bca7180def3a461bf63383d47a1660c446bf8ef269ec6
   languageName: node
   linkType: hard
 
-"@ballast-js/jobs@https://github.com/ballast-js/ballast.git#workspace=@ballast-js/jobs&commit=77020595694d0432a3bd4ec2591847acd224b22e":
-  version: 0.0.0
-  resolution: "@ballast-js/jobs@https://github.com/ballast-js/ballast.git#workspace=%40ballast-js%2Fjobs&commit=77020595694d0432a3bd4ec2591847acd224b22e"
+"@ballast-js/jobs@npm:^0.1.0":
+  version: 0.1.0
+  resolution: "@ballast-js/jobs@npm:0.1.0"
   dependencies:
     "@types/aws-lambda": "npm:^8.10.0"
   peerDependencies:
@@ -1068,7 +1068,7 @@ __metadata:
       optional: true
     "@aws-sdk/client-sqs":
       optional: true
-  checksum: 10c0/9baf3a19d3e27d6baa9324ccb598642c5ba4c2f68baff96b496f0cbe46ca719e282ec7a98188b85ebf8232bd1af0a2ee9e19163fd8d4706dffd85ab3744f2f6f
+  checksum: 10c0/9a91d75271a4a65d6d6d7b474c4f90c47ddaf6e1dffd55735a178c884d4be7e9c794d74f38e02d2047f3978577f655ba5ef6fb5a7669ab1caf048272179ddeb3
   languageName: node
   linkType: hard
 
@@ -9241,8 +9241,8 @@ __metadata:
     "@aws-sdk/client-sqs": "npm:^3.1161.0"
     "@babel/core": "npm:^8.0.0"
     "@babel/preset-typescript": "npm:^8.0.0"
-    "@ballast-js/database": "https://github.com/ballast-js/ballast.git#workspace=@ballast-js/database&commit=77020595694d0432a3bd4ec2591847acd224b22e"
-    "@ballast-js/jobs": "https://github.com/ballast-js/ballast.git#workspace=@ballast-js/jobs&commit=77020595694d0432a3bd4ec2591847acd224b22e"
+    "@ballast-js/database": "npm:^0.1.0"
+    "@ballast-js/jobs": "npm:^0.1.0"
     "@codemirror/commands": "npm:^6.10.1"
     "@codemirror/lang-html": "npm:^6.4.9"
     "@codemirror/language": "npm:^6.10.8"

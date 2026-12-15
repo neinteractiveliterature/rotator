@@ -15,8 +15,8 @@
   "dependencies": {
     "@aws-lambda-powertools/batch": "^2.36.0",
     "@aws-sdk/client-sqs": "^3.1161.0",
-    "@ballast-js/database": "https://github.com/ballast-js/ballast.git#workspace=@ballast-js/database&commit=77020595694d0432a3bd4ec2591847acd224b22e",
-    "@ballast-js/jobs": "https://github.com/ballast-js/ballast.git#workspace=@ballast-js/jobs&commit=77020595694d0432a3bd4ec2591847acd224b22e",
+    "@ballast-js/database": "^0.1.0",
+    "@ballast-js/jobs": "^0.1.0",
     "@codemirror/commands": "^6.10.1",
     "@codemirror/lang-html": "^6.4.9",
     "@codemirror/language": "^6.10.8",
