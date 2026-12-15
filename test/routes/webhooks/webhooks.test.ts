@@ -127,6 +127,8 @@ describe("incoming call", () => {
       ),
     );
     expect(body).toContain("Nobody home");
+    // A pause after the message, so the call doesn't end before the last word is heard
+    expect(body).toMatch(/<\/Say><Pause length="1"\/>/);
   });
 });
 
