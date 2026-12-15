@@ -58,12 +58,22 @@ async function sentryRelease() {
 // plugin during `react-router build`.)
 async function processSentrySourceMaps(dir: string) {
   await loadSentryBuildEnv();
-  const { default: createSentrySDK } = await import("@sentry/cli");
+  // Not a literal, so that SST's esbuild leaves the CLI for Node to load from node_modules. Bundled into the config, it
+  // can't find the files it loads lazily and the deploy fails
+  const specifier: string = "@sentry/cli";
+  const { default: createSentrySDK } = (await import(specifier)) as typeof import("@sentry/cli");
 
   const authToken = process.env.SENTRY_AUTH_TOKEN;
   const org = process.env.SENTRY_ORG;
   const project = process.env.SENTRY_PROJECT;
-  const sentry = createSentrySDK({ token: authToken, org, project });
+  // limitToTarget: false, because otherwise the CLI limits the session to the project and refuses the call that
+  // finishes an upload, which belongs to the organization
+  const sentry = createSentrySDK({
+    token: authToken,
+    org,
+    project,
+    limitToTarget: false,
+  });
 
   // Injecting is a local file operation, so it always runs
   await sentry.sourcemap.inject({ directory: dir });
