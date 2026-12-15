@@ -60,10 +60,10 @@ async function sentryRelease() {
 // plugin during `react-router build`.)
 async function processSentrySourceMaps(dir: string) {
   await loadSentryBuildEnv();
-  const { default: SentryCLI } = await import("@sentry/cli");
+  const { SentryCli } = await import("@sentry/cli");
 
   // Injecting is a local file operation, so it always runs
-  await new SentryCLI(null, {}).execute(["sourcemaps", "inject", dir], true);
+  await new SentryCli(null, {}).execute(["sourcemaps", "inject", dir], true);
 
   const authToken = process.env.SENTRY_AUTH_TOKEN;
   const org = process.env.SENTRY_ORG;
@@ -73,7 +73,7 @@ async function processSentrySourceMaps(dir: string) {
       "[Sentry] Skipping Lambda sourcemap upload: set SENTRY_AUTH_TOKEN, SENTRY_ORG and SENTRY_PROJECT",
     );
   } else {
-    await new SentryCLI(null, { authToken, org, project }).execute(
+    await new SentryCli(null, { authToken, org, project }).execute(
       ["sourcemaps", "upload", dir],
       true,
     );
