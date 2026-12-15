@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { Authenticator } from "remix-auth";
+import type { OAuth2Strategy } from "remix-auth/oauth2";
 import { Strategy } from "remix-auth/strategy";
 import { RouterContextProvider, redirect } from "react-router";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
@@ -121,8 +122,7 @@ describe("site admin required layout", () => {
 });
 
 /** Stands in for the OAuth2 flow: "authenticates" every request as the given result */
-class FakeOAuth2Strategy extends Strategy<AuthResult, never> {
-  name = "oauth2";
+class FakeOAuth2Strategy extends Strategy<AuthResult, OAuth2Strategy.CallbackOptions> {
   constructor(private result: AuthResult) {
     super(async () => result);
   }
@@ -132,9 +132,7 @@ class FakeOAuth2Strategy extends Strategy<AuthResult, never> {
 }
 
 function authenticatorFor(result: AuthResult) {
-  const authenticator = new Authenticator<AuthResult>();
-  authenticator.use(new FakeOAuth2Strategy(result), "oauth2");
-  return authenticator;
+  return new Authenticator({ strategies: { oauth2: new FakeOAuth2Strategy(result) } });
 }
 
 describe("OAuth redirect", () => {

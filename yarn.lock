@@ -1258,13 +1258,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@edgefirst-dev/data@npm:^0.0.4":
-  version: 0.0.4
-  resolution: "@edgefirst-dev/data@npm:0.0.4"
-  checksum: 10c0/0de174cd5a3afe01e419b569fe3c66cf8aab6fa07b6216792aab55e54deeecd4513b6c039203f03eda34898172e8c01afdcdf0745a98842dfd40ae6b54bba33d
-  languageName: node
-  linkType: hard
-
 "@esbuild-kit/core-utils@npm:^3.3.2":
   version: 3.3.2
   resolution: "@esbuild-kit/core-utils@npm:3.3.2"
@@ -2171,13 +2164,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mjackson/headers@npm:^0.10.0":
-  version: 0.10.0
-  resolution: "@mjackson/headers@npm:0.10.0"
-  checksum: 10c0/eafc2c18aecc6bbd0905de8bec8e53ea3b2de840841cfac5892b6bbca3d9fd50573d0e248e10ba502264618ed0bdf5687b3282949ecc36a746a792d1d5d61752
-  languageName: node
-  linkType: hard
-
 "@neinteractiveliterature/litform-codemirror@npm:^0.37.0":
   version: 0.37.0
   resolution: "@neinteractiveliterature/litform-codemirror@npm:0.37.0"
@@ -2582,55 +2568,6 @@ __metadata:
   version: 1.43.0
   resolution: "@opentelemetry/semantic-conventions@npm:1.43.0"
   checksum: 10c0/ea4b4b07c9414b0c5e7ce7349f608cb2572d16922d96077fb0882b59f173ec9b94aada74896bd5dd4aeb1759924503bd5a34b6dc2847a84c36f71626a0578ec4
-  languageName: node
-  linkType: hard
-
-"@oslojs/asn1@npm:1.0.0":
-  version: 1.0.0
-  resolution: "@oslojs/asn1@npm:1.0.0"
-  dependencies:
-    "@oslojs/binary": "npm:1.0.0"
-  checksum: 10c0/993856b931cb0087fa6a6323f09de388aa20fbab3322acdb178a7c35fcd05983c44c7a47bac7364cd96b45125c27586265e8fc9fec733d3183ffc56b6bec2634
-  languageName: node
-  linkType: hard
-
-"@oslojs/binary@npm:1.0.0":
-  version: 1.0.0
-  resolution: "@oslojs/binary@npm:1.0.0"
-  checksum: 10c0/d416a393af23f42b50c6f8412a3a6d94a84707c2006511abce1c4bed680c22ed2247ccb442b09237fa78ca06c355875573d1c08ccba2942f292ec0534310e4f8
-  languageName: node
-  linkType: hard
-
-"@oslojs/crypto@npm:1.0.1":
-  version: 1.0.1
-  resolution: "@oslojs/crypto@npm:1.0.1"
-  dependencies:
-    "@oslojs/asn1": "npm:1.0.0"
-    "@oslojs/binary": "npm:1.0.0"
-  checksum: 10c0/a1b3e4875f3df8bf357dd2b59e1d55ced099227bbeb0975b48bf8e001002780575c5df9e7c174bcc42f89713ed9ad4a965e181e835ff569ccaa3b258781a615b
-  languageName: node
-  linkType: hard
-
-"@oslojs/encoding@npm:0.4.1":
-  version: 0.4.1
-  resolution: "@oslojs/encoding@npm:0.4.1"
-  checksum: 10c0/e3ccee039f385cca8a53afb1584c85d66d3685e20142649aab8f6e7f71ea11e026861e60e3d61de8d34a78adf9049e6da6813e3de51ba2b86239a4200c08ee76
-  languageName: node
-  linkType: hard
-
-"@oslojs/encoding@npm:1.1.0":
-  version: 1.1.0
-  resolution: "@oslojs/encoding@npm:1.1.0"
-  checksum: 10c0/5553a0974dca60e1a8b247b7b97abcb141cc7ee4e22444f424a07921d6a5f76a43c316f3ee669222787fdef6549f8749cc6d68ff5a631e2542521c56fe36417f
-  languageName: node
-  linkType: hard
-
-"@oslojs/jwt@npm:0.2.0":
-  version: 0.2.0
-  resolution: "@oslojs/jwt@npm:0.2.0"
-  dependencies:
-    "@oslojs/encoding": "npm:0.4.1"
-  checksum: 10c0/aadcda3e5274293e07fca6842ef4f4dccecce11b1f7e655ad2f042983233eb5d121db981e9f64451b66abb417b66744371ce29743282df7319d40b420c3c93be
   languageName: node
   linkType: hard
 
@@ -3452,10 +3389,42 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@remix-run/headers@npm:^1.0.1, @remix-run/headers@npm:^1.1.2":
+  version: 1.1.2
+  resolution: "@remix-run/headers@npm:1.1.2"
+  checksum: 10c0/8a7f4b1de430b32568e5cf32d51fcea1744c5cb059ed2280a14417e465b3319e30a8fef4a9cd9afb9d761b6f103a1e7feb45a8313a79bdb606b207def777841d
+  languageName: node
+  linkType: hard
+
+"@remix-run/html-template@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "@remix-run/html-template@npm:1.0.0"
+  checksum: 10c0/57d111c126831d2aaf3ee7ce07bde113c94d92b886dc7ec7c47e07c3f4d3bdcd481b510b617656e27a60ac64d90be1014b7eeed9da9ea1d8624e3df727b4fa65
+  languageName: node
+  linkType: hard
+
+"@remix-run/mime@npm:^1.0.1":
+  version: 1.0.1
+  resolution: "@remix-run/mime@npm:1.0.1"
+  checksum: 10c0/230186bc12ddacad90e6206e8a21c103b53c164c726220070fe3014998c1fbc701c6c329a51df780022c552dd5ad9018245da6f9cddd7d4c49c96d7820d1e148
+  languageName: node
+  linkType: hard
+
 "@remix-run/node-fetch-server@npm:^0.14.1":
   version: 0.14.2
   resolution: "@remix-run/node-fetch-server@npm:0.14.2"
   checksum: 10c0/fec6abbad4af31619339771581c7be9af13f2b2f4afc5b5322d7a9e16bb78eff0f66b8972e026bc2f8461d5dfe9d1ac99b0f5a6b700545dd92b1d3c286503384
+  languageName: node
+  linkType: hard
+
+"@remix-run/response@npm:^1.0.2":
+  version: 1.0.4
+  resolution: "@remix-run/response@npm:1.0.4"
+  dependencies:
+    "@remix-run/headers": "npm:^1.1.2"
+    "@remix-run/html-template": "npm:^1.0.0"
+    "@remix-run/mime": "npm:^1.0.1"
+  checksum: 10c0/2381c3a9ab2cf77d32eff010814981066b6a4cc03d7722de77b861ecae7e187b9f808f2617bcb43f5bfa554e01852bbdeb26ea87efa5e8dd3aae50b6f5488b7c
   languageName: node
   linkType: hard
 
@@ -3819,6 +3788,99 @@ __metadata:
   version: 4.71.0
   resolution: "@rollup/rollup-win32-x64-msvc@npm:4.71.0"
   conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@sdxc/crypto@npm:^2026.12.8":
+  version: 2026.12.14
+  resolution: "@sdxc/crypto@npm:2026.12.14"
+  dependencies:
+    "@sdxc/iife": "npm:2026.10.23"
+    "@sdxc/result": "npm:2026.10.13"
+  peerDependencies:
+    "@remix-run/data-schema": ^1.0.2
+    "@sdxc/cli": 2026.12.8
+  peerDependenciesMeta:
+    "@remix-run/data-schema":
+      optional: true
+    "@sdxc/cli":
+      optional: true
+  bin:
+    sdxc-crypto: dist/cli.js
+  checksum: 10c0/7a8798819189567d7a1b5c8c57dfb26ecabde5e2d941f36ff3c6f6c5297b41f9897ba5012a90380222b91c3408b79ce57fcc565c539c2acc78492e0e43df7898
+  languageName: node
+  linkType: hard
+
+"@sdxc/duration@npm:2026.10.13":
+  version: 2026.10.13
+  resolution: "@sdxc/duration@npm:2026.10.13"
+  dependencies:
+    "@sdxc/result": "npm:2026.10.13"
+  checksum: 10c0/849b8099c845866a1424ea02f2295fca630d828dc6434e245235a1ea81726aa5aa02fe99f700d0fa4613446f43db38397815780f0835bbafca3c53769e234433
+  languageName: node
+  linkType: hard
+
+"@sdxc/iife@npm:2026.10.23, @sdxc/iife@npm:^2026.10.23":
+  version: 2026.10.23
+  resolution: "@sdxc/iife@npm:2026.10.23"
+  checksum: 10c0/e8d69ecd712d7803211112c6697b76567bbd14f0d85aab96110393e3efa4bcf640386240172c185c839fa7d8e8f584647a66e9588468943c265b6889494da1f0
+  languageName: node
+  linkType: hard
+
+"@sdxc/jwt@npm:^2026.12.9":
+  version: 2026.12.9
+  resolution: "@sdxc/jwt@npm:2026.12.9"
+  dependencies:
+    "@sdxc/duration": "npm:2026.10.13"
+    "@sdxc/result": "npm:2026.10.13"
+    "@sdxc/uuid": "npm:2026.12.9"
+    jose: "npm:^6.2.13"
+  peerDependencies:
+    "@remix-run/data-schema": ^1.0.2
+    "@sdxc/cli": 2026.12.8
+  peerDependenciesMeta:
+    "@remix-run/data-schema":
+      optional: true
+    "@sdxc/cli":
+      optional: true
+  bin:
+    sdxc-jwt: dist/cli.js
+  checksum: 10c0/d2e529ba517317ca3ad938f390a4e89f465c2c50c58f635b865d5ea6ef3c04facf455bc70c63155f8cd87bd2a63a4899996937eeb5d344c71920a4c837134fe2
+  languageName: node
+  linkType: hard
+
+"@sdxc/result@npm:2026.10.13":
+  version: 2026.10.13
+  resolution: "@sdxc/result@npm:2026.10.13"
+  dependencies:
+    "@sdxc/types": "npm:2026.10.13"
+  checksum: 10c0/92cc6dd96e69244065228de301c6c4225f6f4cf2724dd192ccf47c7249aedf33cbc0621fbf7afafe87515b236fb36bd2996590c9d79fabe067560cfe60b6a5e1
+  languageName: node
+  linkType: hard
+
+"@sdxc/types@npm:2026.10.13":
+  version: 2026.10.13
+  resolution: "@sdxc/types@npm:2026.10.13"
+  checksum: 10c0/4ea5764cee35789f882e8e3b14cbc0e4c176a7a350115b53f1b3b954fd0c178ad370d1d8fbf0b3903b9126c28021a08dcedd8dad0ba5cd31c7f96819445d1ab3
+  languageName: node
+  linkType: hard
+
+"@sdxc/uuid@npm:2026.12.9":
+  version: 2026.12.9
+  resolution: "@sdxc/uuid@npm:2026.12.9"
+  dependencies:
+    "@sdxc/result": "npm:2026.10.13"
+  peerDependencies:
+    "@remix-run/data-schema": ^1.0.2
+    "@sdxc/cli": 2026.12.8
+  peerDependenciesMeta:
+    "@remix-run/data-schema":
+      optional: true
+    "@sdxc/cli":
+      optional: true
+  bin:
+    sdxc-uuid: dist/cli.js
+  checksum: 10c0/ddf3d761362505d6e8e3983446d796b3a599ab23427965f1afa9c3aeedba2e909978b1eda69578d0c6952cdaf06c923965d4dcb931db35c5de8748450c9f4879
   languageName: node
   linkType: hard
 
@@ -5312,17 +5374,6 @@ __metadata:
   version: 6.2.1
   resolution: "ansi-styles@npm:6.2.1"
   checksum: 10c0/5d1ec38c123984bcedd996eac680d548f31828bd679a66db2bdf11844634dde55fec3efa9c6bb1d89056a5e79c1ac540c4c784d592ea1d25028a92227d2f2d5c
-  languageName: node
-  linkType: hard
-
-"arctic@npm:^3.0.0":
-  version: 3.7.0
-  resolution: "arctic@npm:3.7.0"
-  dependencies:
-    "@oslojs/crypto": "npm:1.0.1"
-    "@oslojs/encoding": "npm:1.1.0"
-    "@oslojs/jwt": "npm:0.2.0"
-  checksum: 10c0/253b083289200d2bb956700cfe5faf9fbdf020941047808e70a1288d4b9c0c455a1807bf918eba600247e04428b42339e85ce7d520b4e2a4cecf50be76964adf
   languageName: node
   linkType: hard
 
@@ -7256,7 +7307,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jose@npm:^6.0.8":
+"jose@npm:^6.0.8, jose@npm:^6.2.13":
   version: 6.3.1
   resolution: "jose@npm:6.3.1"
   checksum: 10c0/3d5389b9de826b1ec2a51677ba41b986f2c034ee5505c39290ba8d5f925c46cd23e563c1fee39891b129060aeea99102ffabb0ad37ab3510d48cdd28479c15df
@@ -8760,23 +8811,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"remix-auth-oauth2@npm:^3.4.1":
-  version: 3.4.1
-  resolution: "remix-auth-oauth2@npm:3.4.1"
+"remix-auth@npm:^5.2.0":
+  version: 5.2.0
+  resolution: "remix-auth@npm:5.2.0"
   dependencies:
-    "@edgefirst-dev/data": "npm:^0.0.4"
-    "@mjackson/headers": "npm:^0.10.0"
-    arctic: "npm:^3.0.0"
-  peerDependencies:
-    remix-auth: ^4.0.0
-  checksum: 10c0/e3e88bcfb682821a4f050879794ba04bb6c96c2d3d0f0d9ad3c84ac420a1457d0b7ffc544e3516d21dae1aae00669b7778ef8f2b7d1af5716bc58ed9c1f20ff4
-  languageName: node
-  linkType: hard
-
-"remix-auth@npm:^4.2.0":
-  version: 4.2.0
-  resolution: "remix-auth@npm:4.2.0"
-  checksum: 10c0/e01f6e18acbac801584c0a0127c29846923e229fe5f630065fc4b277e0721a34405dbb6bdb4736be578653d60600cbdef2f0e1920817fbcde559882e7b2e03af
+    "@remix-run/headers": "npm:^1.0.1"
+    "@remix-run/response": "npm:^1.0.2"
+    "@sdxc/crypto": "npm:^2026.12.8"
+    "@sdxc/iife": "npm:^2026.10.23"
+    "@sdxc/jwt": "npm:^2026.12.9"
+    jose: "npm:^6.2.13"
+    type-fest: "npm:^5.2.0"
+  checksum: 10c0/3289203f0d1256ea916caa4fe0be2adecc7b97891d408b04149e8c1c0119117e49e0c8bfb28c04b2e398fb7a9f765694b08f4513e4157f86a53ff74df35f55f9
   languageName: node
   linkType: hard
 
@@ -9091,8 +9137,7 @@ __metadata:
     react-dom: "npm:^19.0.0"
     react-i18next: "npm:^18.0.0"
     react-router: "npm:8.5.4"
-    remix-auth: "npm:^4.2.0"
-    remix-auth-oauth2: "npm:^3.4.1"
+    remix-auth: "npm:^5.2.0"
     rollup: "npm:^4.55.2"
     sass-embedded: "npm:^1.85.0"
     sst: "npm:4.17.2"
@@ -9805,6 +9850,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"tagged-tag@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "tagged-tag@npm:1.0.0"
+  checksum: 10c0/91d25c9ffb86a91f20522cefb2cbec9b64caa1febe27ad0df52f08993ff60888022d771e868e6416cf2e72dab68449d2139e8709ba009b74c6c7ecd4000048d1
+  languageName: node
+  linkType: hard
+
 "tar@npm:^7.4.3":
   version: 7.5.22
   resolution: "tar@npm:7.5.22"
@@ -10013,6 +10065,15 @@ __metadata:
   dependencies:
     prelude-ls: "npm:^1.2.1"
   checksum: 10c0/7b3fd0ed43891e2080bf0c5c504b418fbb3e5c7b9708d3d015037ba2e6323a28152ec163bcb65212741fa5d2022e3075ac3c76440dbd344c9035f818e8ecee58
+  languageName: node
+  linkType: hard
+
+"type-fest@npm:^5.2.0":
+  version: 5.10.0
+  resolution: "type-fest@npm:5.10.0"
+  dependencies:
+    tagged-tag: "npm:^1.0.0"
+  checksum: 10c0/313c5d0e37a3f1cc82e942f3228f897623c8b54a63a8a95532d0c2c21ab200793caa70bd8904a83fd713eb28d87ba32468b09b345ef6efa25cecb345b467226f
   languageName: node
   linkType: hard
 
