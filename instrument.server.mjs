@@ -4,9 +4,6 @@ import { nodeProfilingIntegration } from "@sentry/profiling-node";
 Sentry.init({
   dsn: process.env.SENTRY_DSN,
 
-  // TEMPORARY: see the `[sentry-check]` lines in app/entry.server.tsx
-  debug: true,
-
   // Sentry 11 collects much more by default than 10 did (sendDefaultPii off). This keeps the 10 behavior: texts and
   // voicemail details are personal data.
   dataCollection: {
