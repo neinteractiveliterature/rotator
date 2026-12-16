@@ -1,3 +1,4 @@
+import { skipRoutineErrors } from "@ballast-js/errors/react-router";
 import * as Sentry from "@sentry/react-router";
 import { startTransition, StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
@@ -16,7 +17,7 @@ startTransition(() => {
   hydrateRoot(
     document,
     <StrictMode>
-      <HydratedRouter />
+      <HydratedRouter onError={skipRoutineErrors(Sentry.sentryOnError)} />
     </StrictMode>
   );
 });
