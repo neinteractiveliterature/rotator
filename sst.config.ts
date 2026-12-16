@@ -43,37 +43,7 @@ export default $config({
     };
   },
   async run() {
-    const APP_URL_BASE = new sst.Secret("APP_URL_BASE");
-    const DATABASE_URL = new sst.Secret("DATABASE_URL");
-    const DEFAULT_COUNTRY_CODE = new sst.Secret("DEFAULT_COUNTRY_CODE");
-    const OAUTH2_SERVER_BASE = new sst.Secret("OAUTH2_SERVER_BASE");
-    const OAUTH2_CLIENT_ID = new sst.Secret("OAUTH2_CLIENT_ID");
-    const OAUTH2_CLIENT_SECRET = new sst.Secret("OAUTH2_CLIENT_SECRET");
-    const SECRET_KEY_BASE = new sst.Secret("SECRET_KEY_BASE");
-    const SENTRY_DSN = new sst.Secret("SENTRY_DSN");
-    const SMTP_URL = new sst.Secret("SMTP_URL");
-    const TWILIO_AUTH_TOKEN = new sst.Secret("TWILIO_AUTH_TOKEN");
-    const TWILIO_SID = new sst.Secret("TWILIO_SID");
-
     const release = await sentryRelease();
-
-    // Runs the migrations on every deploy (drizzle/migrate.ts). Whatever runs app code depends on the invocation, so
-    // that it isn't deployed before the schema it expects.
-    const { databaseMigratorInfra } = await import("@ballast-js/database/sst");
-    const migrator = databaseMigratorInfra({
-      handler: "drizzle/migrate.handler",
-      copyFiles: COPY_FILES,
-      environment: {
-        DATABASE_URL: DATABASE_URL.value,
-      },
-      runtime: "nodejs22.x",
-      nodejs: {
-        loader: {
-          ".node": "file",
-          ".pem": "text",
-        },
-      },
-    });
 
     // Anything in JobsDLQ is a job that failed all of its attempts. This topic hears about it in production. AWS sends
     // an email subscriber a confirmation link, and nothing is delivered until it's clicked.
@@ -92,25 +62,41 @@ export default $config({
     const { jobsQueueInfra } = await import("@ballast-js/jobs/sst");
     const jobs = jobsQueueInfra("Jobs", { alarmTopicArn: alertsTopic?.arn });
 
-    // The jobs consumer and the web app both talk to the database, SMTP and Twilio
+    // The secrets and environment variables come from the manifest the app validates its settings against
+    // (app/.server/envManifest.ts). Every function that runs app code gets all of both.
+    const { configInfra } = await import("@ballast-js/config/sst");
+    const { manifest } = await import("./app/.server/envManifest");
+    const config = configInfra(manifest, {
+      SENTRY_DSN: new sst.Secret("SENTRY_DSN").value,
+      JOB_ADAPTER: "sqs",
+      JOBS_QUEUE_URL: jobs.queue.url,
+    });
     const appEnvironment = {
-      APP_URL_BASE: APP_URL_BASE.value,
-      DATABASE_URL: DATABASE_URL.value,
-      DEFAULT_COUNTRY_CODE: DEFAULT_COUNTRY_CODE.value,
-      OAUTH2_SERVER_BASE: OAUTH2_SERVER_BASE.value,
-      OAUTH2_CLIENT_ID: OAUTH2_CLIENT_ID.value,
-      OAUTH2_CLIENT_SECRET: OAUTH2_CLIENT_SECRET.value,
-      SECRET_KEY_BASE: SECRET_KEY_BASE.value,
-      SENTRY_DSN: SENTRY_DSN.value,
+      // The secrets are linked as well as set as plain variables, for now. Old code is briefly given a new function's
+      // settings during a deploy, so the variables can only go once code that reads the links is live.
+      ...Object.fromEntries(Object.entries(config.secrets).map(([name, secret]) => [name, secret.value])),
+      ...config.environment,
       // Read by the Sentry SDKs themselves, which otherwise tag every event with the default environment and no release
       SENTRY_ENVIRONMENT: $app.stage,
       ...(release ? { SENTRY_RELEASE: release } : {}),
-      SMTP_URL: SMTP_URL.value,
-      TWILIO_AUTH_TOKEN: TWILIO_AUTH_TOKEN.value,
-      TWILIO_SID: TWILIO_SID.value,
-      JOB_ADAPTER: "sqs",
-      JOBS_QUEUE_URL: jobs.queue.url,
     };
+
+    // Runs the migrations on every deploy (drizzle/migrate.ts). Whatever runs app code depends on the invocation, so
+    // that it isn't deployed before the schema it expects.
+    const { databaseMigratorInfra } = await import("@ballast-js/database/sst");
+    const migrator = databaseMigratorInfra({
+      handler: "drizzle/migrate.handler",
+      copyFiles: COPY_FILES,
+      environment: appEnvironment,
+      link: config.links,
+      runtime: "nodejs22.x",
+      nodejs: {
+        loader: {
+          ".node": "file",
+          ".pem": "text",
+        },
+      },
+    });
 
     jobs.subscribe(
       {
@@ -121,6 +107,7 @@ export default $config({
         hook: { postbuild: (dir) => processSentrySourceMaps(dir) },
         memory: "256 MB",
         environment: appEnvironment,
+        link: config.links,
       },
       { dependsOn: [migrator.invocation] },
     );
@@ -146,6 +133,8 @@ export default $config({
         transform: {
           // eslint-disable-next-line @typescript-eslint/no-unused-vars
           server(args, _opts, _name) {
+            // Linked to the server function alone: linking the component would also give them to the build command
+            args.link = $resolve([args.link]).apply(([link]) => [...(link ?? []), ...config.links]);
             if (args.copyFiles && Array.isArray(args.copyFiles)) {
               args.copyFiles.concat(COPY_FILES);
             } else {

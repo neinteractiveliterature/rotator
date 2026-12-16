@@ -5,9 +5,10 @@ import { OAuth2Strategy } from "remix-auth/oauth2";
 import type { Strategy } from "remix-auth/strategy";
 import { z } from "zod";
 import * as schema from "~/db/schema";
+import { env } from "~/.server/env";
 
 const jwkSet = createRemoteJWKSet(
-  new URL("/oauth/discovery/keys", process.env.OAUTH2_SERVER_BASE)
+  new URL("/oauth/discovery/keys", env().OAUTH2_SERVER_BASE)
 );
 
 const UserPayload = z.object({
@@ -80,11 +81,11 @@ export async function setupOAuth2(db: NodePgDatabase<typeof schema>) {
   const oauth2Strategy =
     await DBCachedOAuth2Strategy.loadOrDiscover<AuthResult>(
       db,
-      process.env.OAUTH2_SERVER_BASE ?? "",
+      env().OAUTH2_SERVER_BASE ?? "",
       {
-        clientId: process.env.OAUTH2_CLIENT_ID ?? "",
-        clientSecret: process.env.OAUTH2_CLIENT_SECRET ?? "",
-        redirectURI: new URL("/oauth/redirect", process.env.APP_URL_BASE),
+        clientId: env().OAUTH2_CLIENT_ID ?? "",
+        clientSecret: env().OAUTH2_CLIENT_SECRET ?? "",
+        redirectURI: new URL("/oauth/redirect", env().APP_URL_BASE),
         scopes: ["openid", "public"],
       },
       async ({ tokens }) => {

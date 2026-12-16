@@ -1,4 +1,5 @@
 import { createCookieSessionStorage } from "react-router";
+import { env } from "~/.server/env";
 
 type SessionData = {
   userId: number;
@@ -18,7 +19,7 @@ const { getSession, commitSession, destroySession } =
       // maxAge: 60,
       path: "/",
       sameSite: "lax",
-      secrets: [process.env.SECRET_KEY_BASE!],
+      secrets: [env().SECRET_KEY_BASE!],
       secure: true,
     },
   });

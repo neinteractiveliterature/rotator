@@ -11,13 +11,14 @@ import {
 import type { CountryCode } from "libphonenumber-js";
 import { createTransport } from "nodemailer";
 import { connectDb } from "drizzle/db";
+import { env } from "~/.server/env";
 
 const db = connectDb();
 
 const { authenticator, oauth2Strategy } = await setupOAuth2(db);
 
 const mailTransport = createTransport({
-  url: process.env.SMTP_URL,
+  url: env().SMTP_URL,
 });
 
 export const initializeContextMiddleware: MiddlewareFunction = async ({
@@ -31,10 +32,10 @@ export const initializeContextMiddleware: MiddlewareFunction = async ({
   context.set(authenticatorContext, authenticator);
   context.set(dbContext, db);
   context.set(readDbContext, db);
-  if (process.env.DEFAULT_COUNTRY_CODE) {
+  if (env().DEFAULT_COUNTRY_CODE) {
     context.set(
       defaultCountryCodeContext,
-      process.env.DEFAULT_COUNTRY_CODE as CountryCode,
+      env().DEFAULT_COUNTRY_CODE as CountryCode,
     );
   }
   context.set(mailTransportContext, mailTransport);
