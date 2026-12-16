@@ -13,9 +13,27 @@ import { errors } from "./.server/errors";
 
 errors.use(sentryAdapter(Sentry));
 
-export const handleError = Sentry.createSentryHandleError({
+const reportError = Sentry.createSentryHandleError({
   logErrors: true,
 });
+
+// TEMPORARY: server errors have stopped arriving in Sentry, and it doesn't happen locally. These `[sentry-check]` lines,
+// and `debug` in instrument.server.mjs, show where an event is lost. Remove them once that's known.
+Sentry.getClient()?.on("afterSendEvent", (event, response) => {
+  console.log("[sentry-check] sent", { type: event.type ?? "error", eventId: event.event_id, status: response.statusCode });
+});
+
+export const handleError: typeof reportError = async (error, args) => {
+  const client = Sentry.getClient();
+  console.log("[sentry-check] reporting", {
+    hasClient: !!client,
+    hasDsn: !!client?.getDsn(),
+    aborted: args.request.signal.aborted,
+  });
+  await reportError(error, args);
+  const flushed = await Sentry.flush(2000);
+  console.log("[sentry-check] done", { eventId: Sentry.lastEventId(), flushed });
+};
 
 export const streamTimeout = 5_000;
 
