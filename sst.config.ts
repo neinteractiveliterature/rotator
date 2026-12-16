@@ -25,9 +25,9 @@ async function sentryRelease() {
   }
 }
 
-// Maps the jobs Lambda's stack frames back to source in Sentry: injects debug IDs into the bundle, uploads its source
-// maps, and strips the .map files from the deployed zip. (The web app's source maps are uploaded by the Sentry Vite
-// plugin during `react-router build`.)
+// Maps a Lambda's stack frames back to source in Sentry: injects debug IDs into the bundle, uploads its source maps, and
+// strips the .map files from the deployed zip. Used for the jobs Lambda and the web server, which SST bundles itself.
+// (The browser's maps are uploaded by the Sentry Vite plugin during `react-router build`.)
 async function processSentrySourceMaps(dir: string) {
   const { uploadSourceMaps } = await import("@ballast-js/errors/sentry/sourcemaps");
   await uploadSourceMaps(dir);
@@ -144,6 +144,9 @@ export default $config({
             } else {
               args.copyFiles = COPY_FILES;
             }
+            // SST re-bundles the server build, so the maps the Sentry Vite plugin uploads don't match what runs
+            args.nodejs = $resolve([args.nodejs]).apply(([nodejs]) => ({ ...nodejs, sourcemap: true }));
+            args.hook = { postbuild: (dir) => processSentrySourceMaps(dir) };
           },
         },
       },
