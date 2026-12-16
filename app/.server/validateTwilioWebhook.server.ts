@@ -1,4 +1,5 @@
 import { validateRequest } from "twilio/lib/webhooks/webhooks";
+import { env } from "~/.server/env";
 
 export async function validateTwilioWebhook(request: Request) {
   const params = Object.fromEntries((await request.formData()).entries());
@@ -25,7 +26,7 @@ export async function validateTwilioWebhook(request: Request) {
   }
 
   const isValid = validateRequest(
-    process.env.TWILIO_AUTH_TOKEN ?? "",
+    env().TWILIO_AUTH_TOKEN ?? "",
     twilioSignature,
     webhookUrl.toString(),
     params

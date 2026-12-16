@@ -11,6 +11,7 @@ import {
 import type { CountryCode } from "libphonenumber-js";
 import { createTransport } from "nodemailer";
 import { connectDb } from "drizzle/db";
+import { env } from "~/.server/env";
 
 export async function getLoadContext() {
   const provider = new RouterContextProvider();
@@ -20,16 +21,16 @@ export async function getLoadContext() {
   const { authenticator, oauth2Strategy } = await setupOAuth2(db);
 
   const mailTransport = createTransport({
-    url: process.env.SMTP_URL,
+    url: env().SMTP_URL,
   });
 
   provider.set(authenticatorContext, authenticator);
   provider.set(dbContext, db);
   provider.set(readDbContext, db);
-  if (process.env.DEFAULT_COUNTRY_CODE) {
+  if (env().DEFAULT_COUNTRY_CODE) {
     provider.set(
       defaultCountryCodeContext,
-      process.env.DEFAULT_COUNTRY_CODE as CountryCode
+      env().DEFAULT_COUNTRY_CODE as CountryCode
     );
   }
   provider.set(mailTransportContext, mailTransport);

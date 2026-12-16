@@ -1,6 +1,7 @@
 import type { InferSelectModel } from "drizzle-orm";
 import { twimlCallResponse, twimlVoicemailResponse } from "./twimlUtils";
 import type { respondersTable, schedulesTable } from "~/db/schema";
+import { env } from "~/.server/env";
 
 export function callActiveShiftResponse({
   sayText,
@@ -24,7 +25,7 @@ export function callActiveShiftResponse({
       timeout: schedule.callTimeout,
       action: new URL(
         `/webhooks/called/${responder.id}`,
-        process.env.APP_URL_BASE
+        env().APP_URL_BASE
       ).toString(),
       method: "POST",
     },
@@ -45,7 +46,7 @@ export function voicemailResponse({
       timeout: schedule.voicemailSilenceTimeout,
       action: new URL(
         `/webhooks/voicemail`,
-        process.env.APP_URL_BASE
+        env().APP_URL_BASE
       ).toString(),
     },
   });

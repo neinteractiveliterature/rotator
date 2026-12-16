@@ -1,0 +1,23 @@
+/**
+ * The settings `sst.config.ts` gives the app's functions, and the secrets among them. `env.ts` validates against this and
+ * `sst.config.ts` creates the secrets and environment from it, so this file must import nothing from the app.
+ */
+import { defineConfig, deployed, secret, variable } from "@ballast-js/config";
+
+export const manifest = defineConfig({
+  // Required to deploy and in Lambda. Locally, set whichever ones the feature you're working on needs.
+  APP_URL_BASE: secret().optionalLocally(),
+  DATABASE_URL: secret().optionalLocally(),
+  DEFAULT_COUNTRY_CODE: secret().optionalLocally(),
+  OAUTH2_SERVER_BASE: secret().optionalLocally(),
+  OAUTH2_CLIENT_ID: secret().optionalLocally(),
+  OAUTH2_CLIENT_SECRET: secret().optionalLocally(),
+  SECRET_KEY_BASE: secret().optionalLocally(),
+  SMTP_URL: secret().optionalLocally(),
+  TWILIO_AUTH_TOKEN: secret().optionalLocally(),
+  TWILIO_SID: secret().optionalLocally(),
+  // An SST secret too, but passed as a plain variable: instrument.server.mjs reads it before any app code can
+  SENTRY_DSN: deployed().optionalLocally(),
+  JOB_ADAPTER: variable().optional(),
+  JOBS_QUEUE_URL: deployed().optionalLocally(),
+});

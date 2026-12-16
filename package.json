@@ -15,9 +15,10 @@
   "dependencies": {
     "@aws-lambda-powertools/batch": "^2.36.0",
     "@aws-sdk/client-sqs": "^3.1161.0",
-    "@ballast-js/database": "^0.2.0",
-    "@ballast-js/errors": "^0.3.0",
-    "@ballast-js/jobs": "^0.1.0",
+    "@ballast-js/config": "^0.4.0",
+    "@ballast-js/database": "^0.4.0",
+    "@ballast-js/errors": "^0.4.0",
+    "@ballast-js/jobs": "^0.4.0",
     "@codemirror/commands": "^6.10.1",
     "@codemirror/lang-html": "^6.4.9",
     "@codemirror/language": "^6.10.8",
