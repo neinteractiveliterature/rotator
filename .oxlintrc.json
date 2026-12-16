@@ -173,10 +173,7 @@
     },
     {
       "files": [
-        "app/routes/schedules/**/*.{ts,tsx}",
-        "app/routes/phone-numbers/**/*.{ts,tsx}",
-        "app/routes/responders/**/*.{ts,tsx}",
-        "app/routes/webhooks/**/*.{ts,tsx}"
+        "app/routes/**/*.{ts,tsx}"
       ],
       "rules": {
         "no-restricted-imports": [
