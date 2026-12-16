@@ -75,10 +75,17 @@ export default $config({
       },
     });
 
-    // Anything in JobsDLQ is a job that failed all of its attempts. This topic hears about it in production; add the
-    // subscriptions (email, Slack, ...) that should.
+    // Anything in JobsDLQ is a job that failed all of its attempts. This topic hears about it in production. AWS sends
+    // an email subscriber a confirmation link, and nothing is delivered until it's clicked.
     const alertsTopic =
       $app.stage === "production" ? new aws.sns.Topic("JobsAlerts") : undefined;
+    if (alertsTopic) {
+      new aws.sns.TopicSubscription("JobsAlertsEmail", {
+        topic: alertsTopic.arn,
+        protocol: "email",
+        endpoint: "natbudin@gmail.com",
+      });
+    }
 
     // Side effects of Twilio webhooks (texts and emails to responders) run as background jobs, so a slow or retried
     // webhook can't send them twice. Every job shares this one queue and is dispatched by name (app/.server/jobs).
