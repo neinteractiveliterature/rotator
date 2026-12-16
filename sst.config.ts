@@ -118,6 +118,9 @@ export default $config({
           dns: sst.cloudflare.dns(),
         },
         environment: appEnvironment,
+        // The secrets are linked to the server function alone (see `transform` below), except under `sst dev`, where the
+        // dev server is the command this component's links are given to
+        link: $dev ? config.links : [],
         permissions: [
           // lets .perform() enqueue jobs
           { actions: ["sqs:SendMessage"], resources: [jobs.queue.arn] },
