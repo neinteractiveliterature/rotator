@@ -12,34 +12,6 @@ const COPY_FILES = [
   },
 ];
 
-async function deleteSourceMaps(dir: string) {
-  const fs = await import("node:fs");
-  const path = await import("node:path");
-  for (const entry of await fs.promises.readdir(dir, {
-    withFileTypes: true,
-  })) {
-    const entryPath = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      await deleteSourceMaps(entryPath);
-    } else if (entry.name.endsWith(".map")) {
-      await fs.promises.rm(entryPath);
-    }
-  }
-}
-
-async function loadSentryBuildEnv() {
-  const fs = await import("node:fs");
-  const path = await import("node:path");
-  const envFilePath = path.join(process.cwd(), ".env.sentry-build-plugin");
-  if (!fs.existsSync(envFilePath)) return;
-  for (const line of fs.readFileSync(envFilePath, "utf-8").split("\n")) {
-    const match = line.match(/^([^=\s#][^=]*)=(.+)$/);
-    if (match && !process.env[match[1]]) {
-      process.env[match[1]] = match[2].trim();
-    }
-  }
-}
-
 // The release the Sentry SDKs tag events with. It has to match the release the web build's source maps are uploaded
 // under, which the Sentry build plugin names from GITHUB_SHA in CI and from the current git commit otherwise.
 async function sentryRelease() {
@@ -57,38 +29,8 @@ async function sentryRelease() {
 // maps, and strips the .map files from the deployed zip. (The web app's source maps are uploaded by the Sentry Vite
 // plugin during `react-router build`.)
 async function processSentrySourceMaps(dir: string) {
-  await loadSentryBuildEnv();
-  // Not a literal, so that SST's esbuild leaves the CLI for Node to load from node_modules. Bundled into the config, it
-  // can't find the files it loads lazily and the deploy fails
-  const specifier: string = "@sentry/cli";
-  const { default: createSentrySDK } = (await import(specifier)) as typeof import("@sentry/cli");
-
-  const authToken = process.env.SENTRY_AUTH_TOKEN;
-  const org = process.env.SENTRY_ORG;
-  const project = process.env.SENTRY_PROJECT;
-  // limitToTarget: false, because otherwise the CLI limits the session to the project and refuses the call that
-  // finishes an upload, which belongs to the organization
-  const sentry = createSentrySDK({
-    token: authToken,
-    org,
-    project,
-    limitToTarget: false,
-  });
-
-  // Injecting is a local file operation, so it always runs
-  await sentry.sourcemap.inject({ directory: dir });
-
-  if (!authToken || !org || !project) {
-    console.log(
-      "[Sentry] Skipping Lambda sourcemap upload: set SENTRY_AUTH_TOKEN, SENTRY_ORG and SENTRY_PROJECT",
-    );
-  } else {
-    // In CI the upload would otherwise wait for Sentry to process the files, which the deploy has no need to do
-    await sentry.sourcemap.upload({ directory: dir, noWait: true });
-  }
-
-  // The injected debug IDs are all Sentry needs; the .map files are never read by Node at runtime
-  await deleteSourceMaps(dir);
+  const { uploadSourceMaps } = await import("@ballast-js/errors/sentry/sourcemaps");
+  await uploadSourceMaps(dir);
 }
 
 export default $config({

@@ -1,5 +1,7 @@
+import { sentryAdapter } from "@ballast-js/errors/sentry";
 import * as Sentry from "@sentry/aws-serverless";
 import type { Handler } from "aws-lambda";
+import { errors } from "../errors";
 
 // Sentry wiring for the jobs Lambda, which doesn't go through the web app's instrument.server.mjs. Uses
 // @sentry/aws-serverless because it knows about the Lambda execution model (flush before the container freezes, report
@@ -29,6 +31,7 @@ if (dsn) {
     },
     debug: !!process.env.SENTRY_DEBUG_LOGGING,
   });
+  errors.use(sentryAdapter(Sentry));
 }
 
 /** Reports anything the handler throws before the execution context freezes. A passthrough when SENTRY_DSN isn't set. */
@@ -36,5 +39,6 @@ export function withSentry<TEvent, TResult>(
   handler: Handler<TEvent, TResult>,
 ): Handler<TEvent, TResult> {
   if (!dsn) return handler;
-  return Sentry.wrapHandler(handler, { captureTimeoutWarning: true });
+  // The Sentry adapter wraps with captureTimeoutWarning, which reports the invocation before Lambda kills it
+  return errors.wrap(handler);
 }

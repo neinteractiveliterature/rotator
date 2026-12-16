@@ -1,4 +1,5 @@
 import "../instrument.server.mjs";
+import { sentryAdapter } from "@ballast-js/errors/sentry";
 import * as Sentry from "@sentry/react-router";
 import { PassThrough } from "node:stream";
 
@@ -8,6 +9,9 @@ import { ServerRouter } from "react-router";
 import { isbot } from "isbot";
 import type { RenderToPipeableStreamOptions } from "react-dom/server";
 import { renderToPipeableStream } from "react-dom/server";
+import { errors } from "./.server/errors";
+
+errors.use(sentryAdapter(Sentry));
 
 export const handleError = Sentry.createSentryHandleError({
   logErrors: true,

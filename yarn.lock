@@ -1015,6 +1015,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@ballast-js/errors@npm:^0.1.3":
+  version: 0.1.3
+  resolution: "@ballast-js/errors@npm:0.1.3"
+  peerDependencies:
+    "@sentry/cli": ^4.8.0
+  peerDependenciesMeta:
+    "@sentry/cli":
+      optional: true
+  checksum: 10c0/b3bc8fac9679def006f5e353f77fdc652e925f8b0f6c2c0b86bcab7e45f6198d9230fd5fd88128ff019e5a6f6b581faacc72b6bcfc9578dd628d1b4cccf3be39
+  languageName: node
+  linkType: hard
+
 "@ballast-js/jobs@npm:^0.1.0":
   version: 0.1.0
   resolution: "@ballast-js/jobs@npm:0.1.0"
@@ -3953,7 +3965,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sentry/cli@npm:^4.0.0":
+"@sentry/cli@npm:^4.8.0":
   version: 4.8.0
   resolution: "@sentry/cli@npm:4.8.0"
   dependencies:
@@ -9060,6 +9072,7 @@ __metadata:
     "@babel/core": "npm:^8.0.0"
     "@babel/preset-typescript": "npm:^8.0.0"
     "@ballast-js/database": "npm:^0.1.0"
+    "@ballast-js/errors": "npm:^0.1.3"
     "@ballast-js/jobs": "npm:^0.1.0"
     "@codemirror/commands": "npm:^6.10.1"
     "@codemirror/lang-html": "npm:^6.4.9"
@@ -9086,7 +9099,7 @@ __metadata:
     "@rollup/plugin-node-resolve": "npm:^16.0.3"
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@sentry/aws-serverless": "npm:^11.10.0"
-    "@sentry/cli": "npm:^4.0.0"
+    "@sentry/cli": "npm:^4.8.0"
     "@sentry/profiling-node": "npm:^11.10.0"
     "@sentry/react-router": "npm:^11.10.0"
     "@testing-library/dom": "npm:^10.4.0"
