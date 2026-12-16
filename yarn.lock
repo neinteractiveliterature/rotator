@@ -1016,9 +1016,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/errors@npm:^0.2.0":
-  version: 0.2.0
-  resolution: "@ballast-js/errors@npm:0.2.0"
+"@ballast-js/errors@npm:^0.3.0":
+  version: 0.3.0
+  resolution: "@ballast-js/errors@npm:0.3.0"
   peerDependencies:
     "@sentry/cli": ^4.8.0
     react-router: ^8.0.0
@@ -1027,7 +1027,7 @@ __metadata:
       optional: true
     react-router:
       optional: true
-  checksum: 10c0/e2311cc695515a5c12502aeb3d3fd4635a4a087a238f1b5c0b46c61a24af5a74957e9de7ef3c96336c5565a4d46fc2513c17bcb9b2ae398254f037dbfac6ce5f
+  checksum: 10c0/b0541e4ca6b52934ad007f75bec84dbd460eaea8ff27321f8955eba02cc93af329fc84ace5589aaf581bc765254365d23e650cc260f330c40e19607b7c33b968
   languageName: node
   linkType: hard
 
@@ -9076,7 +9076,7 @@ __metadata:
     "@babel/core": "npm:^8.0.0"
     "@babel/preset-typescript": "npm:^8.0.0"
     "@ballast-js/database": "npm:^0.2.0"
-    "@ballast-js/errors": "npm:^0.2.0"
+    "@ballast-js/errors": "npm:^0.3.0"
     "@ballast-js/jobs": "npm:^0.1.0"
     "@codemirror/commands": "npm:^6.10.1"
     "@codemirror/lang-html": "npm:^6.4.9"
