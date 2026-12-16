@@ -63,7 +63,8 @@ export default $config({
     const jobs = jobsQueueInfra("Jobs", { alarmTopicArn: alertsTopic?.arn });
 
     // The secrets and environment variables come from the manifest the app validates its settings against
-    // (app/.server/envManifest.ts). Every function that runs app code gets all of both.
+    // (app/.server/envManifest.ts). Every function that runs app code gets all of both: the secrets as links, which
+    // app code reads through env(), and the rest as variables.
     const { configInfra } = await import("@ballast-js/config/sst");
     const { manifest } = await import("./app/.server/envManifest");
     const config = configInfra(manifest, {
@@ -72,9 +73,6 @@ export default $config({
       JOBS_QUEUE_URL: jobs.queue.url,
     });
     const appEnvironment = {
-      // The secrets are linked as well as set as plain variables, for now. Old code is briefly given a new function's
-      // settings during a deploy, so the variables can only go once code that reads the links is live.
-      ...Object.fromEntries(Object.entries(config.secrets).map(([name, secret]) => [name, secret.value])),
       ...config.environment,
       // Read by the Sentry SDKs themselves, which otherwise tag every event with the default environment and no release
       SENTRY_ENVIRONMENT: $app.stage,
