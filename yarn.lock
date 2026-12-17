@@ -1015,9 +1015,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/database@npm:^0.4.3":
-  version: 0.4.3
-  resolution: "@ballast-js/database@npm:0.4.3"
+"@ballast-js/database@npm:^0.5.0":
+  version: 0.5.1
+  resolution: "@ballast-js/database@npm:0.5.1"
   peerDependencies:
     drizzle-orm: ^0.45.4
     pg: ^8.13.0
@@ -1025,7 +1025,7 @@ __metadata:
   peerDependenciesMeta:
     react-router:
       optional: true
-  checksum: 10c0/b3b6147cbc54231d8341a9f115b2c4bb87c465cc07cfc920db8b16f1d974f9f71674bc4d50924b8a5d0745dca576fd0497132e32c8f5d4ea7b8dbd1493f40414
+  checksum: 10c0/4a2c09a42575600d393d9e6349b93b09f5fc3746d56814ffbff576dc2d5776013f914825f2f37715c8c9be37196b306edfce482a6e73a18e18593a605d53c0f1
   languageName: node
   linkType: hard
 
@@ -9111,7 +9111,7 @@ __metadata:
     "@babel/core": "npm:^8.0.0"
     "@babel/preset-typescript": "npm:^8.0.0"
     "@ballast-js/config": "npm:^0.4.3"
-    "@ballast-js/database": "npm:^0.4.3"
+    "@ballast-js/database": "npm:^0.5.0"
     "@ballast-js/errors": "npm:^0.4.3"
     "@ballast-js/jobs": "npm:^0.4.3"
     "@ballast-js/mail": "npm:^0.4.3"
