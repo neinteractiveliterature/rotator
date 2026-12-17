@@ -36,7 +36,6 @@
     "@popperjs/core": "^2.11.8",
     "@react-router/node": "8.5.5",
     "@sentry/aws-serverless": "^11.10.0",
-    "@sentry/node": "^11.10.0",
     "@sentry/profiling-node": "^11.10.0",
     "@sentry/react-router": "^11.10.0",
     "@vvo/tzdb": "^6.198.0",
