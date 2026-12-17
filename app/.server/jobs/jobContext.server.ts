@@ -1,10 +1,11 @@
 import type { CountryCode } from "libphonenumber-js";
-import { createTransport, type SendMailOptions } from "nodemailer";
+import type { SendMailOptions } from "nodemailer";
 import Twilio from "twilio";
 import type { MessageListInstanceCreateOptions } from "twilio/lib/rest/api/v2010/account/message";
 import { connectDb } from "drizzle/db";
 import type { Db } from "~/.server/db";
 import { env } from "~/.server/env";
+import { buildMailTransport } from "~/.server/mailTransport.server";
 
 /**
  * A background job's dependencies: built once per Lambda instance (or once per process under the "async" adapter) and
@@ -37,7 +38,7 @@ let jobContext: JobContext | undefined;
 export function getJobContext(): JobContext {
   jobContext ??= {
     db: connectDb(),
-    mailTransport: createTransport({ url: env().SMTP_URL }),
+    mailTransport: buildMailTransport(),
     twilioClient: buildTwilioClient(),
     defaultCountryCode: (env().DEFAULT_COUNTRY_CODE ??
       "US") as CountryCode,

@@ -1064,6 +1064,25 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@ballast-js/mail@npm:^0.4.3":
+  version: 0.4.3
+  resolution: "@ballast-js/mail@npm:0.4.3"
+  peerDependencies:
+    "@aws-sdk/client-sesv2": ^3.0.0
+    "@react-email/render": ^2.0.0
+    nodemailer: ^10.0.0
+    react: ^19.0.0
+  peerDependenciesMeta:
+    "@aws-sdk/client-sesv2":
+      optional: true
+    "@react-email/render":
+      optional: true
+    react:
+      optional: true
+  checksum: 10c0/f9cb4ea02e1bcbfacb428b526c7c16c64ec2d3c03e6db73abbf55faa791fd1ea63b58f1dd794861aa8eae3ec3b1f691ab6d35d15cda5e8dad95e1fcff98cb854
+  languageName: node
+  linkType: hard
+
 "@bcoe/v8-coverage@npm:^1.0.2":
   version: 1.0.2
   resolution: "@bcoe/v8-coverage@npm:1.0.2"
@@ -9095,6 +9114,7 @@ __metadata:
     "@ballast-js/database": "npm:^0.4.3"
     "@ballast-js/errors": "npm:^0.4.3"
     "@ballast-js/jobs": "npm:^0.4.3"
+    "@ballast-js/mail": "npm:^0.4.3"
     "@codemirror/commands": "npm:^6.10.1"
     "@codemirror/lang-html": "npm:^6.4.9"
     "@codemirror/language": "npm:^6.10.8"

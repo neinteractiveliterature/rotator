@@ -7,6 +7,7 @@ import {
   describe,
   expect,
   test,
+  vi,
 } from "vitest";
 import { notifyTextReceivedJob } from "~/.server/jobs/notifyTextReceived";
 import { notifyVoicemailReceivedJob } from "~/.server/jobs/notifyVoicemailReceived";
@@ -30,7 +31,7 @@ const receivedAt = () => new Date().toISOString();
 describe("notifyTextReceived", () => {
   test("emails every responder on the active shift", async () => {
     const { schedule, responders } = await createStaffedSchedule(2);
-    const { ctx, sendMail, createMessage } = buildJobContext();
+    const { ctx, sent, createMessage } = buildJobContext();
 
     await notifyTextReceivedJob.handler(
       {
@@ -42,10 +43,10 @@ describe("notifyTextReceived", () => {
       ctx,
     );
 
-    expect(sendMail.mock.calls.map(([m]) => m.to)).toEqual(
+    expect(sent.map((m) => m.to)).toEqual(
       responders.map((r) => r.email),
     );
-    expect(sendMail.mock.calls[0][0]).toMatchObject({
+    expect(sent[0]).toMatchObject({
       from: "rotator@example.com",
       // formatted as the schedule's default country would show it
       subject: "Text from (202) 555-0123",
@@ -67,7 +68,7 @@ describe("notifyTextReceived", () => {
         includeFinish: false,
       },
     });
-    const { ctx, sendMail } = buildJobContext();
+    const { ctx, sent } = buildJobContext();
     const payload = {
       scheduleId: schedule.id,
       from: "+12025550123",
@@ -78,20 +79,20 @@ describe("notifyTextReceived", () => {
       { ...payload, receivedAt: receivedAt() },
       ctx,
     );
-    expect(sendMail).not.toHaveBeenCalled();
+    expect(sent).toHaveLength(0);
 
     const duringShift = new Date(Date.now() - 2 * hour).toISOString();
     await notifyTextReceivedJob.handler(
       { ...payload, receivedAt: duringShift },
       ctx,
     );
-    expect(sendMail).toHaveBeenCalledTimes(1);
-    expect(sendMail.mock.calls[0][0].to).toBe(responder.email);
+    expect(sent).toHaveLength(1);
+    expect(sent[0].to).toBe(responder.email);
   });
 
   test("does nothing for a schedule that's gone, or with nobody on shift", async () => {
     const schedule = await createSchedule();
-    const { ctx, sendMail } = buildJobContext();
+    const { ctx, sent } = buildJobContext();
     await notifyTextReceivedJob.handler(
       {
         scheduleId: schedule.id,
@@ -110,13 +111,15 @@ describe("notifyTextReceived", () => {
       },
       ctx,
     );
-    expect(sendMail).not.toHaveBeenCalled();
+    expect(sent).toHaveLength(0);
   });
 
   test("fails (so the queue retries it) when a send fails", async () => {
     const { schedule } = await createStaffedSchedule(1);
-    const { ctx, sendMail } = buildJobContext();
-    sendMail.mockRejectedValueOnce(new Error("SMTP down"));
+    const { ctx } = buildJobContext();
+    vi.spyOn(ctx.mailTransport, "sendMail").mockRejectedValueOnce(
+      new Error("SMTP down"),
+    );
     await expect(
       notifyTextReceivedJob.handler(
         {
@@ -135,7 +138,7 @@ describe("notifyVoicemailReceived", () => {
   test("emails every responder and texts the first one", async () => {
     const { phoneNumber, schedule, responders } =
       await createStaffedSchedule(2);
-    const { ctx, sendMail, createMessage } = buildJobContext();
+    const { ctx, sent, createMessage } = buildJobContext();
 
     await notifyVoicemailReceivedJob.handler(
       {
@@ -148,10 +151,10 @@ describe("notifyVoicemailReceived", () => {
       ctx,
     );
 
-    expect(sendMail.mock.calls.map(([m]) => m.to)).toEqual(
+    expect(sent.map((m) => m.to)).toEqual(
       responders.map((r) => r.email),
     );
-    expect(sendMail.mock.calls[0][0].text).toContain(
+    expect(sent[0].text).toContain(
       "https://api.twilio.test/rec1.mp3",
     );
     expect(createMessage).toHaveBeenCalledTimes(1);
@@ -164,7 +167,7 @@ describe("notifyVoicemailReceived", () => {
 
   test("does nothing with nobody on shift", async () => {
     const schedule = await createSchedule();
-    const { ctx, sendMail, createMessage } = buildJobContext();
+    const { ctx, sent, createMessage } = buildJobContext();
     await notifyVoicemailReceivedJob.handler(
       {
         scheduleId: schedule.id,
@@ -175,7 +178,7 @@ describe("notifyVoicemailReceived", () => {
       },
       ctx,
     );
-    expect(sendMail).not.toHaveBeenCalled();
+    expect(sent).toHaveLength(0);
     expect(createMessage).not.toHaveBeenCalled();
   });
 });

@@ -9,9 +9,9 @@ import {
   oauth2StrategyContext,
 } from "~/contexts";
 import type { CountryCode } from "libphonenumber-js";
-import { createTransport } from "nodemailer";
 import { connectDb } from "drizzle/db";
 import { env } from "~/.server/env";
+import { buildMailTransport } from "~/.server/mailTransport.server";
 
 export async function getLoadContext() {
   const provider = new RouterContextProvider();
@@ -20,9 +20,7 @@ export async function getLoadContext() {
 
   const { authenticator, oauth2Strategy } = await setupOAuth2(db);
 
-  const mailTransport = createTransport({
-    url: env().SMTP_URL,
-  });
+  const mailTransport = buildMailTransport();
 
   provider.set(authenticatorContext, authenticator);
   provider.set(dbContext, db);
