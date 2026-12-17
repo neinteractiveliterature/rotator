@@ -1016,8 +1016,8 @@ __metadata:
   linkType: hard
 
 "@ballast-js/database@npm:^0.4.0":
-  version: 0.4.1
-  resolution: "@ballast-js/database@npm:0.4.1"
+  version: 0.4.3
+  resolution: "@ballast-js/database@npm:0.4.3"
   peerDependencies:
     drizzle-orm: ^0.45.4
     pg: ^8.13.0
@@ -1025,7 +1025,7 @@ __metadata:
   peerDependenciesMeta:
     react-router:
       optional: true
-  checksum: 10c0/0c3af7ef3f323e19fb3b308bd2e0494fcd5ba4619d787abbda2849e1fd830d5f7a476b2e4f80d424ee3af3379cb57490c79c2e704f489459479af89f6888aa1e
+  checksum: 10c0/b3b6147cbc54231d8341a9f115b2c4bb87c465cc07cfc920db8b16f1d974f9f71674bc4d50924b8a5d0745dca576fd0497132e32c8f5d4ea7b8dbd1493f40414
   languageName: node
   linkType: hard
 
