@@ -1,3 +1,4 @@
+import { appVite } from "@ballast-js/app/vite";
 import { reactRouter } from "@react-router/dev/vite";
 import { sentryReactRouter } from "@sentry/react-router/vite";
 import { defineConfig } from "vitest/config";
@@ -5,6 +6,7 @@ import tsconfigPaths from "vite-tsconfig-paths";
 
 const config = defineConfig((config) => ({
   plugins: [
+    appVite(),
     ...(process.env.VITEST ? [] : [reactRouter()]),
     sentryReactRouter(
       {
@@ -16,11 +18,6 @@ const config = defineConfig((config) => ({
     ),
     tsconfigPaths({ ignoreConfigErrors: true }),
   ],
-  ssr: {
-    // drizzle is the only thing that imports pg, so pg only goes through this build (and Sentry's build-time
-    // instrumentation of it) if drizzle is bundled too
-    noExternal: ["drizzle-orm"],
-  },
   css: {
     modules: {
       localsConvention: "camelCaseOnly",
