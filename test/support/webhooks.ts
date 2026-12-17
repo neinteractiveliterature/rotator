@@ -1,4 +1,5 @@
 import { RouterContextProvider } from "react-router";
+import { testAdapter } from "@ballast-js/mail";
 import { vi } from "vitest";
 import type { JobContext } from "~/.server/jobs/jobContext.server";
 import { defaultCountryCodeContext, readDbContext } from "~/contexts";
@@ -13,16 +14,17 @@ export function buildWebhookContext() {
 
 /** A job context on the test database, with fakes for the outside world so tests can assert on what a job sent */
 export function buildJobContext() {
-  const sendMail = vi.fn<JobContext["mailTransport"]["sendMail"]>();
+  // Messages a job sends are kept, in order, for the test to look at
+  const mail = testAdapter();
   const createMessage =
     vi.fn<JobContext["twilioClient"]["messages"]["create"]>();
   const ctx: JobContext = {
     db,
-    mailTransport: { sendMail },
+    mailTransport: mail(),
     twilioClient: { messages: { create: createMessage } },
     defaultCountryCode: "US",
   };
-  return { ctx, sendMail, createMessage };
+  return { ctx, sent: mail.sent, createMessage };
 }
 
 export function twilioRequest(path: string, params: Record<string, string>) {
