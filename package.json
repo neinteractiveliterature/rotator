@@ -15,7 +15,7 @@
   "dependencies": {
     "@aws-lambda-powertools/batch": "^2.36.0",
     "@aws-sdk/client-sqs": "^3.1161.0",
-    "@ballast-js/config": "^0.4.3",
+    "@ballast-js/config": "^0.5.0",
     "@ballast-js/database": "^0.4.3",
     "@ballast-js/errors": "^0.4.3",
     "@ballast-js/jobs": "^0.4.3",

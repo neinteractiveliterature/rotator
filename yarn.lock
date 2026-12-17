@@ -1002,16 +1002,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/config@npm:^0.4.3":
-  version: 0.4.3
-  resolution: "@ballast-js/config@npm:0.4.3"
+"@ballast-js/config@npm:^0.5.0":
+  version: 0.5.1
+  resolution: "@ballast-js/config@npm:0.5.1"
   peerDependencies:
     sst: ^4.0.0
     zod: ^4.0.0
   peerDependenciesMeta:
     sst:
       optional: true
-  checksum: 10c0/8914c7f74b3f42665b64558c39c8e3b0da2e602ee90c34edb575c316895881a5346c2d840f27cc88c0ff17f2d6263c1eba476ceeff68741bd5b7dad77126d800
+  checksum: 10c0/81a2af135884bea917cde5ceee01847684c697de14a0ed4b4a1578b840131c6d0aae572443bad9d37ae9e5b8cfa48babc9803d05a2d3ac2fe56f264a02e56c26
   languageName: node
   linkType: hard
 
@@ -9110,7 +9110,7 @@ __metadata:
     "@aws-sdk/client-sqs": "npm:^3.1161.0"
     "@babel/core": "npm:^8.0.0"
     "@babel/preset-typescript": "npm:^8.0.0"
-    "@ballast-js/config": "npm:^0.4.3"
+    "@ballast-js/config": "npm:^0.5.0"
     "@ballast-js/database": "npm:^0.4.3"
     "@ballast-js/errors": "npm:^0.4.3"
     "@ballast-js/jobs": "npm:^0.4.3"
