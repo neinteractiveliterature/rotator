@@ -16,6 +16,11 @@ const config = defineConfig((config) => ({
     ),
     tsconfigPaths({ ignoreConfigErrors: true }),
   ],
+  ssr: {
+    // drizzle is the only thing that imports pg, so pg only goes through this build (and Sentry's build-time
+    // instrumentation of it) if drizzle is bundled too
+    noExternal: ["drizzle-orm"],
+  },
   css: {
     modules: {
       localsConvention: "camelCaseOnly",
