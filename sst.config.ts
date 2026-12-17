@@ -12,6 +12,10 @@ const COPY_FILES = [
   },
 ];
 
+// Instruments the `pg` driver at build time, which is the only way for Sentry to see it once SST has inlined it into the
+// bundle (see sentry-esbuild-plugins.mjs). Relative to this file.
+const SENTRY_ESBUILD_PLUGINS = "./sentry-esbuild-plugins.mjs";
+
 // The release the Sentry SDKs tag events with. It has to match the release the web build's source maps are uploaded
 // under, which the Sentry build plugin names from GITHUB_SHA in CI and from the current git commit otherwise.
 async function sentryRelease() {
@@ -100,7 +104,7 @@ export default $config({
       {
         handler: "app/.server/jobs/handler.handler",
         runtime: "nodejs22.x",
-        nodejs: { sourcemap: true, loader: { ".node": "file" } },
+        nodejs: { sourcemap: true, loader: { ".node": "file" }, plugins: SENTRY_ESBUILD_PLUGINS },
         copyFiles: COPY_FILES,
         hook: { postbuild: (dir) => processSentrySourceMaps(dir) },
         memory: "256 MB",
@@ -142,7 +146,7 @@ export default $config({
               args.copyFiles = COPY_FILES;
             }
             // SST re-bundles the server build, so the maps the Sentry Vite plugin uploads don't match what runs
-            args.nodejs = $resolve([args.nodejs]).apply(([nodejs]) => ({ ...nodejs, sourcemap: true }));
+            args.nodejs = $resolve([args.nodejs]).apply(([nodejs]) => ({ ...nodejs, sourcemap: true, plugins: SENTRY_ESBUILD_PLUGINS }));
             args.hook = { postbuild: (dir) => processSentrySourceMaps(dir) };
           },
         },

@@ -4088,7 +4088,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sentry/node@npm:11.27.0":
+"@sentry/node@npm:11.27.0, @sentry/node@npm:^11.10.0":
   version: 11.27.0
   resolution: "@sentry/node@npm:11.27.0"
   dependencies:
@@ -9176,6 +9176,7 @@ __metadata:
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@sentry/aws-serverless": "npm:^11.10.0"
     "@sentry/cli": "npm:^4.8.0"
+    "@sentry/node": "npm:^11.10.0"
     "@sentry/profiling-node": "npm:^11.10.0"
     "@sentry/react-router": "npm:^11.10.0"
     "@testing-library/dom": "npm:^10.4.0"
