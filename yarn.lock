@@ -1045,19 +1045,22 @@ __metadata:
   linkType: hard
 
 "@ballast-js/jobs@npm:^0.4.0":
-  version: 0.4.0
-  resolution: "@ballast-js/jobs@npm:0.4.0"
+  version: 0.4.3
+  resolution: "@ballast-js/jobs@npm:0.4.3"
   dependencies:
     "@types/aws-lambda": "npm:^8.10.0"
   peerDependencies:
     "@aws-lambda-powertools/batch": ^2.36.0
     "@aws-sdk/client-sqs": ^3.1161.0
+    drizzle-orm: ^0.45.4
   peerDependenciesMeta:
     "@aws-lambda-powertools/batch":
       optional: true
     "@aws-sdk/client-sqs":
       optional: true
-  checksum: 10c0/db2d308759a25ccd7c031b8b4a8bd6aa96114816536e150e483e60cadf929d26f1d27057bb9070212d7f87df1c2f576fcf9bf40d94392f27745f9b81ac0448a5
+    drizzle-orm:
+      optional: true
+  checksum: 10c0/5bd6d99dd78b00ef41acbf31ffdadfa5225c946b386ea95e83b0032b7caabada2e804cee665eba8f86d59dd96c8d836ba039ad2a3e4735254066e9644151ccb6
   languageName: node
   linkType: hard
 
