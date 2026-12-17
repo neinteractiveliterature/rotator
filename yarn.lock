@@ -1003,14 +1003,14 @@ __metadata:
   linkType: hard
 
 "@ballast-js/app@npm:^0.6.0":
-  version: 0.6.0
-  resolution: "@ballast-js/app@npm:0.6.0"
+  version: 0.6.1
+  resolution: "@ballast-js/app@npm:0.6.1"
   dependencies:
-    "@ballast-js/jobs": "npm:^0.6.0"
+    "@ballast-js/jobs": "npm:^0.6.1"
   peerDependencies:
-    "@ballast-js/config": ^0.6.0
-    "@ballast-js/database": ^0.6.0
-    "@ballast-js/errors": ^0.6.0
+    "@ballast-js/config": ^0.6.1
+    "@ballast-js/database": ^0.6.1
+    "@ballast-js/errors": ^0.6.1
     "@react-router/node": ^8.0.0
     isbot: ^5.0.0
     react: ^19.0.0
@@ -1035,7 +1035,7 @@ __metadata:
       optional: true
     vite:
       optional: true
-  checksum: 10c0/a22a383bd5b8b0977dc3aef3317cb1253e24adc17c85dd02c5c30b4af82559e73759cb887c2e8dfd955f5c92a585a0a80af2870f0c3d29c05846b04d074ed692
+  checksum: 10c0/df33318edf5d4de560622cbd36b0adf86b3da4b4201d5458528f38390393cc0d70bab3fb4560dd2caa6b9c2f686ce51b2aa3b342e807e928305202fdceb94690
   languageName: node
   linkType: hard
 
@@ -1081,9 +1081,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/jobs@npm:^0.6.0":
-  version: 0.6.0
-  resolution: "@ballast-js/jobs@npm:0.6.0"
+"@ballast-js/jobs@npm:^0.6.0, @ballast-js/jobs@npm:^0.6.1":
+  version: 0.6.1
+  resolution: "@ballast-js/jobs@npm:0.6.1"
   dependencies:
     "@types/aws-lambda": "npm:^8.10.0"
   peerDependencies:
@@ -1097,7 +1097,7 @@ __metadata:
       optional: true
     drizzle-orm:
       optional: true
-  checksum: 10c0/8a8cc31c9bb914dd0bab8360bdb006d332242f8f85d356ef0f1c672d18ea5dd4dd7500392b61ae0febefa7a57cf88b98173f1a20054decb3e665d76e1cf3071e
+  checksum: 10c0/17df8f50be58655f74bb5fb2a66f28dc2bb7dfe6b82a77203726cda52866d11575652f4d0d68cc96b0ce91694621997c71104ba669fe51ce35bb68b08bdc22d3
   languageName: node
   linkType: hard
 
