@@ -1002,22 +1002,56 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/config@npm:^0.4.3":
-  version: 0.4.3
-  resolution: "@ballast-js/config@npm:0.4.3"
+"@ballast-js/app@npm:^0.5.1":
+  version: 0.5.1
+  resolution: "@ballast-js/app@npm:0.5.1"
+  dependencies:
+    "@ballast-js/jobs": "npm:^0.5.1"
+  peerDependencies:
+    "@ballast-js/config": ^0.5.1
+    "@ballast-js/database": ^0.5.1
+    "@ballast-js/errors": ^0.5.1
+    "@react-router/node": ^8.0.0
+    isbot: ^5.0.0
+    react: ^19.0.0
+    react-dom: ^19.0.0
+    react-router: ^8.0.0
+    sst: ^4.0.0
+  peerDependenciesMeta:
+    "@ballast-js/errors":
+      optional: true
+    "@react-router/node":
+      optional: true
+    isbot:
+      optional: true
+    react:
+      optional: true
+    react-dom:
+      optional: true
+    react-router:
+      optional: true
+    sst:
+      optional: true
+  checksum: 10c0/f516f4ccdf8b6851cefec0925e9bb51ae73b3aac89eede05caac0e47001ee6a3f21abab383ff0290be68994060800793371460ab779f7497e6ed984bb5346f62
+  languageName: node
+  linkType: hard
+
+"@ballast-js/config@npm:^0.5.1":
+  version: 0.5.1
+  resolution: "@ballast-js/config@npm:0.5.1"
   peerDependencies:
     sst: ^4.0.0
     zod: ^4.0.0
   peerDependenciesMeta:
     sst:
       optional: true
-  checksum: 10c0/8914c7f74b3f42665b64558c39c8e3b0da2e602ee90c34edb575c316895881a5346c2d840f27cc88c0ff17f2d6263c1eba476ceeff68741bd5b7dad77126d800
+  checksum: 10c0/81a2af135884bea917cde5ceee01847684c697de14a0ed4b4a1578b840131c6d0aae572443bad9d37ae9e5b8cfa48babc9803d05a2d3ac2fe56f264a02e56c26
   languageName: node
   linkType: hard
 
-"@ballast-js/database@npm:^0.4.3":
-  version: 0.4.3
-  resolution: "@ballast-js/database@npm:0.4.3"
+"@ballast-js/database@npm:^0.5.1":
+  version: 0.5.1
+  resolution: "@ballast-js/database@npm:0.5.1"
   peerDependencies:
     drizzle-orm: ^0.45.4
     pg: ^8.13.0
@@ -1025,13 +1059,13 @@ __metadata:
   peerDependenciesMeta:
     react-router:
       optional: true
-  checksum: 10c0/b3b6147cbc54231d8341a9f115b2c4bb87c465cc07cfc920db8b16f1d974f9f71674bc4d50924b8a5d0745dca576fd0497132e32c8f5d4ea7b8dbd1493f40414
+  checksum: 10c0/4a2c09a42575600d393d9e6349b93b09f5fc3746d56814ffbff576dc2d5776013f914825f2f37715c8c9be37196b306edfce482a6e73a18e18593a605d53c0f1
   languageName: node
   linkType: hard
 
-"@ballast-js/errors@npm:^0.4.3":
-  version: 0.4.3
-  resolution: "@ballast-js/errors@npm:0.4.3"
+"@ballast-js/errors@npm:^0.5.1":
+  version: 0.5.1
+  resolution: "@ballast-js/errors@npm:0.5.1"
   peerDependencies:
     "@sentry/cli": ^4.8.0
     react-router: ^8.0.0
@@ -1040,13 +1074,13 @@ __metadata:
       optional: true
     react-router:
       optional: true
-  checksum: 10c0/949ab8087240894068c47684447463e8554e955c0981401ae076a165843ddb955696a8f4d380ba9635b9886c3067e86acf7cdc4bbecfc7d31aa7cf79f205cade
+  checksum: 10c0/c17a16f8595a90da8e421161bdbbbc4aecd14791b240cb6327cdd9b859be5d6ff8bd8e2472fc6c000b750ce35a1530046589c1ba798e282461c4162810ee6e72
   languageName: node
   linkType: hard
 
-"@ballast-js/jobs@npm:^0.4.3":
-  version: 0.4.3
-  resolution: "@ballast-js/jobs@npm:0.4.3"
+"@ballast-js/jobs@npm:^0.5.1":
+  version: 0.5.1
+  resolution: "@ballast-js/jobs@npm:0.5.1"
   dependencies:
     "@types/aws-lambda": "npm:^8.10.0"
   peerDependencies:
@@ -1060,13 +1094,13 @@ __metadata:
       optional: true
     drizzle-orm:
       optional: true
-  checksum: 10c0/5bd6d99dd78b00ef41acbf31ffdadfa5225c946b386ea95e83b0032b7caabada2e804cee665eba8f86d59dd96c8d836ba039ad2a3e4735254066e9644151ccb6
+  checksum: 10c0/da69d422ce2355953ed0b9e8c09b766088b1e96b1d91624112206f2ea77b2b0150331c9117ede3f5904f51bf206d99543ec52d17375b2e814ceefc5d7cfa9080
   languageName: node
   linkType: hard
 
-"@ballast-js/mail@npm:^0.4.3":
-  version: 0.4.3
-  resolution: "@ballast-js/mail@npm:0.4.3"
+"@ballast-js/mail@npm:^0.5.1":
+  version: 0.5.1
+  resolution: "@ballast-js/mail@npm:0.5.1"
   peerDependencies:
     "@aws-sdk/client-sesv2": ^3.0.0
     "@react-email/render": ^2.0.0
@@ -1079,7 +1113,7 @@ __metadata:
       optional: true
     react:
       optional: true
-  checksum: 10c0/f9cb4ea02e1bcbfacb428b526c7c16c64ec2d3c03e6db73abbf55faa791fd1ea63b58f1dd794861aa8eae3ec3b1f691ab6d35d15cda5e8dad95e1fcff98cb854
+  checksum: 10c0/88fa8a7e89012e4c7310ffdcbad148384b25f91926fb6e84aca645c3d20ca68bafb9a97bbc4258086fee61b1b4eee04ac28c553b9ac0b06793b7130b7996d741
   languageName: node
   linkType: hard
 
@@ -9110,11 +9144,12 @@ __metadata:
     "@aws-sdk/client-sqs": "npm:^3.1161.0"
     "@babel/core": "npm:^8.0.0"
     "@babel/preset-typescript": "npm:^8.0.0"
-    "@ballast-js/config": "npm:^0.4.3"
-    "@ballast-js/database": "npm:^0.4.3"
-    "@ballast-js/errors": "npm:^0.4.3"
-    "@ballast-js/jobs": "npm:^0.4.3"
-    "@ballast-js/mail": "npm:^0.4.3"
+    "@ballast-js/app": "npm:^0.5.1"
+    "@ballast-js/config": "npm:^0.5.1"
+    "@ballast-js/database": "npm:^0.5.1"
+    "@ballast-js/errors": "npm:^0.5.1"
+    "@ballast-js/jobs": "npm:^0.5.1"
+    "@ballast-js/mail": "npm:^0.5.1"
     "@codemirror/commands": "npm:^6.10.1"
     "@codemirror/lang-html": "npm:^6.4.9"
     "@codemirror/language": "npm:^6.10.8"

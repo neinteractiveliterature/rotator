@@ -1,82 +1,22 @@
-import "../instrument.server.mjs";
-import { reactRouterErrors } from "@ballast-js/errors/react-router";
-import { sentryAdapter } from "@ballast-js/errors/sentry";
+import { appServer } from "@ballast-js/app/server";
 import * as Sentry from "@sentry/react-router";
-import { PassThrough } from "node:stream";
-
-import type { EntryContext } from "react-router";
-import { createReadableStreamFromReadable } from "@react-router/node";
-import { ServerRouter } from "react-router";
-import { isbot } from "isbot";
-import type { RenderToPipeableStreamOptions } from "react-dom/server";
-import { renderToPipeableStream } from "react-dom/server";
 import { errors } from "./.server/errors";
+import { sentryOptions } from "./.server/sentryOptions";
 
-errors.use(sentryAdapter(Sentry));
+const dsn = process.env.SENTRY_DSN;
 
-// Take both: `instrumentations` holds each response until the report is sent, before the Lambda can freeze
-export const { handleError, instrumentations } = reactRouterErrors(errors, {
-  report: (error) => Sentry.captureException(error, { mechanism: { type: "react-router", handled: false } }),
+const server = appServer({
+  errors,
+  sentry: {
+    sdk: Sentry,
+    init: dsn ? sentryOptions(dsn) : undefined,
+    // Page and loader spans, with the page's trace continued in the browser
+    tracing: true,
+  },
 });
 
-export const streamTimeout = 5_000;
+// React Router reads these by name. Take all three: `instrumentations` holds each response until the report is sent,
+// before the Lambda can freeze.
+export const { handleError, instrumentations, streamTimeout } = server;
 
-function handleRequest(
-  request: Request,
-  responseStatusCode: number,
-  responseHeaders: Headers,
-  // loadContext: AppLoadContext
-  routerContext: EntryContext,
-) {
-  return new Promise((resolve, reject) => {
-    let shellRendered = false;
-    const userAgent = request.headers.get("user-agent");
-
-    // Ensure requests from bots and SPA Mode renders wait for all content to load before responding
-    // https://react.dev/reference/react-dom/server/renderToPipeableStream#waiting-for-all-content-to-load-for-crawlers-and-static-generation
-    const readyOption: keyof RenderToPipeableStreamOptions =
-      (userAgent && isbot(userAgent)) || routerContext.isSpaMode
-        ? "onAllReady"
-        : "onShellReady";
-
-    const { pipe, abort } = renderToPipeableStream(
-      <ServerRouter context={routerContext} url={request.url} />,
-      {
-        [readyOption]() {
-          shellRendered = true;
-          const body = new PassThrough();
-          const stream = createReadableStreamFromReadable(body);
-
-          responseHeaders.set("Content-Type", "text/html");
-
-          resolve(
-            new Response(stream, {
-              headers: responseHeaders,
-              status: responseStatusCode,
-            }),
-          );
-
-          pipe(Sentry.getMetaTagTransformer(body));
-        },
-        onShellError(error: unknown) {
-          reject(error);
-        },
-        onError(error: unknown) {
-          responseStatusCode = 500;
-          // Log streaming rendering errors from inside the shell.  Don't log
-          // errors encountered during initial shell rendering since they'll
-          // reject and get logged in handleDocumentRequest.
-          if (shellRendered) {
-            console.error(error);
-          }
-        },
-      },
-    );
-
-    // Abort the rendering stream after the `streamTimeout` so it has time to
-    // flush down the rejected boundaries
-    setTimeout(abort, streamTimeout + 1000);
-  });
-}
-
-export default Sentry.wrapSentryHandleRequest(handleRequest);
+export default server.handleRequest;
