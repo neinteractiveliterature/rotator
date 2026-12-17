@@ -18,7 +18,7 @@
     "@ballast-js/config": "^0.4.3",
     "@ballast-js/database": "^0.4.3",
     "@ballast-js/errors": "^0.4.3",
-    "@ballast-js/jobs": "^0.4.3",
+    "@ballast-js/jobs": "^0.5.0",
     "@ballast-js/mail": "^0.4.3",
     "@codemirror/commands": "^6.10.1",
     "@codemirror/lang-html": "^6.4.9",

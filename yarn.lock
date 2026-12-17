@@ -1044,9 +1044,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/jobs@npm:^0.4.3":
-  version: 0.4.3
-  resolution: "@ballast-js/jobs@npm:0.4.3"
+"@ballast-js/jobs@npm:^0.5.0":
+  version: 0.5.1
+  resolution: "@ballast-js/jobs@npm:0.5.1"
   dependencies:
     "@types/aws-lambda": "npm:^8.10.0"
   peerDependencies:
@@ -1060,7 +1060,7 @@ __metadata:
       optional: true
     drizzle-orm:
       optional: true
-  checksum: 10c0/5bd6d99dd78b00ef41acbf31ffdadfa5225c946b386ea95e83b0032b7caabada2e804cee665eba8f86d59dd96c8d836ba039ad2a3e4735254066e9644151ccb6
+  checksum: 10c0/da69d422ce2355953ed0b9e8c09b766088b1e96b1d91624112206f2ea77b2b0150331c9117ede3f5904f51bf206d99543ec52d17375b2e814ceefc5d7cfa9080
   languageName: node
   linkType: hard
 
@@ -9113,7 +9113,7 @@ __metadata:
     "@ballast-js/config": "npm:^0.4.3"
     "@ballast-js/database": "npm:^0.4.3"
     "@ballast-js/errors": "npm:^0.4.3"
-    "@ballast-js/jobs": "npm:^0.4.3"
+    "@ballast-js/jobs": "npm:^0.5.0"
     "@ballast-js/mail": "npm:^0.4.3"
     "@codemirror/commands": "npm:^6.10.1"
     "@codemirror/lang-html": "npm:^6.4.9"
