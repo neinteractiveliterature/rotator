@@ -1003,15 +1003,15 @@ __metadata:
   linkType: hard
 
 "@ballast-js/config@npm:^0.4.0":
-  version: 0.4.0
-  resolution: "@ballast-js/config@npm:0.4.0"
+  version: 0.4.1
+  resolution: "@ballast-js/config@npm:0.4.1"
   peerDependencies:
     sst: ^4.0.0
     zod: ^4.0.0
   peerDependenciesMeta:
     sst:
       optional: true
-  checksum: 10c0/337f78eea959af301e981e3498ea018256ad567c3dcc1b94e037b9ca372c4d6d944d0ca251566a27b645c1c5313397badf8ad894906b00758af5b6322cd3c3e5
+  checksum: 10c0/ba4db553dd13c2a87eafa5d929e77b40f42dc4c8316921e6f411b5b04924cc19f60ba570335c160d172782a0bc97a94bec8fa8acdc4ea2490d8bcf3754b69925
   languageName: node
   linkType: hard
 
