@@ -1,8 +1,9 @@
-import * as Sentry from "@sentry/react-router";
 import { nodeProfilingIntegration } from "@sentry/profiling-node";
+import type { ErrorEvent } from "@sentry/react-router";
 
-Sentry.init({
-  dsn: process.env.SENTRY_DSN,
+/** What the web server starts Sentry with (see entry.server.tsx). It's handed to `appServer`, which does the starting. */
+export const sentryOptions = (dsn: string): Record<string, unknown> => ({
+  dsn,
 
   // Sentry 11 collects much more by default than 10 did (sendDefaultPii off). This keeps the 10 behavior: texts and
   // voicemail details are personal data.
@@ -26,7 +27,7 @@ Sentry.init({
   profilesSampleRate: 1.0, // profile every transaction
 
   // Set up performance monitoring
-  beforeSend(event) {
+  beforeSend(event: ErrorEvent) {
     // Filter out 404s from error reporting
     if (event.exception) {
       const error = event.exception.values?.[0];
