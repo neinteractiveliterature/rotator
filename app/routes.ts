@@ -49,4 +49,6 @@ export default [
     route("called/:responderId", "routes/webhooks/called.ts"),
     route("voicemail", "routes/webhooks/voicemail.ts"),
   ]),
+  // Last: anything none of the above matched
+  route("*", "routes/not-found.ts"),
 ] satisfies RouteConfig;
