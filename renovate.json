@@ -14,6 +14,11 @@
       "groupName": "npm non-major dependencies"
     },
     {
+      "description": "Bootstrap 5 SCSS does not compile under Sass 2 (removed global color functions like red()), so stay on Sass 1.x until Bootstrap supports it.",
+      "matchPackageNames": ["sass-embedded", "sass"],
+      "allowedVersions": "<2.0.0"
+    },
+    {
       "matchDepTypes": ["devDependencies"],
       "automerge": true
     }
