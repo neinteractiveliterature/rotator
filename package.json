@@ -101,8 +101,8 @@
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "@typescript-eslint/utils": "^8.72.1",
-    "@vitest/coverage-v8": "^4.0.16",
-    "@vitest/ui": "4.1.12",
+    "@vitest/coverage-v8": "^5.0.0",
+    "@vitest/ui": "5.1.2",
     "esbuild": "^0.28.0",
     "eslint": "^10",
     "eslint-plugin-drizzle": "^0.2.3",
@@ -115,7 +115,7 @@
     "typescript": "7.1.2",
     "vite": "^8.0.0",
     "vite-tsconfig-paths": "^6.0.3",
-    "vitest": "^4.0.16"
+    "vitest": "^5.0.0"
   },
   "packageManager": "yarn@4.19.0"
 }
