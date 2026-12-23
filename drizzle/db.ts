@@ -11,7 +11,8 @@ export function connectDb() {
     client: createPool({ connectionString: DATABASE_URL }),
     casing: "snake_case",
     schema,
-    logger: true,
+    // Queries are logged with their parameters, which include session tokens and people's contact details, so only locally
+    logger: !process.env.AWS_LAMBDA_FUNCTION_NAME,
   });
 
   return db;
