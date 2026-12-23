@@ -1,19 +1,17 @@
 import { safeReturnTo } from "@ballast-js/auth";
-import { authenticatorContext } from "~/contexts";
-import { commitSession, getSession } from "~/sessions.server";
+import { redirectWithCookies } from "@ballast-js/auth/server";
+import { auth, INTERCODE_PROVIDER_ID } from "~/.server/auth.server";
 import type { Route } from "./+types/login";
 
-export async function loader({ request, context }: Route.ActionArgs) {
-  const authenticator = context.get(authenticatorContext);
-  try {
-    await authenticator.authenticate("oauth2", request);
-  } catch (response) {
-    // It redirects to the provider by throwing the response. Remember where to come back to.
-    if (response instanceof Response) {
-      const session = await getSession(request.headers.get("cookie"));
-      session.set("returnTo", safeReturnTo(new URL(request.url).searchParams.get("returnTo")));
-      response.headers.append("Set-Cookie", await commitSession(session));
-    }
-    throw response;
-  }
+export async function loader({ request }: Route.LoaderArgs) {
+  const returnTo = safeReturnTo(new URL(request.url).searchParams.get("returnTo"));
+  const response = await auth.api.signInSocial({
+    body: { provider: INTERCODE_PROVIDER_ID, callbackURL: returnTo },
+    headers: request.headers,
+    asResponse: true,
+  });
+  const { url } = (await response.json()) as { url?: string };
+  if (!url) throw new Response("Could not start signing in", { status: 502 });
+
+  return redirectWithCookies(url, response);
 }

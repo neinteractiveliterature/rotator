@@ -1,9 +1,9 @@
 import { createAuthGuards } from "@ballast-js/auth/server";
 import type { MiddlewareFunction } from "react-router";
-import { currentUserContext, sessionContext } from "~/contexts";
+import { authContexts, currentUserContext } from "~/contexts";
 
 export const { requireSignedIn } = createAuthGuards(
-  { userContext: currentUserContext, sessionContext },
+  authContexts,
   { signInPath: (returnTo) => `/oauth/login?returnTo=${encodeURIComponent(returnTo)}` },
 );
 

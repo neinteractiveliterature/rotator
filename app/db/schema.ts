@@ -8,6 +8,7 @@ import {
   pgTable,
   primaryKey,
   text,
+  timestamp,
   uniqueIndex,
   varchar,
 } from "drizzle-orm/pg-core";
@@ -156,15 +157,83 @@ export const usersTable = pgTable(
   "users",
   {
     id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
-    provider: text().notNull(),
-    uid: text().notNull(),
+    // How users were identified before Better Auth, which uses accounts instead. To be dropped once there's no going back.
+    provider: text(),
+    uid: text(),
     email: text().notNull(),
     name: text().notNull(),
     site_admin: boolean().notNull().default(false),
+    emailVerified: boolean().notNull().default(false),
+    image: text(),
+    createdAt: timestamp().notNull().defaultNow(),
+    updatedAt: timestamp()
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
   },
   (t) => [uniqueIndex().on(t.provider, t.uid)],
 );
 
+const timestamps = {
+  createdAt: timestamp().notNull().defaultNow(),
+  updatedAt: timestamp()
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+};
+
+const userReference = () =>
+  bigint({ mode: "number" })
+    .notNull()
+    .references(() => usersTable.id, { onDelete: "cascade" });
+
+export const sessionsTable = pgTable(
+  "sessions",
+  {
+    id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+    userId: userReference(),
+    token: text().notNull().unique(),
+    expiresAt: timestamp().notNull(),
+    ipAddress: text(),
+    userAgent: text(),
+    ...timestamps,
+  },
+  (t) => [index().on(t.userId)],
+);
+
+/** Links a user to their Intercode user ID. Better Auth's token columns are always left empty (see auth.server.ts). */
+export const accountsTable = pgTable(
+  "accounts",
+  {
+    id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+    userId: userReference(),
+    providerId: text().notNull(),
+    accountId: text().notNull(),
+    accessToken: text(),
+    refreshToken: text(),
+    idToken: text(),
+    accessTokenExpiresAt: timestamp(),
+    refreshTokenExpiresAt: timestamp(),
+    scope: text(),
+    password: text(),
+    ...timestamps,
+  },
+  (t) => [uniqueIndex().on(t.providerId, t.accountId), index().on(t.userId)],
+);
+
+export const verificationsTable = pgTable(
+  "verifications",
+  {
+    id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+    identifier: text().notNull(),
+    value: text().notNull(),
+    expiresAt: timestamp().notNull(),
+    ...timestamps,
+  },
+  (t) => [index().on(t.identifier)],
+);
+
+/** No longer used. To be dropped along with users.provider and users.uid. */
 export const oauth2ProvidersTable = pgTable(
   "oauth2_providers",
   {

@@ -1,98 +1,187 @@
-// @vitest-environment node
-import { Authenticator } from "remix-auth";
-import type { OAuth2Strategy } from "remix-auth/oauth2";
-import { Strategy } from "remix-auth/strategy";
-import { RouterContextProvider, redirect } from "react-router";
+import { betterAuthSessions } from "@ballast-js/auth/better-auth";
+import { authSessionMiddleware } from "@ballast-js/auth/server";
+import { exportJWK, generateKeyPair, SignJWT } from "jose";
+import { RouterContextProvider } from "react-router";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { requireSignedIn, requireSiteAdmin } from "~/.server/authGuards.server";
-import { sessionMiddleware } from "~/.server/authMiddleware.server";
-import { DBCachedOAuth2Strategy, type AuthResult } from "~/.server/oauth2";
-import {
-  authenticatorContext,
-  currentUserContext,
-  dbContext,
-  oauth2StrategyContext,
-} from "~/contexts";
-import { usersTable } from "~/db/schema";
+import authOptions from "~/.server/authOptions";
+import { currentUserContext } from "~/contexts";
+import { accountsTable, sessionsTable, usersTable } from "~/db/schema";
+import { loader as authApi } from "~/routes/auth/api";
 import { middleware as siteAdminMiddleware } from "~/routes/layouts/site-admin-required";
 import { loader as login } from "~/routes/oauth/login";
 import { loader as logout } from "~/routes/oauth/logout";
-import { loader as oauthRedirect } from "~/routes/oauth/redirect";
-import { commitSession, getSession } from "~/sessions.server";
 import { db, resetDb, rollbackDb, setupDb, teardownDb } from "../support/db";
 import { argsFor } from "../support/routes";
+
+vi.mock("~/.server/db/connection", async () => ({ db: (await import("../support/db")).db }));
 
 beforeAll(setupDb);
 afterAll(teardownDb);
 beforeEach(resetDb);
 afterEach(rollbackDb);
 
-let userCounter = 0;
+let signingKey: Awaited<ReturnType<typeof generateKeyPair>>["privateKey"];
+let jwks: unknown;
+
+beforeAll(async () => {
+  const { publicKey, privateKey } = await generateKeyPair("RS256");
+  signingKey = privateKey;
+  jwks = { keys: [{ ...(await exportJWK(publicKey)), alg: "RS256", use: "sig" }] };
+});
+
+/** Stands in for Intercode, issuing tokens for `user` and recording what's revoked */
+function stubIntercode(user: { id: number | string; email: string; name: string }, { revokeStatus = 200 } = {}) {
+  const revoked: URLSearchParams[] = [];
+  vi.stubGlobal("fetch", async (input: string | URL | Request, init?: RequestInit) => {
+    const request = new Request(input, init);
+    const { pathname } = new URL(request.url);
+    if (pathname === "/oauth/discovery/keys") return Response.json(jwks);
+    if (pathname === "/oauth/token") {
+      const accessToken = await new SignJWT({ user })
+        .setProtectedHeader({ alg: "RS256" })
+        .setExpirationTime("2w")
+        .sign(signingKey);
+      return Response.json({ access_token: accessToken, refresh_token: "refresh-123", token_type: "Bearer" });
+    }
+    if (pathname === "/oauth/revoke") {
+      revoked.push(new URLSearchParams(await request.text()));
+      return new Response(null, { status: revokeStatus });
+    }
+    throw new Error(`Unexpected request to ${request.url}`);
+  });
+  return { revoked };
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+const cookiesFrom = (response: Response) =>
+  response.headers
+    .getSetCookie()
+    .map((cookie) => cookie.split(";")[0])
+    .join("; ");
+
+/** Goes to the login page, then comes back from Intercode as it would after signing in */
+async function signIn(query = "") {
+  const started = await login(argsFor<Parameters<typeof login>[0]>()(new Request(`http://localhost:3000/oauth/login${query}`)));
+  const authorizeUrl = new URL(started.headers.get("Location")!);
+  const callbackUrl = new URL(authorizeUrl.searchParams.get("redirect_uri")!);
+  callbackUrl.searchParams.set("code", "the-code");
+  callbackUrl.searchParams.set("state", authorizeUrl.searchParams.get("state")!);
+  const request = new Request(callbackUrl, { headers: { cookie: cookiesFrom(started) } });
+  const finished = await authApi(argsFor<Parameters<typeof authApi>[0]>()(request));
+  return { authorizeUrl, finished, cookie: cookiesFrom(finished) };
+}
+
+async function currentUserFor(cookie: string) {
+  const request = new Request("http://localhost:3000/", { headers: { cookie } });
+  const context = new RouterContextProvider();
+  const sessionMiddleware = authSessionMiddleware(authOptions.contexts, {
+    sessions: betterAuthSessions(authOptions.auth, { secret: authOptions.secret }),
+    loadUser: authOptions.loadUser,
+  });
+  await sessionMiddleware(
+    { request, context, params: {}, url: new URL(request.url), pattern: "/" },
+    async () => new Response(),
+  );
+  return context.get(currentUserContext);
+}
+
+const pat = { id: 42, email: "pat@example.com", name: "Pat" };
+
+describe("signing in with Intercode", () => {
+  test("sends the visitor to Intercode with PKCE, to come back to the registered callback", async () => {
+    stubIntercode(pat);
+    const { authorizeUrl } = await signIn();
+    expect(authorizeUrl.origin + authorizeUrl.pathname).toBe("http://localhost/oauth/authorize");
+    expect(authorizeUrl.searchParams.get("redirect_uri")).toBe("http://localhost:3000/api/auth/callback/intercode");
+    expect(authorizeUrl.searchParams.get("scope")).toBe("openid public");
+    expect(authorizeUrl.searchParams.get("code_challenge_method")).toBe("S256");
+  });
+
+  test("creates a user who isn't a site admin, signed in", async () => {
+    stubIntercode(pat);
+    const { cookie } = await signIn();
+    expect(await currentUserFor(cookie)).toMatchObject({ email: "pat@example.com", name: "Pat", site_admin: false });
+    expect(await db.select().from(accountsTable)).toMatchObject([{ providerId: "intercode", accountId: "42" }]);
+  });
+
+  test("finds an existing user by their Intercode ID, keeping site_admin", async () => {
+    const [user] = await db
+      .insert(usersTable)
+      .values({ name: "Pat", email: "pat@example.com", emailVerified: true, site_admin: true })
+      .returning();
+    await db.insert(accountsTable).values({ userId: user.id, providerId: "intercode", accountId: "42" });
+    stubIntercode(pat);
+
+    const { cookie } = await signIn();
+
+    expect(await currentUserFor(cookie)).toMatchObject({ id: user.id, site_admin: true });
+    expect(await db.select().from(usersTable)).toHaveLength(1);
+  });
+
+  test("revokes the refresh token straight away, and saves no tokens, even on a second sign-in", async () => {
+    const { revoked } = stubIntercode(pat);
+    await signIn();
+    await signIn();
+
+    expect(revoked).toHaveLength(2);
+    expect(Object.fromEntries(revoked[0])).toEqual({
+      token: "refresh-123",
+      token_type_hint: "refresh_token",
+      client_id: "client-id",
+      client_secret: "client-secret",
+    });
+    expect(await db.select().from(accountsTable)).toMatchObject([
+      { accessToken: null, refreshToken: null, idToken: null },
+    ]);
+  });
+
+  test("still signs in if revoking fails", async () => {
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    stubIntercode(pat, { revokeStatus: 500 });
+    const { cookie } = await signIn();
+    expect(await currentUserFor(cookie)).toMatchObject({ name: "Pat" });
+    expect(logged).toHaveBeenCalled();
+  });
+
+  test("comes back to the page it started from", async () => {
+    stubIntercode(pat);
+    const { finished } = await signIn("?returnTo=%2Fschedules%2F3");
+    expect(finished.headers.get("Location")).toBe("/schedules/3");
+  });
+
+  test("won't come back to another site", async () => {
+    stubIntercode(pat);
+    const { finished } = await signIn("?returnTo=%2F%2Fevil.example");
+    expect(finished.headers.get("Location")).toBe("/");
+  });
+});
+
+describe("logging out", () => {
+  test("ends the session and goes home", async () => {
+    stubIntercode(pat);
+    const { cookie } = await signIn();
+    const request = new Request("http://localhost:3000/oauth/logout", { headers: { cookie } });
+
+    const response = await logout(argsFor<Parameters<typeof logout>[0]>()(request));
+
+    expect(response.headers.get("Location")).toBe("/");
+    expect(await db.select().from(sessionsTable)).toHaveLength(0);
+    expect(await currentUserFor(cookie)).toBeNull();
+  });
+});
+
 async function createUser(values: Partial<typeof usersTable.$inferInsert> = {}) {
-  const n = ++userCounter;
   const [user] = await db
     .insert(usersTable)
-    .values({
-      provider: "oauth2",
-      uid: String(1000 + n),
-      email: `user${n}@example.com`,
-      name: `User ${n}`,
-      ...values,
-    })
+    .values({ email: "admin@example.com", name: "Admin", ...values })
     .returning();
   return user;
 }
-
-/** A request carrying a session cookie with the given data, as the browser would send it */
-async function requestWithSession(data: { userId?: number; accessToken?: string; returnTo?: string }) {
-  const session = await getSession();
-  if (data.userId !== undefined) session.set("userId", data.userId);
-  if (data.accessToken !== undefined) session.set("accessToken", data.accessToken);
-  if (data.returnTo !== undefined) session.set("returnTo", data.returnTo);
-  const setCookie = await commitSession(session);
-  return new Request("http://localhost/", { headers: { cookie: setCookie.split(";")[0] } });
-}
-
-async function sessionFrom(response: Response) {
-  const setCookie = response.headers.get("Set-Cookie") ?? "";
-  return await getSession(setCookie.split(";")[0]);
-}
-
-describe("sessionMiddleware", () => {
-  async function currentUserFor(request: Request) {
-    const context = new RouterContextProvider();
-    context.set(dbContext, db);
-    await sessionMiddleware(
-      { request, context, params: {}, url: new URL(request.url), pattern: "/" },
-      async () => new Response(),
-    );
-    return context.get(currentUserContext);
-  }
-
-  test("loads the user the session names", async () => {
-    const user = await createUser();
-    const current = await currentUserFor(await requestWithSession({ userId: user.id }));
-    expect(current?.id).toBe(user.id);
-  });
-
-  test("no session means no current user", async () => {
-    expect(await currentUserFor(new Request("http://localhost/"))).toBeNull();
-  });
-
-  test("a session naming a user who's gone means no current user", async () => {
-    expect(await currentUserFor(await requestWithSession({ userId: 999999 }))).toBeNull();
-  });
-
-  test("a tampered cookie means no current user", async () => {
-    const user = await createUser();
-    const request = await requestWithSession({ userId: user.id });
-    const cookie = request.headers.get("cookie")!;
-    const tampered = new Request("http://localhost/", {
-      headers: { cookie: cookie.replace(/.$/, (c) => (c === "A" ? "B" : "A")) },
-    });
-    expect(await currentUserFor(tampered)).toBeNull();
-  });
-});
 
 describe("site admin required layout", () => {
   const contextFor = (user: Awaited<ReturnType<typeof createUser>> | null) => {
@@ -132,159 +221,5 @@ describe("site admin required layout", () => {
   test("lets site admins through", async () => {
     const user = await createUser({ site_admin: true });
     expect(await guard(contextFor(user))).toBeNull();
-  });
-});
-
-/** Stands in for the OAuth2 flow: "authenticates" every request as the given result */
-class FakeOAuth2Strategy extends Strategy<AuthResult, OAuth2Strategy.CallbackOptions> {
-  constructor(private result: AuthResult) {
-    super(async () => result);
-  }
-  async authenticate() {
-    return this.result;
-  }
-}
-
-function authenticatorFor(result: AuthResult) {
-  return new Authenticator({ strategies: { oauth2: new FakeOAuth2Strategy(result) } });
-}
-
-describe("OAuth redirect", () => {
-  const args = argsFor<Parameters<typeof oauthRedirect>[0]>();
-  const result = (id: number | string, extra = {}): AuthResult => ({
-    accessToken: "token-123",
-    userPayload: { user: { id, email: "pat@example.com", name: "Pat", ...extra } },
-  });
-
-  function contextFor(authResult: AuthResult) {
-    const context = new RouterContextProvider();
-    context.set(authenticatorContext, authenticatorFor(authResult));
-    context.set(dbContext, db);
-    return context;
-  }
-
-  test("creates a user the first time someone signs in, and starts their session", async () => {
-    const response = (await oauthRedirect(
-      args(new Request("http://localhost/oauth/redirect"), {}, contextFor(result(42))),
-    )) as Response;
-
-    const user = await db.query.usersTable.findFirst();
-    expect(user).toMatchObject({
-      provider: "oauth2",
-      uid: "42",
-      email: "pat@example.com",
-      name: "Pat",
-      site_admin: false,
-    });
-    expect(response.status).toBe(302);
-    expect(response.headers.get("Location")).toBe("/");
-    const session = await sessionFrom(response);
-    expect(session.get("userId")).toBe(user!.id);
-    expect(session.get("accessToken")).toBe("token-123");
-  });
-
-  test("goes back to the page they came from", async () => {
-    const request = await requestWithSession({ returnTo: "/schedules/3" });
-    const response = (await oauthRedirect(args(request, {}, contextFor(result(42))))) as Response;
-
-    expect(response.headers.get("Location")).toBe("/schedules/3");
-    expect((await sessionFrom(response)).get("returnTo")).toBeUndefined();
-  });
-
-  test("signs in the existing user the next time, without making another", async () => {
-    const existing = await createUser({ uid: "42" });
-    const response = (await oauthRedirect(
-      args(new Request("http://localhost/oauth/redirect"), {}, contextFor(result("42"))),
-    )) as Response;
-
-    expect(await db.select().from(usersTable)).toHaveLength(1);
-    expect((await sessionFrom(response)).get("userId")).toBe(existing.id);
-  });
-});
-
-describe("OAuth login", () => {
-  test("hands the request to the OAuth2 strategy", async () => {
-    const authenticator = authenticatorFor({
-      accessToken: "x",
-      userPayload: { user: { id: 1, email: "a@b.c", name: "A" } },
-    });
-    const authenticate = vi.spyOn(authenticator, "authenticate").mockRejectedValue(redirect("https://sso.example/authorize"));
-    const context = new RouterContextProvider();
-    context.set(authenticatorContext, authenticator);
-    const request = new Request("http://localhost/oauth/login");
-
-    await expect(
-      login(argsFor<Parameters<typeof login>[0]>()(request, {}, context)),
-    ).rejects.toMatchObject({ status: 302 });
-    expect(authenticate).toHaveBeenCalledWith("oauth2", request);
-  });
-
-  async function returnToRememberedFor(query: string) {
-    const authenticator = authenticatorFor({
-      accessToken: "x",
-      userPayload: { user: { id: 1, email: "a@b.c", name: "A" } },
-    });
-    vi.spyOn(authenticator, "authenticate").mockRejectedValue(redirect("https://sso.example/authorize"));
-    const context = new RouterContextProvider();
-    context.set(authenticatorContext, authenticator);
-    const request = new Request(`http://localhost/oauth/login${query}`);
-    const response = await login(argsFor<Parameters<typeof login>[0]>()(request, {}, context)).then(
-      () => {
-        throw new Error("expected a redirect");
-      },
-      (thrown: Response) => thrown,
-    );
-    return (await sessionFrom(response)).get("returnTo");
-  }
-
-  test("remembers the page to come back to", async () => {
-    expect(await returnToRememberedFor("?returnTo=%2Fschedules%2F3")).toBe("/schedules/3");
-  });
-
-  test("won't remember another site", async () => {
-    expect(await returnToRememberedFor("?returnTo=%2F%2Fevil.example")).toBe("/");
-  });
-});
-
-describe("OAuth logout", () => {
-  const args = argsFor<Parameters<typeof logout>[0]>();
-  function contextWithStrategy() {
-    const strategy = new DBCachedOAuth2Strategy<AuthResult>(
-      {
-        clientId: "id",
-        clientSecret: "secret",
-        redirectURI: "http://localhost/oauth/redirect",
-        authorizationEndpoint: "https://sso.example/authorize",
-        tokenEndpoint: "https://sso.example/token",
-        scopes: [],
-      },
-      async () => {
-        throw new Error("unused");
-      },
-    );
-    const revokeToken = vi.spyOn(strategy, "revokeToken").mockResolvedValue();
-    const context = new RouterContextProvider();
-    context.set(oauth2StrategyContext, strategy);
-    return { context, revokeToken };
-  }
-
-  test("revokes the access token, ends the session and goes home", async () => {
-    const { context, revokeToken } = contextWithStrategy();
-    const request = await requestWithSession({ userId: 1, accessToken: "token-123" });
-
-    const response = (await logout(args(request, {}, context))) as Response;
-
-    expect(revokeToken).toHaveBeenCalledWith("token-123");
-    expect(response.status).toBe(302);
-    expect(response.headers.get("Location")).toBe("/");
-    // the cookie it sets is the expired one that clears the session
-    expect(response.headers.get("Set-Cookie")).toMatch(/Expires=Thu, 01 Jan 1970|Max-Age=0/);
-  });
-
-  test("with no access token there's nothing to revoke", async () => {
-    const { context, revokeToken } = contextWithStrategy();
-    const response = (await logout(args(new Request("http://localhost/oauth/logout"), {}, context))) as Response;
-    expect(revokeToken).not.toHaveBeenCalled();
-    expect(response.headers.get("Location")).toBe("/");
   });
 });
