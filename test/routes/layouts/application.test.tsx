@@ -36,8 +36,6 @@ function renderLayout(user: LayoutLoaderData["user"]) {
 
 const admin = {
   id: 1,
-  provider: null,
-  uid: null,
   email: "pat@example.com",
   name: "Pat",
   site_admin: true,

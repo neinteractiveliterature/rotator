@@ -157,9 +157,6 @@ export const usersTable = pgTable(
   "users",
   {
     id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
-    // How users were identified before Better Auth, which uses accounts instead. To be dropped once there's no going back.
-    provider: text(),
-    uid: text(),
     email: text().notNull(),
     name: text().notNull(),
     site_admin: boolean().notNull().default(false),
@@ -171,7 +168,6 @@ export const usersTable = pgTable(
       .defaultNow()
       .$onUpdate(() => new Date()),
   },
-  (t) => [uniqueIndex().on(t.provider, t.uid)],
 );
 
 const timestamps = {
@@ -231,20 +227,6 @@ export const verificationsTable = pgTable(
     ...timestamps,
   },
   (t) => [index().on(t.identifier)],
-);
-
-/** No longer used. To be dropped along with users.provider and users.uid. */
-export const oauth2ProvidersTable = pgTable(
-  "oauth2_providers",
-  {
-    id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
-    url: text().notNull(),
-    authorizationEndpoint: text().notNull(),
-    tokenEndpoint: text().notNull(),
-    codeChallengeMethod: integer(),
-    tokenRevocationEndpoint: text(),
-  },
-  (t) => [uniqueIndex().on(t.url)],
 );
 
 /** Which notifications have been sent, so that a job that runs again doesn't send them twice */
