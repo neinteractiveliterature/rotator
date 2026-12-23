@@ -3,9 +3,10 @@
 import { defineBallast } from "@ballast-js/app/config";
 import { database } from "@ballast-js/database/plugin";
 import { sentry } from "@ballast-js/errors/sentry/plugin";
-import { jobs } from "@ballast-js/jobs/plugin";
+import { jobs, sweeps } from "@ballast-js/jobs/plugin";
 import { mail } from "@ballast-js/mail/plugin";
 import { manifest } from "./app/.server/envManifest";
+import { SWEEPS } from "./app/.server/sweeps/schedules";
 
 export default defineBallast({
   manifest,
@@ -16,6 +17,8 @@ export default defineBallast({
     // webhook can't send them twice. Every job shares this one queue and is dispatched by name (app/.server/jobs).
     // The concurrency limit keeps a backlog from using up the database's connections.
     jobs({ queue: "./app/.server/jobs", maximumConcurrency: 2 }),
+    // Daily clean-up of the records that stop a job sending twice
+    sweeps({ schedules: SWEEPS, handlerDir: "app/.server/sweeps" }),
     // Lets the functions send through the SES API
     mail(),
     sentry({

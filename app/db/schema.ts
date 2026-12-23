@@ -1,3 +1,4 @@
+import { workClaimsTable } from "@ballast-js/jobs/claims";
 import { relations } from "drizzle-orm";
 import {
   bigint,
@@ -176,3 +177,6 @@ export const oauth2ProvidersTable = pgTable(
   },
   (t) => [uniqueIndex().on(t.url)],
 );
+
+/** Which notifications have been sent, so that a job that runs again doesn't send them twice */
+export const workClaims = workClaimsTable();

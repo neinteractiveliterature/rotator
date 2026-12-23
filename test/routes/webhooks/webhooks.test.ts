@@ -142,6 +142,7 @@ describe("incoming text", () => {
         textArgs(
           context,
           twilioRequest("text", {
+            MessageSid: "SM123",
             From: "+15555550123",
             To: phoneNumber.phoneNumber,
             Body: "help me",
@@ -155,6 +156,7 @@ describe("incoming text", () => {
       scheduleId: schedule.id,
       from: "+15555550123",
       body: "help me",
+      messageSid: "SM123",
       receivedAt: expect.any(String),
     });
     expect(body).toContain("help me");
@@ -183,6 +185,7 @@ describe("incoming text", () => {
         textArgs(
           context,
           twilioRequest("text", {
+            MessageSid: "SM123",
             From: "+15555550123",
             To: phoneNumber.phoneNumber,
             Body: "anyone?",
@@ -236,6 +239,7 @@ describe("call finished", () => {
         calledArgs(
           context,
           twilioRequest("called/" + responders[0].id, {
+            CallSid: "CA123",
             From: "+15555550123",
             To: phoneNumber.phoneNumber,
             CallStatus: "completed",
@@ -253,6 +257,7 @@ describe("call finished", () => {
       responderId: responders[0].id,
       from: "+15555550123",
       to: phoneNumber.phoneNumber,
+      callSid: "CA123",
     });
   });
 
@@ -265,6 +270,7 @@ describe("call finished", () => {
         calledArgs(
           context,
           twilioRequest("called/" + responders[0].id, {
+            CallSid: "CA123",
             From: "+15555550123",
             To: phoneNumber.phoneNumber,
             CallStatus: "completed",
@@ -289,6 +295,7 @@ describe("call finished", () => {
         calledArgs(
           context,
           twilioRequest("called/" + responders[1].id, {
+            CallSid: "CA123",
             From: "+15555550123",
             To: phoneNumber.phoneNumber,
             CallStatus: "completed",

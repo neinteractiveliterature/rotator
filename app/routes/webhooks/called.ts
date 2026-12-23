@@ -50,6 +50,7 @@ export async function action({ context, request, params }: Route.ActionArgs) {
       responderId: responder.id,
       from: webhookParams.From,
       to: webhookParams.To,
+      callSid: webhookParams.CallSid,
     });
 
     return twimlHangupResponse();

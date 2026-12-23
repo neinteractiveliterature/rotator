@@ -130,7 +130,7 @@ describe("notifyTextReceived", () => {
         },
         ctx,
       ),
-    ).rejects.toThrow("SMTP down");
+    ).rejects.toThrow("1 notification(s) failed to send");
   });
 });
 
@@ -180,6 +180,48 @@ describe("notifyVoicemailReceived", () => {
     );
     expect(sent).toHaveLength(0);
     expect(createMessage).not.toHaveBeenCalled();
+  });
+});
+
+describe("running a job again", () => {
+  test("only sends what failed the first time", async () => {
+    const { phoneNumber, schedule, responders } = await createStaffedSchedule(2);
+    const { ctx, sent, createMessage } = buildJobContext();
+    createMessage.mockRejectedValueOnce(new Error("Twilio down"));
+    const payload = {
+      scheduleId: schedule.id,
+      from: "+15555550123",
+      to: phoneNumber.phoneNumber,
+      recordingUrl: "https://api.twilio.test/rec1",
+      receivedAt: receivedAt(),
+    };
+
+    await expect(
+      notifyVoicemailReceivedJob.handler(payload, ctx),
+    ).rejects.toThrow("1 notification(s) failed to send");
+    await notifyVoicemailReceivedJob.handler(payload, ctx);
+    await notifyVoicemailReceivedJob.handler(payload, ctx);
+
+    expect(sent.map((m) => m.to)).toEqual(responders.map((r) => r.email));
+    // the text: the failed try and the one that worked
+    expect(createMessage).toHaveBeenCalledTimes(2);
+  });
+
+  test("sends again for a different text", async () => {
+    const { schedule } = await createStaffedSchedule(1);
+    const { ctx, sent } = buildJobContext();
+    const payload = {
+      scheduleId: schedule.id,
+      from: "+12025550123",
+      body: "help me",
+      receivedAt: receivedAt(),
+    };
+
+    await notifyTextReceivedJob.handler({ ...payload, messageSid: "SM1" }, ctx);
+    await notifyTextReceivedJob.handler({ ...payload, messageSid: "SM1" }, ctx);
+    await notifyTextReceivedJob.handler({ ...payload, messageSid: "SM2" }, ctx);
+
+    expect(sent).toHaveLength(2);
   });
 });
 

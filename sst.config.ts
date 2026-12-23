@@ -66,9 +66,9 @@ export default $config({
       },
       web: {
         name: "Rotator",
-        // The database allows 100 connections and is shared with other apps. This is Rotator's share: at most 5 web
-        // Lambdas, plus the 2 jobs consumers (see ballast.config.ts), each with a pool of up to 3.
-        concurrency: { databaseConnections: 21, poolSize: 3 },
+        // The database allows 150 connections and is shared with other apps. This is Rotator's share: at most 5 web
+        // Lambdas, plus the 2 jobs consumers and 1 sweep (see ballast.config.ts), each with a pool of up to 3.
+        concurrency: { databaseConnections: 24, poolSize: 3 },
         args: {
           domain: {
             name: "rotator.interactiveliterature.org",
