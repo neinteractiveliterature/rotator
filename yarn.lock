@@ -140,6 +140,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@aws-sdk/client-sesv2@npm:^3":
+  version: 3.1195.0
+  resolution: "@aws-sdk/client-sesv2@npm:3.1195.0"
+  dependencies:
+    "@aws-sdk/core": "npm:^3.982.2"
+    "@aws-sdk/credential-provider-node": "npm:^3.973.2"
+    "@aws-sdk/signature-v4-multi-region": "npm:^3.996.53"
+    "@aws-sdk/types": "npm:^3.975.2"
+    "@smithy/core": "npm:^3.43.2"
+    "@smithy/fetch-http-handler": "npm:^5.8.1"
+    "@smithy/node-http-handler": "npm:^4.14.2"
+    "@smithy/types": "npm:^4.21.0"
+    tslib: "npm:^2.6.2"
+  checksum: 10c0/647c9ed052ee1b685fd5124cb4f91d029e0093ed7a869d6164ef2be9953cbdcda27c9d6fbbbd68e7d2d33e2a8c93153ab2c163bd3a3c3f2858f2838ec2848c3e
+  languageName: node
+  linkType: hard
+
 "@aws-sdk/client-sqs@npm:^3.1161.0":
   version: 3.1194.0
   resolution: "@aws-sdk/client-sqs@npm:3.1194.0"
@@ -9191,6 +9208,7 @@ __metadata:
   resolution: "rotator@workspace:."
   dependencies:
     "@aws-lambda-powertools/batch": "npm:^2.36.0"
+    "@aws-sdk/client-sesv2": "npm:^3"
     "@aws-sdk/client-sqs": "npm:^3.1161.0"
     "@babel/core": "npm:^8.0.0"
     "@babel/preset-typescript": "npm:^8.0.0"

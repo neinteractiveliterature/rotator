@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@aws-lambda-powertools/batch": "^2.36.0",
+    "@aws-sdk/client-sesv2": "^3",
     "@aws-sdk/client-sqs": "^3.1161.0",
     "@ballast-js/app": "^0.9.0",
     "@ballast-js/auth": "^0.9.0",
