@@ -4,6 +4,7 @@ import { defineBallast } from "@ballast-js/app/config";
 import { database } from "@ballast-js/database/plugin";
 import { sentry } from "@ballast-js/errors/sentry/plugin";
 import { jobs } from "@ballast-js/jobs/plugin";
+import { mail } from "@ballast-js/mail/plugin";
 import { manifest } from "./app/.server/envManifest";
 
 export default defineBallast({
@@ -15,7 +16,8 @@ export default defineBallast({
     // webhook can't send them twice. Every job shares this one queue and is dispatched by name (app/.server/jobs).
     // The concurrency limit keeps a backlog from using up the database's connections.
     jobs({ queue: "./app/.server/jobs", maximumConcurrency: 2 }),
-    // No mail() plugin: that's for SES, and this app sends through SMTP_URL
+    // Lets the functions send through the SES API
+    mail(),
     sentry({
       client: "./app/sentry.client",
       server: "./app/.server/sentry.server",

@@ -13,13 +13,14 @@ export const manifest = defineConfig({
   OAUTH2_CLIENT_ID: secret().optionalLocally(),
   OAUTH2_CLIENT_SECRET: secret().optionalLocally(),
   SECRET_KEY_BASE: secret().optionalLocally(),
-  SMTP_URL: secret().optionalLocally(),
   TWILIO_AUTH_TOKEN: secret().optionalLocally(),
   TWILIO_SID: secret().optionalLocally(),
   // An SST secret too, but passed as a plain variable: Sentry starts from it before the settings are loaded
   SENTRY_DSN: deployed().optionalLocally(),
   // The DSN built into the browser bundle. Not a secret, as it ships to the browser.
   BROWSER_SENTRY_DSN: variable().optional(),
+  // For catching mail locally. Never given to a deploy, which sends through the SES API.
+  SMTP_URL: variable().optional(),
   JOB_ADAPTER: variable().optional(),
   JOBS_QUEUE_URL: deployed().optionalLocally(),
 });

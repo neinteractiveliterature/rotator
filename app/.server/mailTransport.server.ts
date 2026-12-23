@@ -1,15 +1,19 @@
 import { createMailTransport } from "@ballast-js/mail";
+import { sesDelivery } from "@ballast-js/mail/ses";
 import { createTransport } from "nodemailer";
 import { env } from "~/.server/env";
 
 /**
- * The transport mail leaves through: SMTP_URL's server. Where SMTP_URL isn't set (local development, as the setting is
- * optional there) nothing is sent: messages are formatted and dropped, instead of failing to reach a server that isn't there.
+ * The transport mail leaves through. Deployed, that's the SES API, signed with the function's own role (the `mail()`
+ * plugin in ballast.config.ts gives it permission). Locally it's SMTP_URL's server, and without one nothing is sent:
+ * messages are formatted and dropped.
  * Called wherever a context is built, so each gets its own, and env() is read when it's needed.
  */
 export function buildMailTransport() {
   return createMailTransport({
     smtpUrl: env().SMTP_URL,
-    delivery: () => createTransport({ jsonTransport: true }),
+    delivery: process.env.AWS_LAMBDA_FUNCTION_NAME
+      ? sesDelivery({ region: process.env.AWS_REGION ?? "us-east-1" })
+      : () => createTransport({ jsonTransport: true }),
   });
 }
