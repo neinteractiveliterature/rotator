@@ -127,6 +127,13 @@
       "when": 1798044103764,
       "tag": "0017_add-better-auth",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1798053459589,
+      "tag": "0018_drop-pre-better-auth",
+      "breakpoints": true
     }
   ]
 }
