@@ -12,7 +12,6 @@ export default [
     ...prefix("oauth", [
       route("login", "routes/oauth/login.ts"),
       route("logout", "routes/oauth/logout.ts"),
-      route("redirect", "routes/oauth/redirect.ts"),
     ]),
     layout("routes/layouts/site-admin-required.tsx", [
       ...prefix("phone_numbers", [
@@ -43,6 +42,7 @@ export default [
       ]),
     ]),
   ]),
+  route("api/auth/*", "routes/auth/api.ts"),
   ...prefix("webhooks", [
     route("incoming", "routes/webhooks/incoming.ts"),
     route("text", "routes/webhooks/text.ts"),

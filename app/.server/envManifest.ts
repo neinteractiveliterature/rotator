@@ -12,7 +12,7 @@ export const manifest = defineConfig({
   OAUTH2_SERVER_BASE: secret().optionalLocally(),
   OAUTH2_CLIENT_ID: secret().optionalLocally(),
   OAUTH2_CLIENT_SECRET: secret().optionalLocally(),
-  SECRET_KEY_BASE: secret().optionalLocally(),
+  BETTER_AUTH_SECRET: secret().optionalLocally(),
   TWILIO_AUTH_TOKEN: secret().optionalLocally(),
   TWILIO_SID: secret().optionalLocally(),
   // An SST secret too, but passed as a plain variable: Sentry starts from it before the settings are loaded

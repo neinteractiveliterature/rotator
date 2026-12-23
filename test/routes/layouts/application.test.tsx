@@ -34,7 +34,18 @@ function renderLayout(user: LayoutLoaderData["user"]) {
   );
 }
 
-const admin = { id: 1, provider: "oauth2", uid: "1", email: "pat@example.com", name: "Pat", site_admin: true };
+const admin = {
+  id: 1,
+  provider: null,
+  uid: null,
+  email: "pat@example.com",
+  name: "Pat",
+  site_admin: true,
+  emailVerified: true,
+  image: null,
+  createdAt: new Date(),
+  updatedAt: new Date(),
+};
 
 describe("application layout loader", () => {
   const args = (user: typeof admin | null) => {

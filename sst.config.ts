@@ -35,11 +35,24 @@ export default $config({
     // app code reads through env(), and the rest as variables. appInfra applies the same environment, links and
     // permissions to each of them, and makes whatever runs app code wait for the migrations. What it creates besides
     // the web app comes from the plugins in ballast.config.ts.
+    // A secret that neil-terraform creates and writes to SSM (its rotator.tf), so that rotating it there needs only a
+    // deploy here. It's read at deploy time. Other stages have no parameter, and use `sst secret set` as usual.
+    const betterAuthSecret =
+      $app.stage === "production"
+        ? aws.ssm.getParameterOutput({
+            name: "/rotator/production/BETTER_AUTH_SECRET",
+            withDecryption: true,
+          }).value
+        : undefined;
+
     const { appInfra } = await import("@ballast-js/app/sst");
     const { default: config } = await import("./ballast.config");
     await appInfra({
       config,
       values: {
+        ...(betterAuthSecret
+          ? { BETTER_AUTH_SECRET: betterAuthSecret }
+          : {}),
         SENTRY_DSN: new sst.Secret("SENTRY_DSN").value,
         BROWSER_SENTRY_DSN:
           "https://978d800c75662dbfd3a18ce17453e487@o4506357087076352.ingest.us.sentry.io/4510902749102080",

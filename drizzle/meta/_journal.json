@@ -120,6 +120,13 @@
       "when": 1798003286040,
       "tag": "0016_add-work-claims",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1798044103764,
+      "tag": "0017_add-better-auth",
+      "breakpoints": true
     }
   ]
 }

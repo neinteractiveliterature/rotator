@@ -21,7 +21,6 @@ import {
 } from "./global-context";
 import { defaultCountryCodeContext } from "./contexts";
 import { initializeContextMiddleware } from "./.server/initializeContext.server";
-import { sessionMiddleware } from "./.server/authMiddleware.server";
 import ballastMiddleware from "virtual:ballast/middleware";
 import { Confirm } from "@neinteractiveliterature/litform";
 
@@ -54,7 +53,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export const middleware = [
   initializeContextMiddleware,
-  sessionMiddleware,
   // Whatever the plugins in ballast.config.ts add
   ...ballastMiddleware,
 ];

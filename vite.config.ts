@@ -48,7 +48,9 @@ const config = defineConfig((config) => ({
         "postgres://postgres@localhost/rotator_test",
       SKIP_TWILIO_WEBHOOK_VALIDATION: "true",
       JOB_ADAPTER: "test",
-      SECRET_KEY_BASE: "test-secret-key-base",
+      BETTER_AUTH_SECRET: "test-secret-that-is-at-least-32-characters",
+      OAUTH2_CLIENT_ID: "client-id",
+      OAUTH2_CLIENT_SECRET: "client-secret",
     },
     coverage: {
       enabled: process.env["COVERAGE"] ? true : false,
