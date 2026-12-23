@@ -1,17 +1,5 @@
-import type { Route } from "./+types/site-admin-required";
-import { redirect } from "react-router";
-import { currentUserContext } from "~/contexts";
+import { requireSignedIn, requireSiteAdmin } from "~/.server/authGuards.server";
 
-export async function loader({ context }: Route.LoaderArgs) {
-  const currentUser = context.get(currentUserContext);
-
-  if (currentUser?.site_admin) {
-    return null;
-  } else if (!currentUser) {
-    return redirect("/oauth/login");
-  } else {
-    throw new Response("Access denied", {
-      status: 403,
-    });
-  }
-}
+// Middleware rather than a loader: it also runs before the actions of the routes inside this layout, which a parent
+// layout's loader doesn't
+export const middleware = [requireSignedIn, requireSiteAdmin];

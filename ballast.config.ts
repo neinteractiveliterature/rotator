@@ -1,0 +1,26 @@
+// Read by vite.config.ts and sst.config.ts. It's loaded without the app's environment or tsconfig.json's path aliases,
+// so what it imports can't rely on either.
+import { defineBallast } from "@ballast-js/app/config";
+import { database } from "@ballast-js/database/plugin";
+import { sentry } from "@ballast-js/errors/sentry/plugin";
+import { jobs } from "@ballast-js/jobs/plugin";
+import { manifest } from "./app/.server/envManifest";
+
+export default defineBallast({
+  manifest,
+  plugins: [
+    // Runs the migrations on every deploy, and bundles drizzle so that queries show up in traces
+    database({ migrator: true }),
+    // Side effects of Twilio webhooks (texts and emails to responders) run as background jobs, so a slow or retried
+    // webhook can't send them twice. Every job shares this one queue and is dispatched by name (app/.server/jobs).
+    // The concurrency limit keeps a backlog from using up the database's connections.
+    jobs({ queue: "./app/.server/jobs", maximumConcurrency: 2 }),
+    // No mail() plugin: that's for SES, and this app sends through SMTP_URL
+    sentry({
+      client: "./app/sentry.client",
+      server: "./app/.server/sentry.server",
+      lambda: "./app/.server/sentry.lambda",
+      browserDsn: "BROWSER_SENTRY_DSN",
+    }),
+  ],
+});

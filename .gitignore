@@ -27,6 +27,9 @@
 # sst
 .sst
 
+# Handlers appInfra generates
+.ballast
+
 # Local database dumps
 /*.sql
 

@@ -1,7 +1,7 @@
 import { createErrorReporter } from "@ballast-js/errors";
 
 /**
- * Where server code reports errors. It logs them until an entry point plugs in a tracker: the web server and the jobs
- * Lambda each use their own Sentry SDK (see entry.server.tsx and jobs/sentry.ts).
+ * Where server code reports errors. It logs them until the `sentry()` plugin plugs in Sentry: the web server and the
+ * Lambdas each use their own Sentry SDK (see sentry.server.ts and sentry.lambda.ts).
  */
 export const errors = createErrorReporter();

@@ -1,3 +1,4 @@
+import { createAuthContexts } from "@ballast-js/auth";
 import { createContext } from "react-router";
 import type { Authenticator } from "remix-auth";
 import type { OAuth2Strategy } from "remix-auth/oauth2";
@@ -10,15 +11,17 @@ import type { CountryCode } from "libphonenumber-js";
 import type { Transporter } from "nodemailer";
 import type { InferSelectModel } from "drizzle-orm";
 
+export type Session = { userId: number };
+
 export const authenticatorContext =
   createContext<
     Authenticator<{
       oauth2: Strategy<AuthResult, OAuth2Strategy.CallbackOptions>;
     }>
   >();
-export const currentUserContext = createContext<InferSelectModel<
-  typeof schema.usersTable
-> | null>(null);
+/** The signed-in user (or null) and their session, set by the session middleware (.server/authMiddleware.server.ts) */
+export const { userContext: currentUserContext, sessionContext } =
+  createAuthContexts<InferSelectModel<typeof schema.usersTable>, Session>();
 export const dbContext = createContext<NodePgDatabase<typeof schema>>();
 /**
  * The database handle routes use: the read-only slice of `dbContext`, so that request-handling code has to go through a
