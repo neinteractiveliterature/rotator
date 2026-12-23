@@ -35,25 +35,34 @@ export default $config({
     // app code reads through env(), and the rest as variables. appInfra applies the same environment, links and
     // permissions to each of them, and makes whatever runs app code wait for the migrations. What it creates besides
     // the web app comes from the plugins in ballast.config.ts.
-    // A secret that neil-terraform creates and writes to SSM (its rotator.tf), so that rotating it there needs only a
-    // deploy here. It's read at deploy time. Other stages have no parameter, and use `sst secret set` as usual.
-    const betterAuthSecret =
-      $app.stage === "production"
-        ? aws.ssm.getParameterOutput({
-            name: "/rotator/production/BETTER_AUTH_SECRET",
-            withDecryption: true,
-          }).value
-        : undefined;
+    // Production's settings come from neil-terraform, which writes its secrets to SSM (its rotator.tf). They're read at
+    // deploy time, so changing one there needs only a deploy here. Other stages have no parameters, and use
+    // `sst secret set` as usual.
+    const fromSsm = (name: string) =>
+      aws.ssm.getParameterOutput({
+        name: `/rotator/production/${name}`,
+        withDecryption: true,
+      }).value;
 
     const { appInfra } = await import("@ballast-js/app/sst");
     const { default: config } = await import("./ballast.config");
     await appInfra({
       config,
       values: {
-        ...(betterAuthSecret
-          ? { BETTER_AUTH_SECRET: betterAuthSecret }
-          : {}),
-        SENTRY_DSN: new sst.Secret("SENTRY_DSN").value,
+        ...($app.stage === "production"
+          ? {
+              APP_URL_BASE: "https://rotator.interactiveliterature.org",
+              DEFAULT_COUNTRY_CODE: "US",
+              OAUTH2_SERVER_BASE: "https://www.neilhosting.net",
+              BETTER_AUTH_SECRET: fromSsm("BETTER_AUTH_SECRET"),
+              DATABASE_URL: fromSsm("DATABASE_URL"),
+              OAUTH2_CLIENT_ID: fromSsm("OAUTH2_CLIENT_ID"),
+              OAUTH2_CLIENT_SECRET: fromSsm("OAUTH2_CLIENT_SECRET"),
+              TWILIO_AUTH_TOKEN: fromSsm("TWILIO_AUTH_TOKEN"),
+              TWILIO_SID: fromSsm("TWILIO_SID"),
+              SENTRY_DSN: fromSsm("SENTRY_DSN"),
+            }
+          : { SENTRY_DSN: new sst.Secret("SENTRY_DSN").value }),
         BROWSER_SENTRY_DSN:
           "https://978d800c75662dbfd3a18ce17453e487@o4506357087076352.ingest.us.sentry.io/4510902749102080",
       },
