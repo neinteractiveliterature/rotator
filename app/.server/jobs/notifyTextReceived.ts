@@ -8,6 +8,7 @@ import {
 import type { respondersTable } from "~/db/schema";
 import { formatPhoneNumberForDisplay } from "~/phoneNumberUtils";
 import { defineJob } from "./defineJob";
+import { sendOnce } from "./sendOnce";
 
 export type TextReceivedTemplateVariables = {
   from: string;
@@ -21,6 +22,8 @@ export type NotifyTextReceivedPayload = {
   /** The texter's number, as Twilio sent it */
   from: string;
   body: string;
+  /** Twilio's ID for the text. Missing from jobs queued before it was added. */
+  messageSid?: string;
   /** When the text arrived (ISO 8601): decides whose shift it was, even if the job runs later */
   receivedAt: string;
 };
@@ -54,22 +57,29 @@ export const notifyTextReceivedJob = defineJob<NotifyTextReceivedPayload>({
       ? formatPhoneNumberForDisplay(parsedFrom, defaultCountryCode)
       : payload.from;
 
-    await Promise.all(
-      sortShiftAssignments(shift.shiftAssignments).map((responder, index) => {
-        const templateVars: TextReceivedTemplateVariables = {
-          from,
-          body: payload.body,
-          responderIndex: index,
-          responder,
-        };
+    const textId = payload.messageSid ?? `${payload.from} ${payload.receivedAt}`;
 
-        return mailTransport.sendMail({
-          from: schedule.emailFrom,
-          to: responder.email,
-          subject: liquid.renderSync(subjectTemplate, templateVars),
-          text: liquid.renderSync(bodyTemplate, templateVars),
-        });
-      }),
+    await sendOnce(
+      db,
+      "notifyTextReceived",
+      sortShiftAssignments(shift.shiftAssignments).map((responder, index) => ({
+        key: `${textId}:email:${responder.id}`,
+        send: () => {
+          const templateVars: TextReceivedTemplateVariables = {
+            from,
+            body: payload.body,
+            responderIndex: index,
+            responder,
+          };
+
+          return mailTransport.sendMail({
+            from: schedule.emailFrom,
+            to: responder.email,
+            subject: liquid.renderSync(subjectTemplate, templateVars),
+            text: liquid.renderSync(bodyTemplate, templateVars),
+          });
+        },
+      })),
     );
   },
 });

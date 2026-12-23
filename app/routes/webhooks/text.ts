@@ -88,6 +88,7 @@ export async function action({ context, request }: Route.ActionArgs) {
       scheduleId: activeSchedule.schedules.id,
       from: params.From,
       body: params.Body,
+      messageSid: params.MessageSid,
       receivedAt: now.toISOString(),
     });
 

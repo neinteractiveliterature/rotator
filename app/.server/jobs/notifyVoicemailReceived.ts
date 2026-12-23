@@ -6,6 +6,7 @@ import {
 } from "~/.server/repositories/onCall.server";
 import type { respondersTable } from "~/db/schema";
 import { defineJob } from "./defineJob";
+import { sendOnce } from "./sendOnce";
 
 export type VoicemailReceivedTemplateVariables = {
   from: string;
@@ -67,25 +68,32 @@ export const notifyVoicemailReceivedJob =
         responder,
       });
 
-      const mailPromises = responders.map((responder, index) => {
-        const templateVars = varsFor(responder, index);
-        return mailTransport.sendMail({
-          from: schedule.emailFrom,
-          to: responder.email,
-          subject: liquid.renderSync(subjectTemplate, templateVars),
-          text: liquid.renderSync(bodyTemplate, templateVars),
-        });
-      });
+      const emails = responders.map((responder, index) => ({
+        key: `${payload.recordingUrl}:email:${responder.id}`,
+        send: () => {
+          const templateVars = varsFor(responder, index);
+          return mailTransport.sendMail({
+            from: schedule.emailFrom,
+            to: responder.email,
+            subject: liquid.renderSync(subjectTemplate, templateVars),
+            text: liquid.renderSync(bodyTemplate, templateVars),
+          });
+        },
+      }));
 
-      const textPromise = twilioClient.messages.create({
-        from: payload.to,
-        to: responders[0].phoneNumber,
-        body: liquid.parseAndRenderSync(
-          schedule.voicemailTextTemplate,
-          varsFor(responders[0], 0),
-        ),
-      });
+      const text = {
+        key: `${payload.recordingUrl}:text:${responders[0].id}`,
+        send: () =>
+          twilioClient.messages.create({
+            from: payload.to,
+            to: responders[0].phoneNumber,
+            body: liquid.parseAndRenderSync(
+              schedule.voicemailTextTemplate,
+              varsFor(responders[0], 0),
+            ),
+          }),
+      };
 
-      await Promise.all([...mailPromises, textPromise]);
+      await sendOnce(db, "notifyVoicemailReceived", [...emails, text]);
     },
   });

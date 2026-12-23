@@ -17,6 +17,7 @@ export const TwilioWebhookParams = z.object({
 
 export const MessagingWebhookParams = TwilioWebhookParams.extend({
   Body: z.string(),
+  MessageSid: z.string(),
 });
 
 export const VoiceWebhookParams = TwilioWebhookParams.extend({
@@ -25,6 +26,7 @@ export const VoiceWebhookParams = TwilioWebhookParams.extend({
 
 export const TwilioDialResponseParams = VoiceWebhookParams.extend({
   DialCallStatus: TwimlCallStatus,
+  CallSid: z.string(),
 });
 
 export const TwilioRecordResponseParams = VoiceWebhookParams.extend({
