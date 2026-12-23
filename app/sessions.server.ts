@@ -4,6 +4,8 @@ import { env } from "~/.server/env";
 type SessionData = {
   userId: number;
   accessToken: string;
+  /** The page to go back to after signing in */
+  returnTo: string;
 };
 
 type SessionFlashData = {

@@ -1,4 +1,4 @@
-import { appVite } from "@ballast-js/app/vite";
+import { ballast } from "@ballast-js/app/vite";
 import { reactRouter } from "@react-router/dev/vite";
 import { sentryReactRouter } from "@sentry/react-router/vite";
 import { defineConfig } from "vitest/config";
@@ -6,7 +6,7 @@ import tsconfigPaths from "vite-tsconfig-paths";
 
 const config = defineConfig((config) => ({
   plugins: [
-    appVite(),
+    ballast(),
     ...(process.env.VITEST ? [] : [reactRouter()]),
     sentryReactRouter(
       {

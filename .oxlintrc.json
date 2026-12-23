@@ -18,6 +18,7 @@
     "coverage",
     ".react-router",
     ".sst",
+    ".ballast",
     "test/html_reports",
     "test/reports",
     "public",

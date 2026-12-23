@@ -4,7 +4,8 @@ import type { OAuth2Strategy } from "remix-auth/oauth2";
 import { Strategy } from "remix-auth/strategy";
 import { RouterContextProvider, redirect } from "react-router";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
-import { getCurrentUserMiddleware } from "~/.server/authMiddleware.server";
+import { requireSignedIn, requireSiteAdmin } from "~/.server/authGuards.server";
+import { sessionMiddleware } from "~/.server/authMiddleware.server";
 import { DBCachedOAuth2Strategy, type AuthResult } from "~/.server/oauth2";
 import {
   authenticatorContext,
@@ -13,7 +14,7 @@ import {
   oauth2StrategyContext,
 } from "~/contexts";
 import { usersTable } from "~/db/schema";
-import { loader as siteAdminRequired } from "~/routes/layouts/site-admin-required";
+import { middleware as siteAdminMiddleware } from "~/routes/layouts/site-admin-required";
 import { loader as login } from "~/routes/oauth/login";
 import { loader as logout } from "~/routes/oauth/logout";
 import { loader as oauthRedirect } from "~/routes/oauth/redirect";
@@ -43,10 +44,11 @@ async function createUser(values: Partial<typeof usersTable.$inferInsert> = {}) 
 }
 
 /** A request carrying a session cookie with the given data, as the browser would send it */
-async function requestWithSession(data: { userId?: number; accessToken?: string }) {
+async function requestWithSession(data: { userId?: number; accessToken?: string; returnTo?: string }) {
   const session = await getSession();
   if (data.userId !== undefined) session.set("userId", data.userId);
   if (data.accessToken !== undefined) session.set("accessToken", data.accessToken);
+  if (data.returnTo !== undefined) session.set("returnTo", data.returnTo);
   const setCookie = await commitSession(session);
   return new Request("http://localhost/", { headers: { cookie: setCookie.split(";")[0] } });
 }
@@ -56,11 +58,11 @@ async function sessionFrom(response: Response) {
   return await getSession(setCookie.split(";")[0]);
 }
 
-describe("getCurrentUserMiddleware", () => {
+describe("sessionMiddleware", () => {
   async function currentUserFor(request: Request) {
     const context = new RouterContextProvider();
     context.set(dbContext, db);
-    await getCurrentUserMiddleware(
+    await sessionMiddleware(
       { request, context, params: {}, url: new URL(request.url), pattern: "/" },
       async () => new Response(),
     );
@@ -93,31 +95,43 @@ describe("getCurrentUserMiddleware", () => {
 });
 
 describe("site admin required layout", () => {
-  const args = argsFor<Parameters<typeof siteAdminRequired>[0]>();
   const contextFor = (user: Awaited<ReturnType<typeof createUser>> | null) => {
     const context = new RouterContextProvider();
     context.set(currentUserContext, user);
     return context;
   };
-  const request = new Request("http://localhost/schedules");
 
-  test("sends visitors who aren't signed in to log in", async () => {
-    const result = await siteAdminRequired(args(request, {}, contextFor(null)));
-    expect(result).toBeInstanceOf(Response);
-    expect((result as Response).status).toBe(302);
-    expect((result as Response).headers.get("Location")).toBe("/oauth/login");
+  /** Runs the layout's guards as React Router would, stopping at the first one that answers */
+  async function guard(context: RouterContextProvider, path = "/schedules") {
+    const request = new Request(`http://localhost${path}`);
+    for (const middleware of siteAdminMiddleware) {
+      const response = await middleware(
+        { request, context, params: {}, url: new URL(request.url), pattern: "/" },
+        async () => new Response(),
+      );
+      if (response) return response;
+    }
+    return null;
+  }
+
+  test("is made of the two guards, in order", () => {
+    expect(siteAdminMiddleware).toEqual([requireSignedIn, requireSiteAdmin]);
+  });
+
+  test("sends visitors who aren't signed in to log in, remembering the page", async () => {
+    const response = await guard(contextFor(null), "/schedules/3/edit?tab=1");
+    expect(response?.status).toBe(302);
+    expect(response?.headers.get("Location")).toBe("/oauth/login?returnTo=%2Fschedules%2F3%2Fedit%3Ftab%3D1");
   });
 
   test("refuses signed-in users who aren't site admins", async () => {
     const user = await createUser({ site_admin: false });
-    await expect(siteAdminRequired(args(request, {}, contextFor(user)))).rejects.toMatchObject({
-      status: 403,
-    });
+    await expect(guard(contextFor(user))).rejects.toMatchObject({ status: 403 });
   });
 
   test("lets site admins through", async () => {
     const user = await createUser({ site_admin: true });
-    expect(await siteAdminRequired(args(request, {}, contextFor(user)))).toBeNull();
+    expect(await guard(contextFor(user))).toBeNull();
   });
 });
 
@@ -169,6 +183,14 @@ describe("OAuth redirect", () => {
     expect(session.get("accessToken")).toBe("token-123");
   });
 
+  test("goes back to the page they came from", async () => {
+    const request = await requestWithSession({ returnTo: "/schedules/3" });
+    const response = (await oauthRedirect(args(request, {}, contextFor(result(42))))) as Response;
+
+    expect(response.headers.get("Location")).toBe("/schedules/3");
+    expect((await sessionFrom(response)).get("returnTo")).toBeUndefined();
+  });
+
   test("signs in the existing user the next time, without making another", async () => {
     const existing = await createUser({ uid: "42" });
     const response = (await oauthRedirect(
@@ -195,6 +217,32 @@ describe("OAuth login", () => {
       login(argsFor<Parameters<typeof login>[0]>()(request, {}, context)),
     ).rejects.toMatchObject({ status: 302 });
     expect(authenticate).toHaveBeenCalledWith("oauth2", request);
+  });
+
+  async function returnToRememberedFor(query: string) {
+    const authenticator = authenticatorFor({
+      accessToken: "x",
+      userPayload: { user: { id: 1, email: "a@b.c", name: "A" } },
+    });
+    vi.spyOn(authenticator, "authenticate").mockRejectedValue(redirect("https://sso.example/authorize"));
+    const context = new RouterContextProvider();
+    context.set(authenticatorContext, authenticator);
+    const request = new Request(`http://localhost/oauth/login${query}`);
+    const response = await login(argsFor<Parameters<typeof login>[0]>()(request, {}, context)).then(
+      () => {
+        throw new Error("expected a redirect");
+      },
+      (thrown: Response) => thrown,
+    );
+    return (await sessionFrom(response)).get("returnTo");
+  }
+
+  test("remembers the page to come back to", async () => {
+    expect(await returnToRememberedFor("?returnTo=%2Fschedules%2F3")).toBe("/schedules/3");
+  });
+
+  test("won't remember another site", async () => {
+    expect(await returnToRememberedFor("?returnTo=%2F%2Fevil.example")).toBe("/");
   });
 });
 
