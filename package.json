@@ -42,7 +42,7 @@
     "@sentry/react-router": "^11.10.0",
     "@vvo/tzdb": "^6.198.0",
     "better-auth": "^1.7.14",
-    "better-call": "1.4.6",
+    "better-call": "1.4.9",
     "bootstrap": "^5.3.3",
     "bootstrap-icons": "^1.11.4",
     "classnames": "^2.5.1",
