@@ -10,6 +10,12 @@ permissions:
   id-token: write # needed for configure-aws-credentials
   contents: read
 
+# One deploy at a time. Changing several SSM parameters starts this several times; GitHub keeps only the newest waiting
+# run, which picks up every change, and cancels the others.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   sst-release:
     runs-on: ubuntu-latest
