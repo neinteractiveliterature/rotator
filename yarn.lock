@@ -1019,15 +1019,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/app@npm:^0.10.0":
-  version: 0.10.4
-  resolution: "@ballast-js/app@npm:0.10.4"
+"@ballast-js/app@npm:^0.11.0":
+  version: 0.11.0
+  resolution: "@ballast-js/app@npm:0.11.0"
   dependencies:
-    "@ballast-js/core": "npm:^0.10.4"
+    "@ballast-js/core": "npm:^0.11.0"
     cron-parser: "npm:^5.11.0"
   peerDependencies:
-    "@ballast-js/config": ^0.10.4
-    "@ballast-js/errors": ^0.10.4
+    "@ballast-js/config": ^0.11.0
+    "@ballast-js/errors": ^0.11.0
     "@react-router/node": ^8.0.0
     isbot: ^5.0.0
     react: ^19.0.0
@@ -1052,7 +1052,7 @@ __metadata:
       optional: true
   bin:
     ballast-container: ./dist/container/cli.js
-  checksum: 10c0/35ab7dc49bb572317ad45cbd43ec912ef38beb46aab25898ac62e73c32ef8887ae44ab026b8c737e4ff75e2f9ddb9380b93f9a09cfd8186876d172adf52ae6e2
+  checksum: 10c0/e7a8496b7d4c24647ec0832cedbd11906ae64b6adfc12a6ad73f9256f75c4d60d62ff7e755b823d95b025aea6c91b2a37c76e6accf23fe695c68ad71f14f0f9b
   languageName: node
   linkType: hard
 
@@ -1087,18 +1087,6 @@ __metadata:
     sst:
       optional: true
   checksum: 10c0/bddceecadb41e3f374fba600ea6e803c48f6fc293b2f6134ad3a28a4c2694b9d724c3da2dca329614252cdc7f3b26dd5802c433207120b5a7becb57fa1c2bf2a
-  languageName: node
-  linkType: hard
-
-"@ballast-js/core@npm:^0.10.4":
-  version: 0.10.4
-  resolution: "@ballast-js/core@npm:0.10.4"
-  peerDependencies:
-    react-router: ^8.0.0
-  peerDependenciesMeta:
-    react-router:
-      optional: true
-  checksum: 10c0/4dea46ac3535a7f13b072dbcfe8c4177197ca1a0a7bfe2eda18d9a458eb8d80f351830643b45982cd077717f7dc7f550016cd275422585c7a7f860ff0ef439f7
   languageName: node
   linkType: hard
 
@@ -9003,7 +8991,7 @@ __metadata:
     "@aws-sdk/client-sqs": "npm:^3.1161.0"
     "@babel/core": "npm:^8.0.0"
     "@babel/preset-typescript": "npm:^8.0.0"
-    "@ballast-js/app": "npm:^0.10.0"
+    "@ballast-js/app": "npm:^0.11.0"
     "@ballast-js/auth": "npm:^0.11.0"
     "@ballast-js/config": "npm:^0.9.0"
     "@ballast-js/database": "npm:^0.9.0"
