@@ -1056,11 +1056,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/auth@npm:^0.9.0":
-  version: 0.9.0
-  resolution: "@ballast-js/auth@npm:0.9.0"
+"@ballast-js/auth@npm:^0.11.0":
+  version: 0.11.0
+  resolution: "@ballast-js/auth@npm:0.11.0"
   dependencies:
-    "@ballast-js/core": "npm:^0.9.0"
+    "@ballast-js/core": "npm:^0.11.0"
   peerDependencies:
     better-auth: ^1.7.0
     better-call: ^1.4.0
@@ -1073,7 +1073,7 @@ __metadata:
       optional: true
     zod:
       optional: true
-  checksum: 10c0/9a7c652c794ff3d9029db25e0b6914cd72811f743b4ba67071fb6bb40b0362da68c0dd347ba9cdce43f98849123cc05f703f4925ea8877bf65768a1a0b04eec7
+  checksum: 10c0/3e29a421f5534f4ee16c8e1bcd5e53df20d654adcb7994cd3cd69a7e9bbec3a3d6585c2b9da43d3a9ce07725636aa15927d43ceadabf15f90dfb5990e7c33c9a
   languageName: node
   linkType: hard
 
@@ -1099,6 +1099,18 @@ __metadata:
     react-router:
       optional: true
   checksum: 10c0/4dea46ac3535a7f13b072dbcfe8c4177197ca1a0a7bfe2eda18d9a458eb8d80f351830643b45982cd077717f7dc7f550016cd275422585c7a7f860ff0ef439f7
+  languageName: node
+  linkType: hard
+
+"@ballast-js/core@npm:^0.11.0":
+  version: 0.11.0
+  resolution: "@ballast-js/core@npm:0.11.0"
+  peerDependencies:
+    react-router: ^8.0.0
+  peerDependenciesMeta:
+    react-router:
+      optional: true
+  checksum: 10c0/8ab91aa199e032ddeef3c83719f6e3f369c10c37eff971889231b919bcab6c0c14676f6e3ab6377ec6b858a2e2934943cc81357038515c10745e9db7df52d09e
   languageName: node
   linkType: hard
 
@@ -8992,7 +9004,7 @@ __metadata:
     "@babel/core": "npm:^8.0.0"
     "@babel/preset-typescript": "npm:^8.0.0"
     "@ballast-js/app": "npm:^0.10.0"
-    "@ballast-js/auth": "npm:^0.9.0"
+    "@ballast-js/auth": "npm:^0.11.0"
     "@ballast-js/config": "npm:^0.9.0"
     "@ballast-js/database": "npm:^0.9.0"
     "@ballast-js/errors": "npm:^0.9.0"
