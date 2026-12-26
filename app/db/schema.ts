@@ -1,4 +1,4 @@
-import { workClaimsTable } from "@ballast-js/jobs/claims";
+import { pgWorkClaimsTable } from "@ballast-js/jobs/pg/claims";
 import { relations } from "drizzle-orm";
 import {
   bigint,
@@ -230,4 +230,4 @@ export const verificationsTable = pgTable(
 );
 
 /** Which notifications have been sent, so that a job that runs again doesn't send them twice */
-export const workClaims = workClaimsTable();
+export const workClaims = pgWorkClaimsTable();

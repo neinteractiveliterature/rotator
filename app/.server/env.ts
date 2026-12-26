@@ -1,4 +1,5 @@
 import { loadEnv } from "@ballast-js/config/env";
+import { sstSecrets } from "@ballast-js/config/sst-secrets";
 import { manifest } from "~/.server/envManifest";
 
 /**
@@ -7,4 +8,4 @@ import { manifest } from "~/.server/envManifest";
  *
  * It's a function so that each call sees the environment as it is now, which tests change.
  */
-export const env = () => loadEnv(manifest);
+export const env = () => loadEnv(manifest, { secrets: sstSecrets });

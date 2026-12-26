@@ -21,6 +21,4 @@ export const manifest = defineConfig({
   BROWSER_SENTRY_DSN: variable().optional(),
   // For catching mail locally. Never given to a deploy, which sends through the SES API.
   SMTP_URL: variable().optional(),
-  JOB_ADAPTER: variable().optional(),
-  JOBS_QUEUE_URL: deployed().optionalLocally(),
 });
