@@ -1077,6 +1077,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@ballast-js/config@npm:^0.11.1":
+  version: 0.11.1
+  resolution: "@ballast-js/config@npm:0.11.1"
+  peerDependencies:
+    sst: ^4.0.0
+    zod: ^4.0.0
+  peerDependenciesMeta:
+    sst:
+      optional: true
+  checksum: 10c0/6607ab259c416537d0c1b6e78c554e93328e3bdab78bb8b8c5bdf6cdcb99c9febd9052d27448df20b6f42fa9923e0f8e36daa5238f41aa526540c73bb13a8207
+  languageName: node
+  linkType: hard
+
 "@ballast-js/config@npm:^0.9.0":
   version: 0.9.0
   resolution: "@ballast-js/config@npm:0.9.0"
@@ -1149,17 +1162,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/jobs@npm:^0.9.0":
-  version: 0.9.0
-  resolution: "@ballast-js/jobs@npm:0.9.0"
+"@ballast-js/jobs@npm:^0.11.0":
+  version: 0.11.1
+  resolution: "@ballast-js/jobs@npm:0.11.1"
   dependencies:
-    "@ballast-js/core": "npm:^0.9.0"
+    "@ballast-js/config": "npm:^0.11.1"
+    "@ballast-js/core": "npm:^0.11.1"
     "@types/aws-lambda": "npm:^8.10.0"
   peerDependencies:
     "@aws-lambda-powertools/batch": ^2.36.0
     "@aws-sdk/client-sqs": ^3.1161.0
     drizzle-orm: ^0.45.4
+    pg: ^8.23.1
+    pg-boss: ^12.43.0
     vitest: ^5.0.0
+    zod: ^4.0.0
   peerDependenciesMeta:
     "@aws-lambda-powertools/batch":
       optional: true
@@ -1167,9 +1184,13 @@ __metadata:
       optional: true
     drizzle-orm:
       optional: true
+    pg:
+      optional: true
+    pg-boss:
+      optional: true
     vitest:
       optional: true
-  checksum: 10c0/cc6a23c4ce1d5d5d4ca5fe8e4b33cb570f2f0739bd1bbe9a9772cd94125556b07edf254007b3c8a5573c927660f5b0bb7374a3d0420dbd5d693b0e5c120cc5f1
+  checksum: 10c0/fd86182ab314991d81db559223c143db53a7348f8dc64df6af32a41e4fec64a4c9f17d13c24d881796a8c0e1c808255c7f39a07ca08dca3e20e3cc093ca56650
   languageName: node
   linkType: hard
 
@@ -8996,7 +9017,7 @@ __metadata:
     "@ballast-js/config": "npm:^0.9.0"
     "@ballast-js/database": "npm:^0.9.0"
     "@ballast-js/errors": "npm:^0.9.0"
-    "@ballast-js/jobs": "npm:^0.9.0"
+    "@ballast-js/jobs": "npm:^0.11.0"
     "@ballast-js/mail": "npm:^0.9.0"
     "@codemirror/commands": "npm:^6.10.1"
     "@codemirror/lang-html": "npm:^6.4.9"
