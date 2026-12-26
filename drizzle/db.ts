@@ -1,4 +1,4 @@
-import { createPool } from "@ballast-js/database/pool";
+import { createPgPool } from "@ballast-js/database/pg/pool";
 import { drizzle } from "drizzle-orm/node-postgres";
 import * as schema from "~/db/schema";
 import { env } from "~/.server/env";
@@ -8,7 +8,7 @@ export function connectDb() {
 
   const db = drizzle({
     // A few connections per Lambda, kept while it's warm, in UTC sessions
-    client: createPool({ connectionString: DATABASE_URL }),
+    client: createPgPool({ connectionString: DATABASE_URL }),
     casing: "snake_case",
     schema,
     // Queries are logged with their parameters, which include session tokens and people's contact details, so only locally

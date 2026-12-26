@@ -2,5 +2,5 @@
 import type { SweepSchedules } from "@ballast-js/jobs/sweeps";
 
 export const SWEEPS = {
-  "prune-work-claims": "rate(1 day)",
+  "prune-work-claims": { every: "1 day" },
 } as const satisfies SweepSchedules;

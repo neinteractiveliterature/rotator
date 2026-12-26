@@ -8,7 +8,7 @@ import { env } from "~/.server/env";
 import { buildMailTransport } from "~/.server/mailTransport.server";
 
 /**
- * A background job's dependencies: built once per Lambda instance (or once per process under the "async" adapter) and
+ * A background job's dependencies: built once per Lambda instance (or once per process when developing locally) and
  * passed to whichever job's handler runs.
  */
 export type JobContext = {

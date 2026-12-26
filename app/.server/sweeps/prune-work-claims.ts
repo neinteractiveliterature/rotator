@@ -1,4 +1,4 @@
-import { createWorkClaims } from "@ballast-js/jobs/claims";
+import { createPgWorkClaims } from "@ballast-js/jobs/pg/claims";
 import { createDefineSweep } from "@ballast-js/jobs/sweeps";
 import { connectDb } from "drizzle/db";
 import { workClaims } from "~/db/schema";
@@ -14,7 +14,7 @@ const defineSweep = createDefineSweep<keyof typeof SWEEPS>({
 
 /** Deletes old records of sent notifications, and reports any that keep being retried without finishing */
 export const handler = defineSweep("prune-work-claims", (now) =>
-  createWorkClaims({ db: connectDb(), table: workClaims }).pruneAndReportWork(now, {
+  createPgWorkClaims({ db: connectDb(), table: workClaims }).pruneAndReportWork(now, {
     errors,
   }),
 );

@@ -32,7 +32,7 @@ export default $config({
 
     // The secrets and environment variables come from the manifest the app validates its settings against
     // (app/.server/envManifest.ts). Every function that runs app code gets all of both: the secrets as links, which
-    // app code reads through env(), and the rest as variables. appInfra applies the same environment, links and
+    // app code reads through env(), and the rest as variables. sstAppInfra applies the same environment, links and
     // permissions to each of them, and makes whatever runs app code wait for the migrations. What it creates besides
     // the web app comes from the plugins in ballast.config.ts.
     // Production's settings come from neil-terraform, which writes its secrets to SSM (its rotator.tf). They're read at
@@ -44,9 +44,9 @@ export default $config({
         withDecryption: true,
       }).value;
 
-    const { appInfra } = await import("@ballast-js/app/sst");
+    const { sstAppInfra } = await import("@ballast-js/app/sst");
     const { default: config } = await import("./ballast.config");
-    await appInfra({
+    await sstAppInfra({
       config,
       values: {
         ...($app.stage === "production"
@@ -79,6 +79,8 @@ export default $config({
           },
         },
         jobs: {
+          // Keeps a backlog from using up the database's connections
+          maximumConsumers: 2,
           alarmTopicArn: alertsTopic?.arn,
           function: {
             memory: "256 MB",
@@ -89,7 +91,7 @@ export default $config({
       web: {
         name: "Rotator",
         // The database allows 150 connections and is shared with other apps. This is Rotator's share: at most 5 web
-        // Lambdas, plus the 2 jobs consumers and 1 sweep (see ballast.config.ts), each with a pool of up to 3.
+        // Lambdas, plus the 2 jobs consumers and 1 sweep (pluginOptions above), each with a pool of up to 3.
         concurrency: { databaseConnections: 24, poolSize: 3 },
         args: {
           domain: {

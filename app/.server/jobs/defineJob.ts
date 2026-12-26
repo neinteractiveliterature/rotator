@@ -1,22 +1,14 @@
-import { asyncAdapter, createJobQueue, testAdapter } from "@ballast-js/jobs";
-import { sqsAdapter } from "@ballast-js/jobs/sqs";
+import { createJobQueue } from "@ballast-js/jobs";
 import { errors } from "../errors";
-import { jobAdapter } from "./env";
 import { getJobContext, type JobContext } from "./jobContext.server";
 
-const adapters = {
-  async: asyncAdapter(),
-  test: testAdapter(),
-  sqs: sqsAdapter({ queueUrl: () => process.env.JOBS_QUEUE_URL }),
-};
-
 /**
- * The app's background jobs. Every job shares one queue (JOBS_QUEUE_URL). Delivery is at-least-once, so a handler has
- * to tolerate running twice, and should read the state it needs from the database rather than trust the payload to
- * still be current.
+ * The app's background jobs. Every job shares one queue: the sqsJobs() plugin's when
+ * deployed. Locally a job runs in-process, and in tests it does nothing. Delivery is at-least-once, so a handler has to
+ * tolerate running twice, and should read the state it needs from the database rather than trust the payload to still be
+ * current.
  */
 export const jobs = createJobQueue<JobContext>({
-  adapter: () => adapters[jobAdapter()],
   context: getJobContext,
   onError: (error, { jobName, source }) => {
     console.error(`Job "${jobName}" failed (${source}):`, error);

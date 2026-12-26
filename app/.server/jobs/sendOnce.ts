@@ -1,4 +1,4 @@
-import { createWorkClaims } from "@ballast-js/jobs/claims";
+import { createPgWorkClaims } from "@ballast-js/jobs/pg/claims";
 import { workClaims } from "~/db/schema";
 import type { Db } from "~/.server/db";
 
@@ -22,7 +22,7 @@ export type Send = {
  * sends again: for someone on call, twice is better than not at all.
  */
 export async function sendOnce(db: Db, jobName: string, sends: Send[]) {
-  const { processClaimed } = createWorkClaims({ db, table: workClaims });
+  const { processClaimed } = createPgWorkClaims({ db, table: workClaims });
 
   await processClaimed({
     scope: jobName,

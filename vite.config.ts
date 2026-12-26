@@ -47,7 +47,6 @@ const config = defineConfig((config) => ({
         process.env.TEST_DATABASE_URL ??
         "postgres://postgres@localhost/rotator_test",
       SKIP_TWILIO_WEBHOOK_VALIDATION: "true",
-      JOB_ADAPTER: "test",
       BETTER_AUTH_SECRET: "test-secret-that-is-at-least-32-characters",
       OAUTH2_CLIENT_ID: "client-id",
       OAUTH2_CLIENT_SECRET: "client-secret",
