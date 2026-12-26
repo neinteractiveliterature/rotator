@@ -1173,11 +1173,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/mail@npm:^0.9.0":
-  version: 0.9.0
-  resolution: "@ballast-js/mail@npm:0.9.0"
+"@ballast-js/mail@npm:^0.11.0":
+  version: 0.11.1
+  resolution: "@ballast-js/mail@npm:0.11.1"
   dependencies:
-    "@ballast-js/core": "npm:^0.9.0"
+    "@ballast-js/core": "npm:^0.11.1"
   peerDependencies:
     "@aws-sdk/client-sesv2": ^3.0.0
     "@react-email/render": ^2.0.0
@@ -1190,7 +1190,7 @@ __metadata:
       optional: true
     react:
       optional: true
-  checksum: 10c0/c9263478e409a43783a1f7f32f32bb59d60a6758a7997d2c7b298e98b87bf940a61c18e56a5c5db528d6f0c08768dd051e5c50e32b6012bd357827983a523539
+  checksum: 10c0/febd4438743103022c722f6061582b4c52431f92253fddf64220e776606440dcb258ec691ddf9d3a973191023986c269f4a5e9e4d68964dade5cc9d9f78491e7
   languageName: node
   linkType: hard
 
@@ -8997,7 +8997,7 @@ __metadata:
     "@ballast-js/database": "npm:^0.9.0"
     "@ballast-js/errors": "npm:^0.9.0"
     "@ballast-js/jobs": "npm:^0.9.0"
-    "@ballast-js/mail": "npm:^0.9.0"
+    "@ballast-js/mail": "npm:^0.11.0"
     "@codemirror/commands": "npm:^6.10.1"
     "@codemirror/lang-html": "npm:^6.4.9"
     "@codemirror/language": "npm:^6.10.8"
