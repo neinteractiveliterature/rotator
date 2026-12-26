@@ -1057,10 +1057,10 @@ __metadata:
   linkType: hard
 
 "@ballast-js/auth@npm:^0.11.0":
-  version: 0.11.0
-  resolution: "@ballast-js/auth@npm:0.11.0"
+  version: 0.11.1
+  resolution: "@ballast-js/auth@npm:0.11.1"
   dependencies:
-    "@ballast-js/core": "npm:^0.11.0"
+    "@ballast-js/core": "npm:^0.11.1"
   peerDependencies:
     better-auth: ^1.7.0
     better-call: ^1.4.0
@@ -1073,7 +1073,7 @@ __metadata:
       optional: true
     zod:
       optional: true
-  checksum: 10c0/3e29a421f5534f4ee16c8e1bcd5e53df20d654adcb7994cd3cd69a7e9bbec3a3d6585c2b9da43d3a9ce07725636aa15927d43ceadabf15f90dfb5990e7c33c9a
+  checksum: 10c0/85edaa7c7f584a59e61b15881a72e4946165b7ec912e51b014ca5443e18177797c7b911b6d9b37dd1f72ecd7882a077265b60b945d383c2da259fd2c109e0775
   languageName: node
   linkType: hard
 
@@ -1090,7 +1090,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/core@npm:^0.11.0, @ballast-js/core@npm:^0.11.1":
+"@ballast-js/core@npm:^0.11.1":
   version: 0.11.1
   resolution: "@ballast-js/core@npm:0.11.1"
   peerDependencies:
