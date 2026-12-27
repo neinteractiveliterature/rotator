@@ -1020,14 +1020,14 @@ __metadata:
   linkType: hard
 
 "@ballast-js/app@npm:^0.11.1":
-  version: 0.11.1
-  resolution: "@ballast-js/app@npm:0.11.1"
+  version: 0.11.2
+  resolution: "@ballast-js/app@npm:0.11.2"
   dependencies:
-    "@ballast-js/core": "npm:^0.11.1"
+    "@ballast-js/core": "npm:^0.11.2"
     cron-parser: "npm:^5.11.0"
   peerDependencies:
-    "@ballast-js/config": ^0.11.1
-    "@ballast-js/errors": ^0.11.1
+    "@ballast-js/config": ^0.11.2
+    "@ballast-js/errors": ^0.11.2
     "@react-router/node": ^8.0.0
     isbot: ^5.0.0
     react: ^19.0.0
@@ -1052,7 +1052,7 @@ __metadata:
       optional: true
   bin:
     ballast-container: ./dist/container/cli.js
-  checksum: 10c0/250f74b77fae782b4283f4597bc7da452b8df9ffb43175f2f17b626a85445ac8f10573152364db492fcce528d562bb3092ebdc0cf38c8229ea247a3cd8849f9d
+  checksum: 10c0/a512a5606b3a8625ddc9307bef7105977ae11cdca75bf40c77ee226f5bd1c1224768bb116b1ce845b67a38dea74bd3e3b6e73e3e2ec48ff1efae92f6349bbd60
   languageName: node
   linkType: hard
 
@@ -1090,15 +1090,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/core@npm:^0.11.1":
-  version: 0.11.1
-  resolution: "@ballast-js/core@npm:0.11.1"
+"@ballast-js/core@npm:^0.11.1, @ballast-js/core@npm:^0.11.2":
+  version: 0.11.2
+  resolution: "@ballast-js/core@npm:0.11.2"
   peerDependencies:
     react-router: ^8.0.0
   peerDependenciesMeta:
     react-router:
       optional: true
-  checksum: 10c0/f5257532ff2dd36d5f30e57538c131e2b697b4d3e2125968644c4828ea92641bbcfb1d0b86a2bdfe0f1662a32391b0754f2953bf263662843b57183d9277eac8
+  checksum: 10c0/6cdb9ef8a6564616b3ca2ae5ee6f7c797e779fadafbcdd9a0cd985ec219c79d6277adbc6964721604cb511bf69987ccfb0731c9ac8f61e24f7c501c63a33bd63
   languageName: node
   linkType: hard
 
