@@ -1129,10 +1129,10 @@ __metadata:
   linkType: hard
 
 "@ballast-js/errors@npm:^0.11.1":
-  version: 0.11.1
-  resolution: "@ballast-js/errors@npm:0.11.1"
+  version: 0.11.2
+  resolution: "@ballast-js/errors@npm:0.11.2"
   dependencies:
-    "@ballast-js/core": "npm:^0.11.1"
+    "@ballast-js/core": "npm:^0.11.2"
   peerDependencies:
     "@sentry/cli": ^4.8.0
     react-router: ^8.0.0
@@ -1141,7 +1141,7 @@ __metadata:
       optional: true
     react-router:
       optional: true
-  checksum: 10c0/acea981ac6f431e799606afd9e19cfa79ea4950eca049daaf2c5267bc7c99de8b2b4ff04c09a4b1446e547d8f8427b7b0c0e4615e2844a4282a2d04ab9b29561
+  checksum: 10c0/cb8b8b298e87c56651b43251782598536b1eb4dc8e3b80d981f7be64953e52b9dd89ff71b1349c03afec6a9762312d3b307d63f9c89724ec8a0e0e0fbf24c2d1
   languageName: node
   linkType: hard
 
