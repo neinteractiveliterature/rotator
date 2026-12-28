@@ -1146,11 +1146,11 @@ __metadata:
   linkType: hard
 
 "@ballast-js/jobs@npm:^0.11.1":
-  version: 0.11.1
-  resolution: "@ballast-js/jobs@npm:0.11.1"
+  version: 0.11.2
+  resolution: "@ballast-js/jobs@npm:0.11.2"
   dependencies:
-    "@ballast-js/config": "npm:^0.11.1"
-    "@ballast-js/core": "npm:^0.11.1"
+    "@ballast-js/config": "npm:^0.11.2"
+    "@ballast-js/core": "npm:^0.11.2"
     "@types/aws-lambda": "npm:^8.10.0"
   peerDependencies:
     "@aws-lambda-powertools/batch": ^2.36.0
@@ -1173,7 +1173,7 @@ __metadata:
       optional: true
     vitest:
       optional: true
-  checksum: 10c0/fd86182ab314991d81db559223c143db53a7348f8dc64df6af32a41e4fec64a4c9f17d13c24d881796a8c0e1c808255c7f39a07ca08dca3e20e3cc093ca56650
+  checksum: 10c0/0216f2e042052d59852961984100bdd13b7bdb75058b000bcf6f8cfc48a981c7d63ebecf5ae6ed9704b2744b608e3b22ef7efc009465c8d11e869e489ea7628d
   languageName: node
   linkType: hard
 
