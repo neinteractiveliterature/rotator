@@ -1093,7 +1093,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ballast-js/core@npm:^0.11.1, @ballast-js/core@npm:^0.11.2":
+"@ballast-js/core@npm:^0.11.2":
   version: 0.11.2
   resolution: "@ballast-js/core@npm:0.11.2"
   peerDependencies:
@@ -1178,10 +1178,10 @@ __metadata:
   linkType: hard
 
 "@ballast-js/mail@npm:^0.11.1":
-  version: 0.11.1
-  resolution: "@ballast-js/mail@npm:0.11.1"
+  version: 0.11.2
+  resolution: "@ballast-js/mail@npm:0.11.2"
   dependencies:
-    "@ballast-js/core": "npm:^0.11.1"
+    "@ballast-js/core": "npm:^0.11.2"
   peerDependencies:
     "@aws-sdk/client-sesv2": ^3.0.0
     "@react-email/render": ^2.0.0
@@ -1194,7 +1194,7 @@ __metadata:
       optional: true
     react:
       optional: true
-  checksum: 10c0/febd4438743103022c722f6061582b4c52431f92253fddf64220e776606440dcb258ec691ddf9d3a973191023986c269f4a5e9e4d68964dade5cc9d9f78491e7
+  checksum: 10c0/205699d3f92194e900dd9f92d64e1da49a81bac09ec2a4ecc4438790cec17c7dcd9649cc0048d668b69057b2c32508394c9b26c25fcb14b0d09d7650079d05e1
   languageName: node
   linkType: hard
 
