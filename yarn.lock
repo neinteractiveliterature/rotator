@@ -7314,9 +7314,9 @@ __metadata:
   linkType: hard
 
 "isbot@npm:^5.1.23, isbot@npm:^5.1.40":
-  version: 5.2.8
-  resolution: "isbot@npm:5.2.8"
-  checksum: 10c0/df489a46e223397865035d99282d6d7d7c4f2b5baf7061f716048c63fce1b072bebb9a5306ef17ffad63bb84abe26b17c1b4b67761c5a5ee5bd7e182cd11d519
+  version: 5.2.10
+  resolution: "isbot@npm:5.2.10"
+  checksum: 10c0/4b2f9122ec01348af85a4c87a36d15e73621b5216375e3d8b917c718d5558cb9a46707662d2d9e6e6311bde2117e6b281bd9acb1150b82e6ae66efced2f0ef48
   languageName: node
   linkType: hard
 
@@ -7674,14 +7674,14 @@ __metadata:
   linkType: hard
 
 "liquidjs@npm:^10.21.0":
-  version: 10.31.1
-  resolution: "liquidjs@npm:10.31.1"
+  version: 10.31.2
+  resolution: "liquidjs@npm:10.31.2"
   dependencies:
     commander: "npm:^10.0.0"
   bin:
     liquid: bin/liquid.js
     liquidjs: bin/liquid.js
-  checksum: 10c0/64373ff688b39e00dfb2bdf765a2eb717a325cac6e0e22f379dce1b9e0a429ab583d9f99a1163a3148421861b67eaf0f653d1fa5da1690b3e4cf3c6a29b76add
+  checksum: 10c0/ced0a7bfbf3214d19d296e420afc29e92e6c6d9915754e038dfb087e076256c012dc89302af3c69ad85cb8eb2141073f40cf895221f0c9af266f5c8c9907a7cb
   languageName: node
   linkType: hard
 
