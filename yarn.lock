@@ -141,177 +141,177 @@ __metadata:
   linkType: hard
 
 "@aws-sdk/client-sesv2@npm:^3":
-  version: 3.1197.0
-  resolution: "@aws-sdk/client-sesv2@npm:3.1197.0"
+  version: 3.1198.0
+  resolution: "@aws-sdk/client-sesv2@npm:3.1198.0"
   dependencies:
-    "@aws-sdk/core": "npm:^3.982.2"
-    "@aws-sdk/credential-provider-node": "npm:^3.973.2"
-    "@aws-sdk/signature-v4-multi-region": "npm:^3.996.53"
-    "@aws-sdk/types": "npm:^3.975.2"
-    "@smithy/core": "npm:^3.43.2"
+    "@aws-sdk/core": "npm:^3.982.3"
+    "@aws-sdk/credential-provider-node": "npm:^3.973.3"
+    "@aws-sdk/signature-v4-multi-region": "npm:^3.996.54"
+    "@aws-sdk/types": "npm:^3.975.3"
+    "@smithy/core": "npm:^3.44.0"
     "@smithy/fetch-http-handler": "npm:^5.8.1"
     "@smithy/node-http-handler": "npm:^4.14.2"
-    "@smithy/types": "npm:^4.21.0"
+    "@smithy/types": "npm:^4.22.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/a46018ed4e85f0f28ccef0df4ff5cef32aa9068186db1b647ebfa1a56aa7f368a2939e85be9179702cb532fc14bf45c663fc6ab6083b0e2f2ac28d29102b9c37
+  checksum: 10c0/59c1d57bb06f1e6729a18e2eda7d6092409d0ddc671d481a377d8995481c2abac58b3c6f6bf44f30193e06349359de3f8267bdde52e4088121a23a9a3331061d
   languageName: node
   linkType: hard
 
 "@aws-sdk/client-sqs@npm:^3.1161.0":
-  version: 3.1197.0
-  resolution: "@aws-sdk/client-sqs@npm:3.1197.0"
+  version: 3.1198.0
+  resolution: "@aws-sdk/client-sqs@npm:3.1198.0"
   dependencies:
-    "@aws-sdk/core": "npm:^3.982.2"
-    "@aws-sdk/credential-provider-node": "npm:^3.973.2"
-    "@aws-sdk/middleware-sdk-sqs": "npm:^3.972.54"
-    "@aws-sdk/types": "npm:^3.975.2"
-    "@smithy/core": "npm:^3.43.2"
+    "@aws-sdk/core": "npm:^3.982.3"
+    "@aws-sdk/credential-provider-node": "npm:^3.973.3"
+    "@aws-sdk/middleware-sdk-sqs": "npm:^3.972.55"
+    "@aws-sdk/types": "npm:^3.975.3"
+    "@smithy/core": "npm:^3.44.0"
     "@smithy/fetch-http-handler": "npm:^5.8.1"
     "@smithy/node-http-handler": "npm:^4.14.2"
-    "@smithy/types": "npm:^4.21.0"
+    "@smithy/types": "npm:^4.22.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/539d724d16e6e0291dfcb0dc82bed66a556969748b34282ff83d5e3d6815c30f8ba77700a53809e8a7f267df5c35c88434ea5f4e78e1c05e5c03eba006713e34
+  checksum: 10c0/2450eba3958d42838e728161bcbfe17abbbb7b9eb3808802b192c25a3106f2284c22f9f957c233ec04c7c09c6d77a0412fa7834844966849728af1afe963f800
   languageName: node
   linkType: hard
 
-"@aws-sdk/core@npm:^3.973.27, @aws-sdk/core@npm:^3.982.2":
-  version: 3.982.2
-  resolution: "@aws-sdk/core@npm:3.982.2"
+"@aws-sdk/core@npm:^3.973.27, @aws-sdk/core@npm:^3.982.3":
+  version: 3.982.3
+  resolution: "@aws-sdk/core@npm:3.982.3"
   dependencies:
-    "@aws-sdk/types": "npm:^3.975.2"
-    "@aws-sdk/xml-builder": "npm:^3.972.45"
+    "@aws-sdk/types": "npm:^3.975.3"
+    "@aws-sdk/xml-builder": "npm:^3.972.46"
     "@aws/lambda-invoke-store": "npm:^0.3.0"
-    "@smithy/core": "npm:^3.43.2"
-    "@smithy/signature-v4": "npm:^5.7.6"
-    "@smithy/types": "npm:^4.21.0"
+    "@smithy/core": "npm:^3.44.0"
+    "@smithy/signature-v4": "npm:^5.8.0"
+    "@smithy/types": "npm:^4.22.0"
     bowser: "npm:^2.11.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/09ff05577ca7737be2c245815fd3d90f7e62a3e3db3fb14caeef37b28fef2cecd0574e7b46073e145f443689f2ae3e640f41f25599e2192ad661bf28a3f495aa
+  checksum: 10c0/4512010270cb240f4a8c2a87afe3f8a1ba379e579b47daa29727e3d18e804fe0b48d9181f4a8831a3569a7fcc10e9693af56a4a9a27fc68ea905cb0fc946699f
   languageName: node
   linkType: hard
 
-"@aws-sdk/credential-provider-env@npm:^3.972.91":
-  version: 3.972.91
-  resolution: "@aws-sdk/credential-provider-env@npm:3.972.91"
+"@aws-sdk/credential-provider-env@npm:^3.972.92":
+  version: 3.972.92
+  resolution: "@aws-sdk/credential-provider-env@npm:3.972.92"
   dependencies:
-    "@aws-sdk/core": "npm:^3.982.2"
-    "@aws-sdk/types": "npm:^3.975.2"
-    "@smithy/core": "npm:^3.43.2"
-    "@smithy/types": "npm:^4.21.0"
+    "@aws-sdk/core": "npm:^3.982.3"
+    "@aws-sdk/types": "npm:^3.975.3"
+    "@smithy/core": "npm:^3.44.0"
+    "@smithy/types": "npm:^4.22.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/a2e17383c1ff0b771029b950ff5b3a6fa2c6a03f37921d37a671443e004dc467f4fd2dbdd6521ebaaf2b5191afc297ac4394b2fdce32006420acb115ac978ecf
+  checksum: 10c0/e3397f641cc7aa1356727a9365b786d1f0d6b701116c70d6f44e6a429030a498aa7d1f32ccff8432a4029219acea814f55aa9f1e998366597c03590bae6a21e7
   languageName: node
   linkType: hard
 
-"@aws-sdk/credential-provider-http@npm:^3.973.2":
-  version: 3.973.2
-  resolution: "@aws-sdk/credential-provider-http@npm:3.973.2"
+"@aws-sdk/credential-provider-http@npm:^3.973.3":
+  version: 3.973.3
+  resolution: "@aws-sdk/credential-provider-http@npm:3.973.3"
   dependencies:
-    "@aws-sdk/core": "npm:^3.982.2"
-    "@aws-sdk/types": "npm:^3.975.2"
-    "@smithy/core": "npm:^3.43.2"
+    "@aws-sdk/core": "npm:^3.982.3"
+    "@aws-sdk/types": "npm:^3.975.3"
+    "@smithy/core": "npm:^3.44.0"
     "@smithy/fetch-http-handler": "npm:^5.8.1"
     "@smithy/node-http-handler": "npm:^4.14.2"
-    "@smithy/types": "npm:^4.21.0"
+    "@smithy/types": "npm:^4.22.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/ce4f1ad8d89ef8d43b9b7637256062e46b20585d5830c60fc388849391ba9e0596022b11ed9dbf52e72abb201a70ae1d77f917c0722a4a21f37de2c61bab54ff
+  checksum: 10c0/e3beb80ff834e4f1d45d573a493f206c13df95720c3ed84573cd6aafbe42b8540c7a8942168e28615bfeb34e151156a3eb40a1a63fffd9ad5ebf060464c8f584
   languageName: node
   linkType: hard
 
-"@aws-sdk/credential-provider-ini@npm:^3.974.2":
-  version: 3.974.2
-  resolution: "@aws-sdk/credential-provider-ini@npm:3.974.2"
+"@aws-sdk/credential-provider-ini@npm:^3.974.3":
+  version: 3.974.3
+  resolution: "@aws-sdk/credential-provider-ini@npm:3.974.3"
   dependencies:
-    "@aws-sdk/core": "npm:^3.982.2"
-    "@aws-sdk/credential-provider-env": "npm:^3.972.91"
-    "@aws-sdk/credential-provider-http": "npm:^3.973.2"
-    "@aws-sdk/credential-provider-login": "npm:^3.973.2"
-    "@aws-sdk/credential-provider-process": "npm:^3.972.91"
-    "@aws-sdk/credential-provider-sso": "npm:^3.974.2"
-    "@aws-sdk/credential-provider-web-identity": "npm:^3.973.2"
-    "@aws-sdk/nested-clients": "npm:^3.998.10"
-    "@aws-sdk/types": "npm:^3.975.2"
-    "@smithy/core": "npm:^3.43.2"
+    "@aws-sdk/core": "npm:^3.982.3"
+    "@aws-sdk/credential-provider-env": "npm:^3.972.92"
+    "@aws-sdk/credential-provider-http": "npm:^3.973.3"
+    "@aws-sdk/credential-provider-login": "npm:^3.973.3"
+    "@aws-sdk/credential-provider-process": "npm:^3.972.92"
+    "@aws-sdk/credential-provider-sso": "npm:^3.974.3"
+    "@aws-sdk/credential-provider-web-identity": "npm:^3.973.3"
+    "@aws-sdk/nested-clients": "npm:^3.998.11"
+    "@aws-sdk/types": "npm:^3.975.3"
+    "@smithy/core": "npm:^3.44.0"
     "@smithy/credential-provider-imds": "npm:^4.6.0"
-    "@smithy/types": "npm:^4.21.0"
+    "@smithy/types": "npm:^4.22.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/f2284c3449c4e00ff941e1a70390c0c245e1bb6115a4da562ee7f401400b85035d0def1d67aaa911e9d26597838631abcf4cff675a0d506dcfb107e10b64b24f
+  checksum: 10c0/b3be6795add99d5715151c5f252dce4c4b0a4ef226a76ea99b57ddb32e561c1e28347e3202e81f4d2fdbc6b44ab90709dfd2af7e0c522b85e5771deb5c7ea9da
   languageName: node
   linkType: hard
 
-"@aws-sdk/credential-provider-login@npm:^3.973.2":
-  version: 3.973.2
-  resolution: "@aws-sdk/credential-provider-login@npm:3.973.2"
+"@aws-sdk/credential-provider-login@npm:^3.973.3":
+  version: 3.973.3
+  resolution: "@aws-sdk/credential-provider-login@npm:3.973.3"
   dependencies:
-    "@aws-sdk/core": "npm:^3.982.2"
-    "@aws-sdk/nested-clients": "npm:^3.998.10"
-    "@aws-sdk/types": "npm:^3.975.2"
-    "@smithy/core": "npm:^3.43.2"
-    "@smithy/types": "npm:^4.21.0"
+    "@aws-sdk/core": "npm:^3.982.3"
+    "@aws-sdk/nested-clients": "npm:^3.998.11"
+    "@aws-sdk/types": "npm:^3.975.3"
+    "@smithy/core": "npm:^3.44.0"
+    "@smithy/types": "npm:^4.22.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/fad40f817505c784da00da10e5825fa261dec94a98eca016dd813daffb2e915fde78207282fa1c059ea712e5832fc3560b890192ff437c15205de690ee59753b
+  checksum: 10c0/ceb000f4e7b008000ab18c25dcb82989a09c41f8cd171c7796fe6857596027cc140feee313c727c81c9ed6ddfefdfecd29d2fc19d68d5f0dac4d522bd51ef66e
   languageName: node
   linkType: hard
 
-"@aws-sdk/credential-provider-node@npm:^3.972.30, @aws-sdk/credential-provider-node@npm:^3.973.2":
-  version: 3.973.2
-  resolution: "@aws-sdk/credential-provider-node@npm:3.973.2"
+"@aws-sdk/credential-provider-node@npm:^3.972.30, @aws-sdk/credential-provider-node@npm:^3.973.3":
+  version: 3.973.3
+  resolution: "@aws-sdk/credential-provider-node@npm:3.973.3"
   dependencies:
-    "@aws-sdk/core": "npm:^3.982.2"
-    "@aws-sdk/credential-provider-env": "npm:^3.972.91"
-    "@aws-sdk/credential-provider-http": "npm:^3.973.2"
-    "@aws-sdk/credential-provider-ini": "npm:^3.974.2"
-    "@aws-sdk/credential-provider-process": "npm:^3.972.91"
-    "@aws-sdk/credential-provider-sso": "npm:^3.974.2"
-    "@aws-sdk/credential-provider-web-identity": "npm:^3.973.2"
-    "@aws-sdk/types": "npm:^3.975.2"
-    "@smithy/core": "npm:^3.43.2"
+    "@aws-sdk/core": "npm:^3.982.3"
+    "@aws-sdk/credential-provider-env": "npm:^3.972.92"
+    "@aws-sdk/credential-provider-http": "npm:^3.973.3"
+    "@aws-sdk/credential-provider-ini": "npm:^3.974.3"
+    "@aws-sdk/credential-provider-process": "npm:^3.972.92"
+    "@aws-sdk/credential-provider-sso": "npm:^3.974.3"
+    "@aws-sdk/credential-provider-web-identity": "npm:^3.973.3"
+    "@aws-sdk/types": "npm:^3.975.3"
+    "@smithy/core": "npm:^3.44.0"
     "@smithy/credential-provider-imds": "npm:^4.6.0"
-    "@smithy/types": "npm:^4.21.0"
+    "@smithy/types": "npm:^4.22.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/4e0d7ce90874a37ff8cbd1aa82b11e99ad78cd57de405dbe79e66e4222c7b0fd393a61557e9c649b190cde2e25ee5571d39f9ed5eb44e7bfdb44cd3b217e783d
+  checksum: 10c0/246fca6edf8c7f2ef82acdeea8d968323638e2a07bf82e109c7bf9ce405530a763c10beebf541b4f219d0c0d3ecd7cd97449bab362211a7e9812d3b8dd3592f8
   languageName: node
   linkType: hard
 
-"@aws-sdk/credential-provider-process@npm:^3.972.91":
-  version: 3.972.91
-  resolution: "@aws-sdk/credential-provider-process@npm:3.972.91"
+"@aws-sdk/credential-provider-process@npm:^3.972.92":
+  version: 3.972.92
+  resolution: "@aws-sdk/credential-provider-process@npm:3.972.92"
   dependencies:
-    "@aws-sdk/core": "npm:^3.982.2"
-    "@aws-sdk/types": "npm:^3.975.2"
-    "@smithy/core": "npm:^3.43.2"
-    "@smithy/types": "npm:^4.21.0"
+    "@aws-sdk/core": "npm:^3.982.3"
+    "@aws-sdk/types": "npm:^3.975.3"
+    "@smithy/core": "npm:^3.44.0"
+    "@smithy/types": "npm:^4.22.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/6d102e271e4026b2585e80473cb1ced6438ef5ddf9f60a861e3b510657a3053996bd62d6aa1a620bd8e782323bbcfa07f5b6f828d0b0a00bd0a85a3bd2b44e63
+  checksum: 10c0/9333a7384dc30acdec0c5831156afc4ccd188b76f208f0e7464bc01ed9f38fb6e7bd355c0ca522f2ab9a78366093f4d2785f8ede3328ba6b86cf6ae80d7e1ff6
   languageName: node
   linkType: hard
 
-"@aws-sdk/credential-provider-sso@npm:^3.974.2":
-  version: 3.974.2
-  resolution: "@aws-sdk/credential-provider-sso@npm:3.974.2"
+"@aws-sdk/credential-provider-sso@npm:^3.974.3":
+  version: 3.974.3
+  resolution: "@aws-sdk/credential-provider-sso@npm:3.974.3"
   dependencies:
-    "@aws-sdk/core": "npm:^3.982.2"
-    "@aws-sdk/nested-clients": "npm:^3.998.10"
-    "@aws-sdk/token-providers": "npm:^3.1193.0"
-    "@aws-sdk/types": "npm:^3.975.2"
-    "@smithy/core": "npm:^3.43.2"
-    "@smithy/types": "npm:^4.21.0"
+    "@aws-sdk/core": "npm:^3.982.3"
+    "@aws-sdk/nested-clients": "npm:^3.998.11"
+    "@aws-sdk/token-providers": "npm:^3.1198.0"
+    "@aws-sdk/types": "npm:^3.975.3"
+    "@smithy/core": "npm:^3.44.0"
+    "@smithy/types": "npm:^4.22.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/43126247aa59efce9c4d9c13e9b98627edf1b69748fbf16b03149436c80c766dda58ff1faba248c5bfc3808d961d3be9caf9fa9a8460bcc8c7631f16b8d17486
+  checksum: 10c0/ad8a39be888e26e155f1684978192668fd66a89a117f9c9afed24c7e82ccd5cf8856e720cf3d609a00c7c7a50973f800b7dc6bfb5fefaf59eb608917aefc4316
   languageName: node
   linkType: hard
 
-"@aws-sdk/credential-provider-web-identity@npm:^3.973.2":
-  version: 3.973.2
-  resolution: "@aws-sdk/credential-provider-web-identity@npm:3.973.2"
+"@aws-sdk/credential-provider-web-identity@npm:^3.973.3":
+  version: 3.973.3
+  resolution: "@aws-sdk/credential-provider-web-identity@npm:3.973.3"
   dependencies:
-    "@aws-sdk/core": "npm:^3.982.2"
-    "@aws-sdk/nested-clients": "npm:^3.998.10"
-    "@aws-sdk/types": "npm:^3.975.2"
-    "@smithy/core": "npm:^3.43.2"
-    "@smithy/types": "npm:^4.21.0"
+    "@aws-sdk/core": "npm:^3.982.3"
+    "@aws-sdk/nested-clients": "npm:^3.998.11"
+    "@aws-sdk/types": "npm:^3.975.3"
+    "@smithy/core": "npm:^3.44.0"
+    "@smithy/types": "npm:^4.22.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/a16663c13252157e99779c3056d8d2bec7f0db6962a1f5ae70299aa6845b54bd736986887c913727680c5d6d71e4ff67ea31a9028f97515fc3af4d7079854559
+  checksum: 10c0/8e760d6cbad8ced317b3e2056e63083ae0912dc87c64f4df0c2f7f1062596da9c689cdfe08d694c2fa894b3024d3cd77ac86afd4807dfc6ec506bc063ac05b6c
   languageName: node
   linkType: hard
 
@@ -351,15 +351,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/middleware-sdk-sqs@npm:^3.972.54":
-  version: 3.972.54
-  resolution: "@aws-sdk/middleware-sdk-sqs@npm:3.972.54"
+"@aws-sdk/middleware-sdk-sqs@npm:^3.972.55":
+  version: 3.972.55
+  resolution: "@aws-sdk/middleware-sdk-sqs@npm:3.972.55"
   dependencies:
-    "@aws-sdk/types": "npm:^3.975.2"
-    "@smithy/core": "npm:^3.43.2"
-    "@smithy/types": "npm:^4.21.0"
+    "@aws-sdk/types": "npm:^3.975.3"
+    "@smithy/core": "npm:^3.44.0"
+    "@smithy/types": "npm:^4.22.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/e4f4ee7ccdefb297d03d03bae0b2affbf55145d74072a8a284d3336ce6e9a2d97f0dc350cfe0767a0fb213f19474d995aa225c0ad2f44610679813da7b1fb3e3
+  checksum: 10c0/5a8eb7abd20c33975f3c8f5deaa97710a52911aee394b03e99b61277c4ee55cd101c0761a29d055dfcf0150f738786d8b75e2126b6d3d3fedc552b9d172dabd3
   languageName: node
   linkType: hard
 
@@ -379,19 +379,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/nested-clients@npm:^3.998.10":
-  version: 3.998.10
-  resolution: "@aws-sdk/nested-clients@npm:3.998.10"
+"@aws-sdk/nested-clients@npm:^3.998.11":
+  version: 3.998.11
+  resolution: "@aws-sdk/nested-clients@npm:3.998.11"
   dependencies:
-    "@aws-sdk/core": "npm:^3.982.2"
-    "@aws-sdk/signature-v4-multi-region": "npm:^3.996.53"
-    "@aws-sdk/types": "npm:^3.975.2"
-    "@smithy/core": "npm:^3.43.2"
+    "@aws-sdk/core": "npm:^3.982.3"
+    "@aws-sdk/signature-v4-multi-region": "npm:^3.996.54"
+    "@aws-sdk/types": "npm:^3.975.3"
+    "@smithy/core": "npm:^3.44.0"
     "@smithy/fetch-http-handler": "npm:^5.8.1"
     "@smithy/node-http-handler": "npm:^4.14.2"
-    "@smithy/types": "npm:^4.21.0"
+    "@smithy/types": "npm:^4.22.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/ae2639c71a2ead29333ac201a7d526982ffef76e213bb0b8e346fb0513c58c0746eea0864338be826888126cbec01c44c80dc6eb1d10183ed6bbd62f8ad9aeae
+  checksum: 10c0/86a0112e8cd057d6bef759ee715e8694b1466c2e019d96a1dda32e1f0c329443ffbf3016403dde142df3e9b16599a43fbae8d25aaf84bab45d70ec2381a7a419
   languageName: node
   linkType: hard
 
@@ -408,39 +408,39 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/signature-v4-multi-region@npm:^3.996.53":
-  version: 3.996.53
-  resolution: "@aws-sdk/signature-v4-multi-region@npm:3.996.53"
+"@aws-sdk/signature-v4-multi-region@npm:^3.996.54":
+  version: 3.996.54
+  resolution: "@aws-sdk/signature-v4-multi-region@npm:3.996.54"
   dependencies:
-    "@aws-sdk/types": "npm:^3.975.2"
-    "@smithy/signature-v4": "npm:^5.7.6"
-    "@smithy/types": "npm:^4.21.0"
+    "@aws-sdk/types": "npm:^3.975.3"
+    "@smithy/signature-v4": "npm:^5.8.0"
+    "@smithy/types": "npm:^4.22.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/6eaae0054dd6b9f171a79f7304eac9d67fbeb3abfd7198b2ed25ce8c35eae90e54773ffa592b57237cba81178db3942e08bc85abe153b5f98bf029ae2b3d27bc
+  checksum: 10c0/90f39011feee4a3be705c3c2b265085d6f0ab0dbdea68852f7895a3c826c32f63a64fcb7637bf5c977271e7c52ef7808e682c4df80031c3c48be8c4e2b4db231
   languageName: node
   linkType: hard
 
-"@aws-sdk/token-providers@npm:^3.1193.0":
-  version: 3.1193.0
-  resolution: "@aws-sdk/token-providers@npm:3.1193.0"
+"@aws-sdk/token-providers@npm:^3.1198.0":
+  version: 3.1198.0
+  resolution: "@aws-sdk/token-providers@npm:3.1198.0"
   dependencies:
-    "@aws-sdk/core": "npm:^3.982.2"
-    "@aws-sdk/nested-clients": "npm:^3.998.10"
-    "@aws-sdk/types": "npm:^3.975.2"
-    "@smithy/core": "npm:^3.43.2"
-    "@smithy/types": "npm:^4.21.0"
+    "@aws-sdk/core": "npm:^3.982.3"
+    "@aws-sdk/nested-clients": "npm:^3.998.11"
+    "@aws-sdk/types": "npm:^3.975.3"
+    "@smithy/core": "npm:^3.44.0"
+    "@smithy/types": "npm:^4.22.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/6bf477c5caac3e4cf9cb321adc641c827762492b6dbabf576dce9611f79588a9b2ce93b762b432269902c5663630be860fb0299d8e4000fad1caa0bd4c60f906
+  checksum: 10c0/45506e87fe91ff5a0fd821ed697a6b8379fc5b02673cbba81b92d1c7426171d9099ab55655f012c0407f35bac732c4d90559427d98b4fecf7e8e88cef4447a23
   languageName: node
   linkType: hard
 
-"@aws-sdk/types@npm:^3.222.0, @aws-sdk/types@npm:^3.973.7, @aws-sdk/types@npm:^3.975.2":
-  version: 3.975.2
-  resolution: "@aws-sdk/types@npm:3.975.2"
+"@aws-sdk/types@npm:^3.222.0, @aws-sdk/types@npm:^3.973.7, @aws-sdk/types@npm:^3.975.3":
+  version: 3.975.3
+  resolution: "@aws-sdk/types@npm:3.975.3"
   dependencies:
-    "@smithy/types": "npm:^4.21.0"
+    "@smithy/types": "npm:^4.22.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/7a4aa35430c90ac8b947a05f8e2df1d1b05c62684719d01c9d594863f4eaacb09426c0c7559bc46b28f509587c64535fe909764120f58cf05e687aebc97ad032
+  checksum: 10c0/d6d3fc95db7c1d20fc9eabffbc369aa5eb22381d6174b8d63a3cb0ba587c11970d51887f80fc57328167299769fc2621d8f89cf7dd87052c3cabdbb0ad14af89
   languageName: node
   linkType: hard
 
@@ -497,13 +497,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/xml-builder@npm:^3.972.45":
-  version: 3.972.45
-  resolution: "@aws-sdk/xml-builder@npm:3.972.45"
+"@aws-sdk/xml-builder@npm:^3.972.46":
+  version: 3.972.46
+  resolution: "@aws-sdk/xml-builder@npm:3.972.46"
   dependencies:
-    "@smithy/types": "npm:^4.21.0"
+    "@smithy/types": "npm:^4.22.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/be679670638c6e5e22f30b21a2adbce0a45667bbe2a4547c43cd692ec0ba050c4e22cdd33269257060651fe9f79b9973824b48ca2079b67e4c9e0d2740ccb66f
+  checksum: 10c0/eb0952e1786b36ffb3ae06702740e9b7df082766a1c6ea4ff965e774e6e71d65cf6a31ef9bc2afb6e42721d4094ff35f67bb522a1614b7f5e5bc3d4120cf18eb
   languageName: node
   linkType: hard
 
@@ -2830,9 +2830,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-android-arm-eabi@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-android-arm-eabi@npm:0.162.0"
+"@oxc-parser/binding-android-arm-eabi@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-android-arm-eabi@npm:0.164.0"
   conditions: os=android & cpu=arm
   languageName: node
   linkType: hard
@@ -2844,9 +2844,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-android-arm64@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-android-arm64@npm:0.162.0"
+"@oxc-parser/binding-android-arm64@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-android-arm64@npm:0.164.0"
   conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
@@ -2858,9 +2858,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-darwin-arm64@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-darwin-arm64@npm:0.162.0"
+"@oxc-parser/binding-darwin-arm64@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-darwin-arm64@npm:0.164.0"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
@@ -2872,9 +2872,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-darwin-x64@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-darwin-x64@npm:0.162.0"
+"@oxc-parser/binding-darwin-x64@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-darwin-x64@npm:0.164.0"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
@@ -2886,9 +2886,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-freebsd-x64@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-freebsd-x64@npm:0.162.0"
+"@oxc-parser/binding-freebsd-x64@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-freebsd-x64@npm:0.164.0"
   conditions: os=freebsd & cpu=x64
   languageName: node
   linkType: hard
@@ -2900,9 +2900,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-arm-gnueabihf@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-linux-arm-gnueabihf@npm:0.162.0"
+"@oxc-parser/binding-linux-arm-gnueabihf@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-linux-arm-gnueabihf@npm:0.164.0"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
@@ -2914,9 +2914,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-arm-musleabihf@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-linux-arm-musleabihf@npm:0.162.0"
+"@oxc-parser/binding-linux-arm-musleabihf@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-linux-arm-musleabihf@npm:0.164.0"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
@@ -2928,9 +2928,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-arm64-gnu@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-linux-arm64-gnu@npm:0.162.0"
+"@oxc-parser/binding-linux-arm64-gnu@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-linux-arm64-gnu@npm:0.164.0"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
@@ -2942,9 +2942,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-arm64-musl@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-linux-arm64-musl@npm:0.162.0"
+"@oxc-parser/binding-linux-arm64-musl@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-linux-arm64-musl@npm:0.164.0"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
@@ -2956,9 +2956,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-ppc64-gnu@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-linux-ppc64-gnu@npm:0.162.0"
+"@oxc-parser/binding-linux-ppc64-gnu@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-linux-ppc64-gnu@npm:0.164.0"
   conditions: os=linux & cpu=ppc64 & libc=glibc
   languageName: node
   linkType: hard
@@ -2970,9 +2970,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-riscv64-gnu@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-linux-riscv64-gnu@npm:0.162.0"
+"@oxc-parser/binding-linux-riscv64-gnu@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-linux-riscv64-gnu@npm:0.164.0"
   conditions: os=linux & cpu=riscv64 & libc=glibc
   languageName: node
   linkType: hard
@@ -2984,9 +2984,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-riscv64-musl@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-linux-riscv64-musl@npm:0.162.0"
+"@oxc-parser/binding-linux-riscv64-musl@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-linux-riscv64-musl@npm:0.164.0"
   conditions: os=linux & cpu=riscv64 & libc=musl
   languageName: node
   linkType: hard
@@ -2998,9 +2998,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-s390x-gnu@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-linux-s390x-gnu@npm:0.162.0"
+"@oxc-parser/binding-linux-s390x-gnu@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-linux-s390x-gnu@npm:0.164.0"
   conditions: os=linux & cpu=s390x & libc=glibc
   languageName: node
   linkType: hard
@@ -3012,9 +3012,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-x64-gnu@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-linux-x64-gnu@npm:0.162.0"
+"@oxc-parser/binding-linux-x64-gnu@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-linux-x64-gnu@npm:0.164.0"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
@@ -3026,9 +3026,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-linux-x64-musl@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-linux-x64-musl@npm:0.162.0"
+"@oxc-parser/binding-linux-x64-musl@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-linux-x64-musl@npm:0.164.0"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
@@ -3040,9 +3040,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-openharmony-arm64@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-openharmony-arm64@npm:0.162.0"
+"@oxc-parser/binding-openharmony-arm64@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-openharmony-arm64@npm:0.164.0"
   conditions: os=openharmony & cpu=arm64
   languageName: node
   linkType: hard
@@ -3054,9 +3054,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-win32-arm64-msvc@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-win32-arm64-msvc@npm:0.162.0"
+"@oxc-parser/binding-win32-arm64-msvc@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-win32-arm64-msvc@npm:0.164.0"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
@@ -3068,9 +3068,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-win32-ia32-msvc@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-win32-ia32-msvc@npm:0.162.0"
+"@oxc-parser/binding-win32-ia32-msvc@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-win32-ia32-msvc@npm:0.164.0"
   conditions: os=win32 & cpu=ia32
   languageName: node
   linkType: hard
@@ -3082,14 +3082,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-parser/binding-win32-x64-msvc@npm:0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-parser/binding-win32-x64-msvc@npm:0.162.0"
+"@oxc-parser/binding-win32-x64-msvc@npm:0.164.0":
+  version: 0.164.0
+  resolution: "@oxc-parser/binding-win32-x64-msvc@npm:0.164.0"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
-"@oxc-project/types@npm:0.164.0, @oxc-project/types@npm:=0.164.0":
+"@oxc-project/types@npm:0.164.0, @oxc-project/types@npm:=0.164.0, @oxc-project/types@npm:^0.164.0":
   version: 0.164.0
   resolution: "@oxc-project/types@npm:0.164.0"
   checksum: 10c0/40b2476dd2e9c0b98e3eac7cbd4af303203bf1caefd95968379c1aefe545b438d52b174bb3c85662ea8509101e7f830df230cfadf455fb62ee2c4bbeb9aaca7e
@@ -3103,157 +3103,150 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxc-project/types@npm:^0.162.0":
-  version: 0.162.0
-  resolution: "@oxc-project/types@npm:0.162.0"
-  checksum: 10c0/c56abc0bb0c12f45d29451e95da4b3fe0e14a361d5b6ff4cdc7e3ad4aebf5a4c9e2a3f9ca1e412059b15c7e4ac7fa6f6c1d3bfafa49e9604c202eb34a90bbad3
-  languageName: node
-  linkType: hard
-
-"@oxlint/binding-android-arm-eabi@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-android-arm-eabi@npm:1.99.0"
+"@oxlint/binding-android-arm-eabi@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-android-arm-eabi@npm:1.100.0"
   conditions: os=android & cpu=arm
   languageName: node
   linkType: hard
 
-"@oxlint/binding-android-arm64@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-android-arm64@npm:1.99.0"
+"@oxlint/binding-android-arm64@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-android-arm64@npm:1.100.0"
   conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
 
-"@oxlint/binding-darwin-arm64@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-darwin-arm64@npm:1.99.0"
+"@oxlint/binding-darwin-arm64@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-darwin-arm64@npm:1.100.0"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@oxlint/binding-darwin-x64@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-darwin-x64@npm:1.99.0"
+"@oxlint/binding-darwin-x64@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-darwin-x64@npm:1.100.0"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@oxlint/binding-freebsd-x64@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-freebsd-x64@npm:1.99.0"
+"@oxlint/binding-freebsd-x64@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-freebsd-x64@npm:1.100.0"
   conditions: os=freebsd & cpu=x64
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-arm-gnueabihf@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-linux-arm-gnueabihf@npm:1.99.0"
+"@oxlint/binding-linux-arm-gnueabihf@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-linux-arm-gnueabihf@npm:1.100.0"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-arm-musleabihf@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-linux-arm-musleabihf@npm:1.99.0"
+"@oxlint/binding-linux-arm-musleabihf@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-linux-arm-musleabihf@npm:1.100.0"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-arm64-gnu@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-linux-arm64-gnu@npm:1.99.0"
+"@oxlint/binding-linux-arm64-gnu@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-linux-arm64-gnu@npm:1.100.0"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-arm64-musl@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-linux-arm64-musl@npm:1.99.0"
+"@oxlint/binding-linux-arm64-musl@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-linux-arm64-musl@npm:1.100.0"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-ppc64-gnu@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-linux-ppc64-gnu@npm:1.99.0"
+"@oxlint/binding-linux-ppc64-gnu@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-linux-ppc64-gnu@npm:1.100.0"
   conditions: os=linux & cpu=ppc64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-riscv64-gnu@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-linux-riscv64-gnu@npm:1.99.0"
+"@oxlint/binding-linux-riscv64-gnu@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-linux-riscv64-gnu@npm:1.100.0"
   conditions: os=linux & cpu=riscv64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-riscv64-musl@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-linux-riscv64-musl@npm:1.99.0"
+"@oxlint/binding-linux-riscv64-musl@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-linux-riscv64-musl@npm:1.100.0"
   conditions: os=linux & cpu=riscv64 & libc=musl
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-s390x-gnu@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-linux-s390x-gnu@npm:1.99.0"
+"@oxlint/binding-linux-s390x-gnu@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-linux-s390x-gnu@npm:1.100.0"
   conditions: os=linux & cpu=s390x & libc=glibc
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-x64-gnu@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-linux-x64-gnu@npm:1.99.0"
+"@oxlint/binding-linux-x64-gnu@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-linux-x64-gnu@npm:1.100.0"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-x64-musl@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-linux-x64-musl@npm:1.99.0"
+"@oxlint/binding-linux-x64-musl@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-linux-x64-musl@npm:1.100.0"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@oxlint/binding-openharmony-arm64@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-openharmony-arm64@npm:1.99.0"
+"@oxlint/binding-openharmony-arm64@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-openharmony-arm64@npm:1.100.0"
   conditions: os=openharmony & cpu=arm64
   languageName: node
   linkType: hard
 
-"@oxlint/binding-win32-arm64-msvc@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-win32-arm64-msvc@npm:1.99.0"
+"@oxlint/binding-win32-arm64-msvc@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-win32-arm64-msvc@npm:1.100.0"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@oxlint/binding-win32-ia32-msvc@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-win32-ia32-msvc@npm:1.99.0"
+"@oxlint/binding-win32-ia32-msvc@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-win32-ia32-msvc@npm:1.100.0"
   conditions: os=win32 & cpu=ia32
   languageName: node
   linkType: hard
 
-"@oxlint/binding-win32-x64-msvc@npm:1.99.0":
-  version: 1.99.0
-  resolution: "@oxlint/binding-win32-x64-msvc@npm:1.99.0"
+"@oxlint/binding-win32-x64-msvc@npm:1.100.0":
+  version: 1.100.0
+  resolution: "@oxlint/binding-win32-x64-msvc@npm:1.100.0"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
 "@oxlint/migrate@npm:^1.90.0":
-  version: 1.99.0
-  resolution: "@oxlint/migrate@npm:1.99.0"
+  version: 1.100.0
+  resolution: "@oxlint/migrate@npm:1.100.0"
   dependencies:
     commander: "npm:^15.0.0"
     globals: "npm:^17.0.0"
-    oxc-parser: "npm:^0.162.0"
+    oxc-parser: "npm:^0.164.0"
     tinyglobby: "npm:^0.2.14"
   bin:
     migrate: ./dist/bin/oxlint-migrate.mjs
-  checksum: 10c0/c80a9f27e5162298fbb6b41e8d5d7d31f5a52ab795e76f02e63663c1e996c20a59ce3b27a0631a36f484982c6804272d5f391b253698d1d4af406e8395475b63
+  checksum: 10c0/e1a9926d53ebf8d06b74929f1f1dd698c62002c7537b597c02571d23ffed6f3a445c5baace8d1b5cc8be234d0439c5b4ead35aa795c768d5cced198fb5269dbd
   languageName: node
   linkType: hard
 
@@ -4257,13 +4250,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@smithy/core@npm:^3.23.14, @smithy/core@npm:^3.33.2, @smithy/core@npm:^3.39.0, @smithy/core@npm:^3.42.0, @smithy/core@npm:^3.43.2":
-  version: 3.43.2
-  resolution: "@smithy/core@npm:3.43.2"
+"@smithy/core@npm:^3.23.14, @smithy/core@npm:^3.33.2, @smithy/core@npm:^3.39.0, @smithy/core@npm:^3.42.0, @smithy/core@npm:^3.44.0":
+  version: 3.44.0
+  resolution: "@smithy/core@npm:3.44.0"
   dependencies:
-    "@smithy/types": "npm:^4.21.0"
+    "@smithy/types": "npm:^4.22.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/2c4ce40a477b8adfc7cdfe4bac7ef9b7d92258fc1ee196bac51496d45300df5f3aae3fa85b78916f9560149a2255a2f890af13ab55838c2536ce4e1de8b49e74
+  checksum: 10c0/231941cf66bfa110e7f434d561e56e0cee1d8179fcfbbbfe16d8695797487d943cf6d835bf500889c479298680baadbac5b4fcedc96370a2a2d942b779f358ce
   languageName: node
   linkType: hard
 
@@ -4523,14 +4516,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@smithy/signature-v4@npm:^5.7.6":
-  version: 5.7.6
-  resolution: "@smithy/signature-v4@npm:5.7.6"
+"@smithy/signature-v4@npm:^5.8.0":
+  version: 5.8.0
+  resolution: "@smithy/signature-v4@npm:5.8.0"
   dependencies:
-    "@smithy/core": "npm:^3.42.0"
-    "@smithy/types": "npm:^4.21.0"
+    "@smithy/core": "npm:^3.44.0"
+    "@smithy/types": "npm:^4.22.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/9ac536589c2593d4e0fc4084921945a40c98e67af29a13cbf968ea34bc9d97d06cdb6b5821b36e166d002f463064761bf340cf19b9018043cfe07fd6def24222
+  checksum: 10c0/1794f01f8cc5a33993e1ec66baaa26721279803072f784e968ba61da4d4cf73fcd5c9c135dcf21f3cf0ccd56121533deb4a6c56dca67362fab8a5ea1e7312f36
   languageName: node
   linkType: hard
 
@@ -4545,12 +4538,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@smithy/types@npm:^4.14.0, @smithy/types@npm:^4.17.2, @smithy/types@npm:^4.20.0, @smithy/types@npm:^4.21.0":
-  version: 4.21.0
-  resolution: "@smithy/types@npm:4.21.0"
+"@smithy/types@npm:^4.14.0, @smithy/types@npm:^4.17.2, @smithy/types@npm:^4.20.0, @smithy/types@npm:^4.21.0, @smithy/types@npm:^4.22.0":
+  version: 4.22.0
+  resolution: "@smithy/types@npm:4.22.0"
   dependencies:
     tslib: "npm:^2.6.2"
-  checksum: 10c0/1dc028f8dc8b7b61129b8e51d7558686d74191938ebea47964c7d50bcb493362af666fd1fdcd9deb285e4d1d603cc38f1e62f7134a93c65a86fc7876d4607c72
+  checksum: 10c0/07268ff724153949587682efad91e58968d775909785869e74ad7cfdc6315bf5662101baf6791f000da4f7605f4d9c51c2f0adca739756e0e70b8b033801dd93
   languageName: node
   linkType: hard
 
@@ -5040,53 +5033,53 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/project-service@npm:8.77.0":
-  version: 8.77.0
-  resolution: "@typescript-eslint/project-service@npm:8.77.0"
+"@typescript-eslint/project-service@npm:8.79.0":
+  version: 8.79.0
+  resolution: "@typescript-eslint/project-service@npm:8.79.0"
   dependencies:
-    "@typescript-eslint/tsconfig-utils": "npm:^8.77.0"
-    "@typescript-eslint/types": "npm:^8.77.0"
+    "@typescript-eslint/tsconfig-utils": "npm:^8.79.0"
+    "@typescript-eslint/types": "npm:^8.79.0"
     debug: "npm:^4.4.3"
   peerDependencies:
     typescript: ">=4.8.4 <6.1.0"
-  checksum: 10c0/972e98dea28ca3fdb4d69efeb37aea170ed4571da44609c5416a1c3268057c0e1024bbab9572ca4ed12c6009678fa34ae1dbed297760af7c1e799b86c8716eed
+  checksum: 10c0/9695b10681037f1c6ceb2f2fbdfbb52b2ff97a435e8cab04fe04f4fdb279813d8155c08ead3314a56cf702656a05ab484c3bfb07e128db33137a548f5832f0d0
   languageName: node
   linkType: hard
 
-"@typescript-eslint/scope-manager@npm:8.77.0":
-  version: 8.77.0
-  resolution: "@typescript-eslint/scope-manager@npm:8.77.0"
+"@typescript-eslint/scope-manager@npm:8.79.0":
+  version: 8.79.0
+  resolution: "@typescript-eslint/scope-manager@npm:8.79.0"
   dependencies:
-    "@typescript-eslint/types": "npm:8.77.0"
-    "@typescript-eslint/visitor-keys": "npm:8.77.0"
-  checksum: 10c0/a9cd60e6e4ad26148cd695149266312b5d3fa24ee0a1c8922ba759d8dd928bae94cb82e2bec3d70b81979f5ada72d94c5a7b285d6a688631c3b6ed88024e3307
+    "@typescript-eslint/types": "npm:8.79.0"
+    "@typescript-eslint/visitor-keys": "npm:8.79.0"
+  checksum: 10c0/df1c944c5866d4cb3112b1b75378558012935993ba4047a619898f569de3d254c8e3824658403fa992c965a1008942d9ecd5c54e0ccdafcf902bea1917553d48
   languageName: node
   linkType: hard
 
-"@typescript-eslint/tsconfig-utils@npm:8.77.0, @typescript-eslint/tsconfig-utils@npm:^8.77.0":
-  version: 8.77.0
-  resolution: "@typescript-eslint/tsconfig-utils@npm:8.77.0"
+"@typescript-eslint/tsconfig-utils@npm:8.79.0, @typescript-eslint/tsconfig-utils@npm:^8.79.0":
+  version: 8.79.0
+  resolution: "@typescript-eslint/tsconfig-utils@npm:8.79.0"
   peerDependencies:
     typescript: ">=4.8.4 <6.1.0"
-  checksum: 10c0/10fcc7136285b0de61e9a939d7c79440c4de05e64212a90f18f3c158262c80b96b0b23a9aa5757fc70a321b84a576905a8eef54dab7dbec04d7be000cc20633c
+  checksum: 10c0/e9fefbe67aedfae96745baac9b506e03c0dd9ac1fa9c8ae17efbfdd5ad709e33f576566a36869ca1e82e5b5c530f6bcee1aff8b5bf92c329021e7e63a0513ec1
   languageName: node
   linkType: hard
 
-"@typescript-eslint/types@npm:8.77.0, @typescript-eslint/types@npm:^8.77.0":
-  version: 8.77.0
-  resolution: "@typescript-eslint/types@npm:8.77.0"
-  checksum: 10c0/244c9484cb4e25ac11a3ec1f049614798846b214920298bca5407452eb184bc476252a47f8b3bb3bcdb359158c43425cc18c0199e1b6cc3a0021522037266dd2
+"@typescript-eslint/types@npm:8.79.0, @typescript-eslint/types@npm:^8.79.0":
+  version: 8.79.0
+  resolution: "@typescript-eslint/types@npm:8.79.0"
+  checksum: 10c0/b4bd2e7a346f2897dac4c16802cfd0439b079e4ff3f76ae814c77ce5dd95c20083653e42e974d6a6abf782a448394aacef9c549c08942882eb4e9e5630f6df94
   languageName: node
   linkType: hard
 
-"@typescript-eslint/typescript-estree@npm:8.77.0":
-  version: 8.77.0
-  resolution: "@typescript-eslint/typescript-estree@npm:8.77.0"
+"@typescript-eslint/typescript-estree@npm:8.79.0":
+  version: 8.79.0
+  resolution: "@typescript-eslint/typescript-estree@npm:8.79.0"
   dependencies:
-    "@typescript-eslint/project-service": "npm:8.77.0"
-    "@typescript-eslint/tsconfig-utils": "npm:8.77.0"
-    "@typescript-eslint/types": "npm:8.77.0"
-    "@typescript-eslint/visitor-keys": "npm:8.77.0"
+    "@typescript-eslint/project-service": "npm:8.79.0"
+    "@typescript-eslint/tsconfig-utils": "npm:8.79.0"
+    "@typescript-eslint/types": "npm:8.79.0"
+    "@typescript-eslint/visitor-keys": "npm:8.79.0"
     debug: "npm:^4.4.3"
     minimatch: "npm:^11.0.1"
     semver: "npm:^7.7.3"
@@ -5094,39 +5087,43 @@ __metadata:
     ts-api-utils: "npm:^2.5.0"
   peerDependencies:
     "@typescript/native": "*"
-    tsrs: ">=7.1.0-beta.tsrs2"
+    tsrs: ">=7.1.0 <7.2.0"
     typescript: ">=4.8.4 <6.1.0"
   peerDependenciesMeta:
     "@typescript/native":
       optional: true
     tsrs:
       optional: true
-  checksum: 10c0/977d7ee8d369b1d20b34c57e4de59be386d2977a6871b2176efbe9f7424206600813ed4e3c4495b9fb5f2cb52001c0bdd7a02a25ab9708b353aa281be73021e9
+  checksum: 10c0/d36b12f6874b84f5c92f3af8692e7dd9b3e8244f02764bf7ef3e4ed18d07ede4745c670f6221a27fd31f185e13b47cd5827cca312e28574bec9d4e3fe76ac271
   languageName: node
   linkType: hard
 
 "@typescript-eslint/utils@npm:^8.72.1":
-  version: 8.77.0
-  resolution: "@typescript-eslint/utils@npm:8.77.0"
+  version: 8.79.0
+  resolution: "@typescript-eslint/utils@npm:8.79.0"
   dependencies:
     "@eslint-community/eslint-utils": "npm:^4.9.1"
-    "@typescript-eslint/scope-manager": "npm:8.77.0"
-    "@typescript-eslint/types": "npm:8.77.0"
-    "@typescript-eslint/typescript-estree": "npm:8.77.0"
+    "@typescript-eslint/scope-manager": "npm:8.79.0"
+    "@typescript-eslint/types": "npm:8.79.0"
+    "@typescript-eslint/typescript-estree": "npm:8.79.0"
   peerDependencies:
+    "@typescript/native": "*"
     eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
     typescript: ">=4.8.4 <6.1.0"
-  checksum: 10c0/0198f84497b268d764880ac3a645a09553e31fbdf6b2a8a28d554d346710400c8bdc84982ee1ae3b400fd8f080c824387c359269094cccc1a65c310eec19623e
+  peerDependenciesMeta:
+    "@typescript/native":
+      optional: true
+  checksum: 10c0/fbff28dcddc402a726f79796f9335f7628fa38c6277870bbe087fd786f0c6569cff0a9fb121008acb6a4b17a477f2aba0fd68fff1bfc9a6a989fa92543b6bfd5
   languageName: node
   linkType: hard
 
-"@typescript-eslint/visitor-keys@npm:8.77.0":
-  version: 8.77.0
-  resolution: "@typescript-eslint/visitor-keys@npm:8.77.0"
+"@typescript-eslint/visitor-keys@npm:8.79.0":
+  version: 8.79.0
+  resolution: "@typescript-eslint/visitor-keys@npm:8.79.0"
   dependencies:
-    "@typescript-eslint/types": "npm:8.77.0"
+    "@typescript-eslint/types": "npm:8.79.0"
     eslint-visitor-keys: "npm:^5.0.0"
-  checksum: 10c0/33281e1d62c6961e58883bd4b88a895d3daa7f16dd001a1dd918cb99f280437ff6bd8a6b92519e8a18c4418539aad157a4d1fb63ab9f15712ef42b956de302d7
+  checksum: 10c0/b71428c690aa90c7f467119659d8cae2a9272117c07699c0de239962972324d25ef9abc685966d45e42ec6bafc989d7dea07085cf57e2815dd15f40f689cd3fd
   languageName: node
   linkType: hard
 
@@ -7046,16 +7043,16 @@ __metadata:
   linkType: hard
 
 "graphql@npm:^16.10.0":
-  version: 16.15.0
-  resolution: "graphql@npm:16.15.0"
-  checksum: 10c0/b97c78a02dab6392cdc492e78290bca479b5881dbeeefaed79cc88128b0e9a810feea043da61c5cd086f1af645dc9c46d61ed5297995031d8542a11c94f7cd0f
+  version: 16.16.0
+  resolution: "graphql@npm:16.16.0"
+  checksum: 10c0/880cba8c07151afd6caa61ca1ac10c405f30d647d1f2e4f4abbdad64d770655b06177e5da5b674e3f2f551cce0695eb0d51d6f3d451f85d488d10043fb021a3c
   languageName: node
   linkType: hard
 
 "graphql@npm:^17.0.0":
-  version: 17.1.0
-  resolution: "graphql@npm:17.1.0"
-  checksum: 10c0/7bebb1c13c352577c14e10accd38ce51c642bf8e7bfb474c49790c893636f8abf7d61802c47f3ce413703b0a669220c142de9aed67b3e961da3c00d005c9cfd3
+  version: 17.2.0
+  resolution: "graphql@npm:17.2.0"
+  checksum: 10c0/150044d81719279a1b8272baf7b3edc4183e91d1220968e93a6f7576b4aad07f1d66e28574e6e89d95a2e2efc479a3691e995ce0d36cba734a300571273f0588
   languageName: node
   linkType: hard
 
@@ -8206,30 +8203,30 @@ __metadata:
   languageName: node
   linkType: hard
 
-"oxc-parser@npm:^0.162.0":
-  version: 0.162.0
-  resolution: "oxc-parser@npm:0.162.0"
+"oxc-parser@npm:^0.164.0":
+  version: 0.164.0
+  resolution: "oxc-parser@npm:0.164.0"
   dependencies:
-    "@oxc-parser/binding-android-arm-eabi": "npm:0.162.0"
-    "@oxc-parser/binding-android-arm64": "npm:0.162.0"
-    "@oxc-parser/binding-darwin-arm64": "npm:0.162.0"
-    "@oxc-parser/binding-darwin-x64": "npm:0.162.0"
-    "@oxc-parser/binding-freebsd-x64": "npm:0.162.0"
-    "@oxc-parser/binding-linux-arm-gnueabihf": "npm:0.162.0"
-    "@oxc-parser/binding-linux-arm-musleabihf": "npm:0.162.0"
-    "@oxc-parser/binding-linux-arm64-gnu": "npm:0.162.0"
-    "@oxc-parser/binding-linux-arm64-musl": "npm:0.162.0"
-    "@oxc-parser/binding-linux-ppc64-gnu": "npm:0.162.0"
-    "@oxc-parser/binding-linux-riscv64-gnu": "npm:0.162.0"
-    "@oxc-parser/binding-linux-riscv64-musl": "npm:0.162.0"
-    "@oxc-parser/binding-linux-s390x-gnu": "npm:0.162.0"
-    "@oxc-parser/binding-linux-x64-gnu": "npm:0.162.0"
-    "@oxc-parser/binding-linux-x64-musl": "npm:0.162.0"
-    "@oxc-parser/binding-openharmony-arm64": "npm:0.162.0"
-    "@oxc-parser/binding-win32-arm64-msvc": "npm:0.162.0"
-    "@oxc-parser/binding-win32-ia32-msvc": "npm:0.162.0"
-    "@oxc-parser/binding-win32-x64-msvc": "npm:0.162.0"
-    "@oxc-project/types": "npm:^0.162.0"
+    "@oxc-parser/binding-android-arm-eabi": "npm:0.164.0"
+    "@oxc-parser/binding-android-arm64": "npm:0.164.0"
+    "@oxc-parser/binding-darwin-arm64": "npm:0.164.0"
+    "@oxc-parser/binding-darwin-x64": "npm:0.164.0"
+    "@oxc-parser/binding-freebsd-x64": "npm:0.164.0"
+    "@oxc-parser/binding-linux-arm-gnueabihf": "npm:0.164.0"
+    "@oxc-parser/binding-linux-arm-musleabihf": "npm:0.164.0"
+    "@oxc-parser/binding-linux-arm64-gnu": "npm:0.164.0"
+    "@oxc-parser/binding-linux-arm64-musl": "npm:0.164.0"
+    "@oxc-parser/binding-linux-ppc64-gnu": "npm:0.164.0"
+    "@oxc-parser/binding-linux-riscv64-gnu": "npm:0.164.0"
+    "@oxc-parser/binding-linux-riscv64-musl": "npm:0.164.0"
+    "@oxc-parser/binding-linux-s390x-gnu": "npm:0.164.0"
+    "@oxc-parser/binding-linux-x64-gnu": "npm:0.164.0"
+    "@oxc-parser/binding-linux-x64-musl": "npm:0.164.0"
+    "@oxc-parser/binding-openharmony-arm64": "npm:0.164.0"
+    "@oxc-parser/binding-win32-arm64-msvc": "npm:0.164.0"
+    "@oxc-parser/binding-win32-ia32-msvc": "npm:0.164.0"
+    "@oxc-parser/binding-win32-x64-msvc": "npm:0.164.0"
+    "@oxc-project/types": "npm:^0.164.0"
   dependenciesMeta:
     "@oxc-parser/binding-android-arm-eabi":
       optional: true
@@ -8269,33 +8266,33 @@ __metadata:
       optional: true
     "@oxc-parser/binding-win32-x64-msvc":
       optional: true
-  checksum: 10c0/2574fe7a67408581fdb9f1abd9b36bc171d5c09c8614f91fedf9f26ee5bd0f332f28a0e4830a29b6e0968c62676bcea7ee5c3d8bc9be55e5cb5a4cf48f6c657c
+  checksum: 10c0/7197ee5ee74bdaa21c5502f6b3a405cd7ced9e9b2b23d536adcc0a0299c5b12c2a8da0a91180d096785510dff36f5fe06680fc499d423fecf1d1c62d9a39ad49
   languageName: node
   linkType: hard
 
 "oxlint@npm:^1.90.0":
-  version: 1.99.0
-  resolution: "oxlint@npm:1.99.0"
+  version: 1.100.0
+  resolution: "oxlint@npm:1.100.0"
   dependencies:
-    "@oxlint/binding-android-arm-eabi": "npm:1.99.0"
-    "@oxlint/binding-android-arm64": "npm:1.99.0"
-    "@oxlint/binding-darwin-arm64": "npm:1.99.0"
-    "@oxlint/binding-darwin-x64": "npm:1.99.0"
-    "@oxlint/binding-freebsd-x64": "npm:1.99.0"
-    "@oxlint/binding-linux-arm-gnueabihf": "npm:1.99.0"
-    "@oxlint/binding-linux-arm-musleabihf": "npm:1.99.0"
-    "@oxlint/binding-linux-arm64-gnu": "npm:1.99.0"
-    "@oxlint/binding-linux-arm64-musl": "npm:1.99.0"
-    "@oxlint/binding-linux-ppc64-gnu": "npm:1.99.0"
-    "@oxlint/binding-linux-riscv64-gnu": "npm:1.99.0"
-    "@oxlint/binding-linux-riscv64-musl": "npm:1.99.0"
-    "@oxlint/binding-linux-s390x-gnu": "npm:1.99.0"
-    "@oxlint/binding-linux-x64-gnu": "npm:1.99.0"
-    "@oxlint/binding-linux-x64-musl": "npm:1.99.0"
-    "@oxlint/binding-openharmony-arm64": "npm:1.99.0"
-    "@oxlint/binding-win32-arm64-msvc": "npm:1.99.0"
-    "@oxlint/binding-win32-ia32-msvc": "npm:1.99.0"
-    "@oxlint/binding-win32-x64-msvc": "npm:1.99.0"
+    "@oxlint/binding-android-arm-eabi": "npm:1.100.0"
+    "@oxlint/binding-android-arm64": "npm:1.100.0"
+    "@oxlint/binding-darwin-arm64": "npm:1.100.0"
+    "@oxlint/binding-darwin-x64": "npm:1.100.0"
+    "@oxlint/binding-freebsd-x64": "npm:1.100.0"
+    "@oxlint/binding-linux-arm-gnueabihf": "npm:1.100.0"
+    "@oxlint/binding-linux-arm-musleabihf": "npm:1.100.0"
+    "@oxlint/binding-linux-arm64-gnu": "npm:1.100.0"
+    "@oxlint/binding-linux-arm64-musl": "npm:1.100.0"
+    "@oxlint/binding-linux-ppc64-gnu": "npm:1.100.0"
+    "@oxlint/binding-linux-riscv64-gnu": "npm:1.100.0"
+    "@oxlint/binding-linux-riscv64-musl": "npm:1.100.0"
+    "@oxlint/binding-linux-s390x-gnu": "npm:1.100.0"
+    "@oxlint/binding-linux-x64-gnu": "npm:1.100.0"
+    "@oxlint/binding-linux-x64-musl": "npm:1.100.0"
+    "@oxlint/binding-openharmony-arm64": "npm:1.100.0"
+    "@oxlint/binding-win32-arm64-msvc": "npm:1.100.0"
+    "@oxlint/binding-win32-ia32-msvc": "npm:1.100.0"
+    "@oxlint/binding-win32-x64-msvc": "npm:1.100.0"
   peerDependencies:
     oxlint-tsgolint: ">=7.0.2008"
     vite-plus: "*"
@@ -8345,7 +8342,7 @@ __metadata:
       optional: true
   bin:
     oxlint: bin/oxlint
-  checksum: 10c0/26eccda70b7659781515a95f9ffac64dd6e713389d13f3f3355fb677492fea683b39ece3f37d917d82f262287a7ee9cbd520918123dad85fc9a3312ffbfb10c2
+  checksum: 10c0/85ae03a5c81218d1c787d0dec9ac23075a0b31f19519af9441fea55ec5f37e35911876364b07edeb8e95945d4ea4ca95bc93299d364dda422be9c5e4f03a42c3
   languageName: node
   linkType: hard
 
