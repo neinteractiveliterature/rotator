@@ -1081,15 +1081,15 @@ __metadata:
   linkType: hard
 
 "@ballast-js/config@npm:^0.11.1, @ballast-js/config@npm:^0.11.2":
-  version: 0.11.2
-  resolution: "@ballast-js/config@npm:0.11.2"
+  version: 0.11.4
+  resolution: "@ballast-js/config@npm:0.11.4"
   peerDependencies:
     sst: ^4.0.0
     zod: ^4.0.0
   peerDependenciesMeta:
     sst:
       optional: true
-  checksum: 10c0/c560ce7008472ac294e60eec84e3f6854359f2ad4b54df2f1d50f502b0b87731c07b5a3a56d7ec81ebcbf77e5b8771ae2336b66e3c3a28cbf2ade809982c7c84
+  checksum: 10c0/497fc27f03b8fe0b1ae9640e223372a7b3a59d4b202e637300ca664211d305fb2e6ec15bc2fb064304df38a01d354b6aef57aa981d362d7f1b97d36195c7caf1
   languageName: node
   linkType: hard
 
