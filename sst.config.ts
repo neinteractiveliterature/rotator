@@ -99,7 +99,6 @@ export default $config({
             dns: sst.cloudflare.dns(),
           },
           server: {
-            runtime: "nodejs22.x",
             loader: {
               ".node": "file",
             },
