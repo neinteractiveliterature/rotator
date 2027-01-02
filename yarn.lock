@@ -8692,8 +8692,8 @@ __metadata:
   linkType: hard
 
 "react-i18next@npm:^18.0.0":
-  version: 18.0.5
-  resolution: "react-i18next@npm:18.0.5"
+  version: 18.0.6
+  resolution: "react-i18next@npm:18.0.6"
   dependencies:
     html-parse-stringify: "npm:^4.0.1"
   peerDependencies:
@@ -8706,7 +8706,7 @@ __metadata:
       optional: true
     typescript:
       optional: true
-  checksum: 10c0/fd4f44cd399bebb438722beae17ee7c43a35cfbb256d73f85f77116f1cef01e8837f1b46b6f21b50ef3ff35b6dfec83ad5be2b4ba8dae726fa04f0a66061ff26
+  checksum: 10c0/9ce1964d6b84ae2f94e158611f15d3b92f89b0d169edec428825d6fd5807ef70e61ef11d4ca8b46426191c23e3fe9bf1b572553715cd563fa383d6588e282e54
   languageName: node
   linkType: hard
 
